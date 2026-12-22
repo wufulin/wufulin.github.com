@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#201b2b">
+  <noscript><style>main { display: none }</style></noscript>
+  <title>Franklin’s Studio · Wu Fulin</title>
+  <meta name="description" content="I’m Franklin, an AI developer in Guangzhou. Explore my 3D studio, try Flyn, esp32-iphone and Karto, and read my notes on building them." data-other-content="我是 Franklin，来自广州的 AI 开发者。来我的 3D 工作室，试试 Flyn、esp32-iphone 和 Karto，读读我的开发笔记。">
+  <link rel="canonical" href="https://wufulin.github.io/en/" data-other-href="https://wufulin.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://wufulin.github.io/">
+  <link rel="alternate" hreflang="en" href="https://wufulin.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://wufulin.github.io/en/">
+  <meta property="og:image" content="https://wufulin.github.io/studio/cover.webp">
+  <link rel="icon" href="/studio/mark.svg">
+  <link rel="alternate" type="application/atom+xml" title="Franklin · Chinese feed" data-other-title="Franklin爱家" href="/atom.xml">
+  <link rel="preload" href="/studio/outfit.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="/studio/studio.css">
+  <script src="/studio/main.js" defer=""></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z"></path></symbol>
+    <symbol id="tiles" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="2"></rect><rect x="14" y="4" width="7" height="16" rx="2"></rect></symbol>
+    <symbol id="focus" viewBox="0 0 24 24"><rect x="3" y="4" width="10" height="16" rx="2"></rect><path d="M17 5h4v5h-4zm0 9h4v5h-4z"></path></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 4v15c3 0 7 0 10 2 3-2 7-2 10-2V4c-3 0-7 0-10 2Zm0 0v15"></path></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"></circle><path d="M3.8 21a8.2 6.3 0 1 1 16.4 0"></path></symbol>
+    <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.8-.25.8-.56v-2.17c-3.24.7-3.92-1.38-3.92-1.38-.52-1.35-1.29-1.7-1.29-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.11-.75.41-1.27.74-1.56-2.59-.3-5.31-1.29-5.31-5.75 0-1.28.45-2.31 1.2-3.13-.12-.3-.52-1.48.12-3.08 0 0 .98-.32 3.2 1.19a11.3 11.3 0 0 1 5.83 0c2.23-1.51 3.2-1.19 3.2-1.19.64 1.6.24 2.78.12 3.08a4.5 4.5 0 0 1 1.2 3.13c0 4.47-2.72 5.45-5.32 5.74.42.37.8 1.08.8 2.17v3.18c0 .32.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"></path></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3a9.1 9.1 0 1 0 10.8 11Z"></path><path d="M18 3v5m-2.5-2.5h5"></path></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"></path></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5.8-7.5 12-7.5 12S4.5 15.8 4.5 10a7.5 7.5 0 1 1 15 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></symbol>
+    <symbol id="mouse" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="6.5"></rect><path d="M12 6v4"></path></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3.5 11a8.6 8.6 0 1 1 2 7M3.5 5.5V11H9"></path></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"></path></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M8 4v5H3m18 0h-5V4m0 16v-5h5M3 15h5v5"></path></symbol>
+    <symbol id="plane" viewBox="0 0 24 24"><path d="m2 10 20-8-8 20-3-9-9-3Zm9 3L22 2"></path></symbol>
+    <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"></rect><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9Z"></path></symbol>
+    <symbol id="game" viewBox="0 0 24 24"><path d="M9 6h6c3 0 5 1 6 6l1 5c.4 3-2.2 4-4 2l-3-3H9l-3 3c-1.8 2-4.5 1-4-2l1-5c1-5 3-6 6-6Z"></path><path d="M8 9v4m-2-2h4m5 1h.1m2.9-2h.1"></path></symbol>
+  </svg>
+  <img id="dusk" hidden="" alt="" src="/studio/dusk.webp">
+  <img id="night" hidden="" alt="" fetchpriority="low" src="/studio/night.webp">
+  <main aria-label="Franklin’s interactive studio" data-other-aria-label="Franklin 的互动工作室">
+    <h1 class="sr-only" data-other="Franklin 的工作室 · Wu Fulin">Franklin’s Studio · Wu Fulin</h1>
+    <canvas aria-label="3D studio. Look around with the arrow keys, zoom with + or − and reset with Esc. You can also browse the Work menu." data-other-aria-label="3D 工作室。用方向键环顾，加减号缩放，Esc 复位。也可通过作品菜单浏览。" tabindex="0"></canvas>
+    <header>
+      <a href="#" class="brand" aria-label="Franklin, back to the studio" data-other-aria-label="Franklin，回到工作室"><img src="/studio/mark.svg" alt="">Franklin<span>.</span></a>
+      <nav class="glass" aria-label="Main navigation" data-other-aria-label="主导航">
+        <a href="#" aria-current="page"><svg><use href="#home"></use></svg><span data-other="工作室">Studio</span></a>
+        <a href="#works"><svg><use href="#grid"></use></svg><span data-other="作品">Work</span></a>
+        <a id="blog" href="/en/blog/" data-other-href="/blog/"><svg><use href="#book"></use></svg><span data-other="博客">Blog</span></a>
+        <a href="#about"><svg><use href="#user"></use></svg><span data-other="关于">About</span></a>
+      </nav>
+      <div class="tools">
+        <a class="language glass round" href="/?lang=zh" lang="zh-CN" hreflang="zh-CN" aria-label="简体中文" title="简体中文">中</a>
+        <button type="button" class="glass round" id="sound" aria-label="Play music" title="Play music" data-other-aria-label="播放音乐" data-other-title="播放音乐" aria-pressed="false" hidden="">
+          <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <button type="button" class="glass round" id="time" aria-label="Switch to night" title="Switch to night" data-other-aria-label="切换到夜晚" data-other-title="切换到夜晚"><svg><use href="#moon"></use></svg></button>
+        <a href="https://github.com/wufulin" class="glass round" target="_blank" rel="noopener" aria-label="GitHub profile" data-other-aria-label="GitHub 主页" title="GitHub"><svg><use href="#git"></use></svg></a>
+      </div>
+    </header>
+    <div class="pins" aria-label="Featured projects" data-other-aria-label="精选作品" role="group">
+      <a href="#flyn" data-pin="flyn" data-anchor="0 2.65 0.12"><span>Flyn<svg><use href="#arrow"></use></svg></span></a>
+      <a href="#esp32-iphone" data-pin="esp32-iphone" data-anchor="0 1.4 0"><span>esp32-iphone<svg><use href="#arrow"></use></svg></span></a>
+      <a href="#karto" data-pin="karto" data-anchor="0 1.46 0.3"><span>Karto<svg><use href="#arrow"></use></svg></span></a>
+    </div>
+    <footer>
+      <div class="location"><svg><use href="#pin"></use></svg><span data-other="广州">Guangzhou</span><span></span><time></time></div>
+      <div class="hint scene-only"><svg><use href="#mouse"></use></svg><span data-other="拖动环顾 · 滚轮缩放 · 点击探索">Drag to look around · Scroll to zoom · Click to explore</span><span data-other="滑动环顾 · 双指缩放">Drag · Pinch to zoom</span></div>
+      <div class="tools">
+        <button type="button" class="glass round scene-only" id="reset-view" aria-label="Reset view" data-other-aria-label="恢复全景" title="Reset view (Esc)" data-other-title="恢复全景 (Esc)"><svg><use href="#reset"></use></svg></button>
+        <button type="button" class="glass round" id="fullscreen" aria-label="Enter full screen" title="Enter full screen" data-other-aria-label="进入全屏" data-other-title="进入全屏" hidden=""><svg><use href="#expand"></use></svg></button>
+      </div>
+    </footer>
+    <div class="reaction" role="status"></div>
+  </main>
+
+  <dialog aria-labelledby="panel-title">
+    <div class="sheet">
+      <div class="sheet-head">
+        <span class="eyebrow"></span>
+        <a class="language round" href="/?lang=zh" lang="zh-CN" hreflang="zh-CN" aria-label="简体中文" title="简体中文">中</a>
+        <button type="button" class="round" id="close-sheet" aria-label="Back to the studio" data-other-aria-label="回到工作室" autofocus=""><svg><use href="#close"></use></svg></button>
+      </div>
+      <div class="sheet-content">
+        <h1 id="panel-title"></h1>
+        <section data-page="works" hidden="">
+          <a class="work" href="#flyn"><i class="symbol"><svg><use href="#plane"></use></svg></i><span><b>Flyn</b><span data-other="一台 Mac，多个手机窗口">Compare phones on one Mac</span></span><svg><use href="#arrow"></use></svg></a>
+          <a class="work" href="#esp32-iphone"><i class="symbol"><svg><use href="#chip"></use></svg></i><span><b>esp32-iphone</b><span data-other="用一块小板操作 iPhone">Control an iPhone with an ESP32</span></span><svg><use href="#arrow"></use></svg></a>
+          <a class="work" href="#karto"><i class="symbol"><svg><use href="#game"></use></svg></i><span><b>Karto</b><span data-other="四个平台，本地打包与存档">Apps and saves on four platforms</span></span><svg><use href="#arrow"></use></svg></a>
+        </section>
+        <section data-page="flyn" hidden="">
+          <h2 data-other="翎幕 · Mac 上的多手机工作台">Multiple phones, one Mac</h2>
+          <p data-other="调试同一个界面时，我想把 iPhone 和 Android 的画面并排放在桌上。发现差异，就放大那两台仔细对照。">I built Flyn to compare iPhone and Android screens side by side. When I spot a difference, I zoom in on that pair.</p>
+          <div class="flyn-demo">
+            <img alt="Four phones side by side with the Flyn console on the right" data-other-alt="平铺的四台手机，右侧是 Flyn 控制台" data-src="/studio/flyn-tile.webp">
+            <img hidden="" alt="Two phones enlarged beside four thumbnails" data-other-alt="聚焦前两台手机，旁边保留四台小窗" data-src="/studio/flyn-focus.webp">
+            <img hidden="" alt="Overview of all twelve device slots" data-other-alt="总览中的十二个设备位置" data-src="/studio/flyn-overview.webp">
+          </div>
+          <div id="layouts" role="group" aria-label="Flyn prototype layouts" data-other-aria-label="切换原型预览">
+            <button aria-pressed="true"><svg><use href="#tiles"></use></svg><span data-other="平铺">Tile</span><span data-other="四台并排对照">Compare four phones</span></button>
+            <button aria-pressed="false"><svg><use href="#focus"></use></svg><span data-other="聚焦">Focus</span><span data-other="放大两台主设备">Zoom in on two</span></button>
+            <button aria-pressed="false"><svg><use href="#grid"></use></svg><span data-other="总览">Overview</span><span data-other="一次查看十二个位置">See all 12 slots</span></button>
+          </div>
+          <small data-other="点击切换 Flyn 原型截图">Choose a layout to preview the Flyn prototype.</small>
+          <a class="primary" href="https://github.com/wufulin/Flyn" target="_blank" rel="noopener"><svg><use href="#git"></use></svg><span data-other="查看 Flyn">View Flyn on GitHub</span> <svg><use href="#arrow"></use></svg></a>
+        </section>
+        <section data-page="esp32-iphone" hidden="">
+          <h2 data-other="Mac 看画面，小板管点击">A tiny board that taps for you</h2>
+          <p data-other="Mac 接收 iPhone 的投屏，ESP32-S3 像蓝牙鼠标一样把点击送回手机。这样，手机上就不用额外安装控制应用。">I mirror my iPhone on my Mac. An ESP32-S3 sends clicks back over Bluetooth, just like a mouse. No extra app on the phone.</p>
+          <div class="demo esp-demo">
+            <div class="pad" role="group" aria-label="Simulated touchpad" data-other-aria-label="模拟点按区域"></div>
+            <div class="signal" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="receiver"><i hidden=""></i></div>
+          </div>
+          <small id="touch-status" aria-live="polite" data-other="点一下左侧九宫格，看看手机上的落点">Tap a square to see where it lands on the phone.</small>
+          <p class="note" data-other="浏览器内模拟，不连接真实设备。源码暂未公开。">Browser simulation only. No phone is connected. The code is private.</p>
+        </section>
+        <section data-page="karto" hidden="">
+          <h2 data-other="自己的程序和存档，带到不同设备">Take your apps and saves with you</h2>
+          <p data-other="Karto 把自有主机上合法提取的程序整理到本地，按目标平台打包，集中管理存档。开源、非商业，不提供游戏或密钥。">Karto packages software you’ve legally extracted from your own console and keeps your saves in one place. It’s open source for noncommercial use. No games or keys included.</p>
+          <div class="demo karto-demo"><div class="cartridge"><svg><use href="#game"></use></svg></div><output id="format">macOS<br><b>.app</b></output></div>
+          <div class="options" id="systems" role="group" aria-label="Target platform" data-other-aria-label="目标平台">
+            <button aria-pressed="true">macOS</button><button aria-pressed="false">iOS</button>
+            <button aria-pressed="false">Android</button><button aria-pressed="false">Windows</button>
+          </div>
+          <small data-other="选择平台预览打包格式">Choose a platform to preview the package format.</small>
+          <a class="primary" href="https://github.com/wufulin/Karto" target="_blank" rel="noopener"><svg><use href="#git"></use></svg><span data-other="查看 Karto">View Karto on GitHub</span> <svg><use href="#arrow"></use></svg></a>
+        </section>
+        <section data-page="about" hidden="">
+          <p class="byline">
+            <a href="https://x.com/SoIBuiltIt" target="_blank" rel="noopener me" aria-label="@SoIBuiltIt on X" data-other-aria-label="在 X 上查看 @SoIBuiltIt">@SoIBuiltIt</a>
+            · <a href="https://github.com/wufulin" target="_blank" rel="noopener me" aria-label="Wu Fulin on GitHub" data-other-aria-label="在 GitHub 上查看 Wu Fulin">GitHub</a>
+            · <a href="mailto:wufulinit@gmail.com" data-other="给我写信">Email me</a>
+          </p>
+          <div class="bio">
+            <p><span data-other="AI 超级开发者，终身极客，">AI Superbuilder. Lifelong geek. </span><span data-other="永远好奇。">Endlessly curious.</span><br>
+              <span data-other="做全栈应用、">I build full-stack apps, </span><span data-other="AI 智能体和基础设施。">AI agents and infrastructure.</span><br>
+              <span data-other="第三代 ADE ">Co-founder of </span><a href="https://acky.dev/" target="_blank" rel="noopener">arcky</a><span data-other=" 的联合创始人。">, a 3rd-gen ADE.</span></p>
+            <a class="motto" href="#works" title="See all projects" data-other-title="查看全部作品"><span><span data-other="我把">I turn </span><em data-other="「如果能这样呢？」">“what if?”</em><span data-other="做成了这些作品。"> into things you can try.</span></span><svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+          </div>
+        </section>
+      </div>
+      <div class="pager" hidden="">
+        <a href="#works"><svg><use href="#grid"></use></svg><span data-other="全部作品">All projects</span></a>
+        <div class="tools"><a class="round" aria-label="Previous project" data-other-aria-label="上一个作品" id="prev"><svg><use href="#arrow"></use></svg></a>
+        <a class="round" aria-label="Next project" data-other-aria-label="下一个作品" id="next"><svg><use href="#arrow"></use></svg></a></div>
+      </div>
+    </div>
+  </dialog>
+  <noscript>
+    <article>
+      <h1 data-other="Franklin 的工作室">Franklin’s Studio</h1>
+      <p><a href="https://github.com/wufulin/Flyn">Flyn</a> · <span data-other="在 Mac 上并排查看多台手机。">Compare phones side by side on a Mac.</span></p>
+      <p data-other="esp32-iphone · 用 ESP32 探索 iPhone 自动化。">esp32-iphone · Explore iPhone automation with an ESP32.</p>
+      <p><a href="https://github.com/wufulin/Karto">Karto</a> · <span data-other="四端本地打包与存档。">Package apps and manage saves across four platforms.</span></p>
+      <a href="/en/blog/" data-other-href="/blog/" data-other="进入博客">Blog</a> · <a href="/en/about/" data-other-href="/about/" data-other="关于我">About me</a>
+      · <a class="language" href="/?lang=zh" lang="zh-CN" hreflang="zh-CN" aria-label="简体中文" title="简体中文">中</a>
+    </article>
+  </noscript>
+
+
+</body></html>

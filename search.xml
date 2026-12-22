@@ -165,6 +165,8 @@
       
         <tags>
             
+            <tag> 开源项目 </tag>
+            
             <tag> LiteLLM </tag>
             
             <tag> Go </tag>
@@ -172,8 +174,6 @@
             <tag> 代码分析 </tag>
             
             <tag> LLM </tag>
-            
-            <tag> 开源项目 </tag>
             
         </tags>
       
@@ -295,8 +295,6 @@
       
         <tags>
             
-            <tag> 开源项目 </tag>
-            
             <tag> AI Agent </tag>
             
             <tag> Moltbot </tag>
@@ -304,6 +302,8 @@
             <tag> AI助手 </tag>
             
             <tag> 自动化 </tag>
+            
+            <tag> 开源项目 </tag>
             
         </tags>
       

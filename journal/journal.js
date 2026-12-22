@@ -27,6 +27,13 @@ const journal = (() => {
     catch { notify(t('浏览器未允许保存，只在本页有效', 'Storage blocked. Changes apply to this page only.')); }
   }
 
+  const language = get('.language');
+  language.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    try { localStorage.setItem('franklin:language', language.lang); }
+    catch { /* The link still selects the language when storage is disabled. */ }
+  });
+
   const theme = show('#theme');
   function updateTheme() {
     const dark = document.documentElement.dataset.theme === 'dark';
@@ -154,7 +161,6 @@ const journal = (() => {
     }
     if (!onShelf) return;
     const index = get('.shelf nav a');
-    const language = get('.language');
     language.hash = onlySaved ? 'saved' : '';
     get('#saved').removeAttribute('aria-current');
     index.removeAttribute('aria-current');

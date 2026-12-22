@@ -59,6 +59,8 @@ nav a:not([aria-current]):hover, .glass.round:hover { background-color: #ffffff2
 .round { width: 43px; height: 43px; justify-content: center; border-radius: 50%; transition: background .25s, transform .2s }
 .round:hover { transform: translateY(-2px) }
 .round:active { transform: scale(.93) }
+.language { font-size: 14px; font-weight: 620; line-height: 1 }
+.language:lang(zh-CN) { font-size: 15px }
 .round svg { width: 20px; height: 20px }
 .meter { display: flex; align-items: center; justify-content: center; gap: 2.4px; height: 19px; width: 20px }
 .meter i { display: block; height: 6px; width: 2px; background: currentColor; border-radius: 3px }
@@ -83,7 +85,7 @@ nav a:not([aria-current]):hover, .glass.round:hover { background-color: #ffffff2
 .hint,.location { color: #fff8f2ee; font-size: 13px; gap: 8px; text-shadow: 0 1px 6px #120817 }
 .hint { gap: 9px; font-size: 13px; letter-spacing: .04em }
 .hint span:last-child { display: none }
-.location span { width: 1px; height: 13px; background: #fffc }
+.location span:empty { width: 1px; height: 13px; background: #fffc }
 time { font-variant-numeric: tabular-nums; font-size: 15px }
 .reaction:not(:empty) { animation: heart 1.45s ease-out forwards }
 @keyframes heart {
@@ -109,9 +111,10 @@ dialog::backdrop { background: #120c2673; -webkit-backdrop-filter: blur(7px); ba
 .sheet { padding: 22px 30px 30px }
 .sheet-head,.pager { justify-content: space-between }
 .sheet-head { margin: -5px -11px 0 0 }
+.sheet-head .language { margin-left: auto; margin-right: 8px }
 .eyebrow { color: #806f66; letter-spacing: .14em; font-size: 12px; font-weight: 640 }
-.sheet-head button, .pager .round { background: #eddfd36b; width: 38px; height: 38px; transition: background .2s }
-.sheet-head button:hover,.pager .round:hover { background: #e7d6c8 }
+.sheet-head .round, .pager .round { background: #eddfd36b; width: 38px; height: 38px; transition: background .2s }
+.sheet-head .round:hover,.pager .round:hover { background: #e7d6c8 }
 .sheet-content { animation: enter .28s ease-out }
 h1 { font-size: clamp(32px, 3.5vw, 46px); font-weight: 650; line-height: 1.17; letter-spacing: -.036em; margin: 8px 0 12px; overflow-wrap: anywhere }
 h2 { font-size: 17px; font-weight: 630 }
@@ -127,7 +130,7 @@ small { display: block; text-align: center; margin: 10px 0; color: #756861; font
 .work { border-top: 1px solid #e6dbce; gap: 15px; padding: 19px 0 }
 [data-page="works"] { padding-top: 12px }
 .work:last-child { padding-bottom: 4px }
-.work span { flex: 1; font-size: 13px; color: #685c59 }
+.work > span { flex: 1; font-size: 13px; color: #685c59 }
 .work b { display: block; color: var(--ink); font-size: 23px; line-height: 1.4; font-weight: 610; letter-spacing: -.5px }
 .work>svg { transition: transform .2s }
 .work:hover>svg { transform: translateX(5px) }
@@ -138,9 +141,10 @@ small { display: block; text-align: center; margin: 10px 0; color: #756861; font
 .byline a { font-weight: 540; text-decoration: none }
 .byline a:hover { text-decoration: underline }
 .bio p { font-size: clamp(15px, 4.6vw, 16px); line-height: 1.6; color: var(--ink); margin-bottom: 14px }
-.bio p span { white-space: nowrap }
+.bio p span + span { white-space: nowrap }
 .motto { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 19px; font-weight: 570; line-height: 1.35; letter-spacing: -.02em; text-wrap: balance }
 .motto em { font-style: normal; white-space: nowrap; background: linear-gradient(transparent 65%, #ffce96 65% 92%, transparent 92%) }
+.motto > span > span:last-child:lang(zh-CN) { white-space: nowrap }
 .motto svg { width: 20px; transition: transform .2s }
 .motto:is(:hover,:focus-visible) svg { transform: translateX(4px) }
 .note { background: #f5ecdf; font-size: 13px; line-height: 1.65; border-radius: 12px; padding: 10px 14px }
@@ -160,7 +164,7 @@ small { display: block; text-align: center; margin: 10px 0; color: #756861; font
 .ready .flyn-demo { display: none }
 #layouts { display: grid; gap: 8px }
 #layouts button { border: 1px solid #e4d8c9; border-radius: 13px; padding: 13px 15px; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 590 }
-#layouts span { margin-left: auto; font-size: 13px; font-weight: 400; opacity: .8 }
+#layouts span:last-child { margin-left: auto; font-size: 13px; font-weight: 400; opacity: .8 }
 #layouts button[aria-pressed=true] { color: #fff8ef; background: #514987; border-color: #493e81 }
 #layouts button:hover { border-color: #8175b7 }
 .esp-demo { background: #193732; gap: 6%; background-image: radial-gradient(#beeada2e .9px, transparent .9px); background-size: 13px 13px }
@@ -176,14 +180,16 @@ small { display: block; text-align: center; margin: 10px 0; color: #756861; font
 .cartridge svg { width: 62px; height: 54px; padding: 10px; background: #30204b; border-radius: 7px }
 #format { min-width: 105px; font-size: 14px }
 #format b { font-size: 30px; font-weight: 620 }
-noscript article { position: fixed; inset: 0; margin: auto; width: min(480px,90%); height: fit-content; padding: 24px; border-radius: 20px; background: var(--cream); color: var(--ink) }
+#format b[data-other]:lang(en) { font-size: 20px }
+noscript article { max-height: 95dvh; overflow: auto; position: fixed; inset: 0; margin: auto; width: min(480px,90%); height: fit-content; padding: 24px; border-radius: 20px; background: var(--cream); color: var(--ink) }
 noscript a { text-decoration: underline }
 
 @media (max-width: 920px) {
   .brand { font-size: 22px }
   .brand img { width: 34px; margin-right: 7px }
-  nav a { padding-inline: 12px }
+  nav a { padding-inline: 11px }
   .tools { gap: 6px }
+  .hint { position: static; transform: none }
   .sheet { padding-inline: 22px }
 }
 .static .pins { top: auto; bottom: 14%; display: flex; justify-content: center; gap: 8px }
@@ -222,6 +228,20 @@ noscript a { text-decoration: underline }
   p { font-size: 14px; margin: 8px 0 14px; line-height: 1.67 }
   .demo { margin-top: 12px; height: 169px }
 }
+@media (min-width: 761px) and (max-width: 920px), (max-width: 760px) and (orientation: landscape) {
+  nav { position: static; transform: none }
+}
+@media (max-width: 720px) and (orientation: landscape) {
+  nav a svg { display: none }
+}
+@media (max-width: 360px) and (orientation: portrait) {
+  .brand { font-size: 20px }
+  .brand img { width: 31px; margin-right: 5px }
+  .location:lang(en) { flex-direction: column; align-items: start; gap: 0 }
+  .location:lang(en) span:empty { display: none }
+  .round { width: 36px; height: 36px }
+  nav a { padding-inline: 8px }
+}
 @media (max-height: 600px) and (orientation: landscape) {
   :root { --gutter: 15px }
   header { top: 12px }
@@ -234,6 +254,7 @@ noscript a { text-decoration: underline }
   .pins a::before { height: 6px }
   .pins span { font-size: 13px; padding: 2px 10px }
   .hint { font-size: 12px }
+  dialog[data-view=menu] .sheet { padding-block: 10px 16px }
   .sheet-head { position: sticky; top: 0; z-index: 1; background: #fff9ed; padding-block: 5px }
 }
 @media (max-width: 640px) and (orientation: landscape) {
