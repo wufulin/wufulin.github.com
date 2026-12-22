@@ -1,0 +1,2 @@
+<% const tile = (theme.covers[slug] || 12) - 1; %>
+<span class="art" data-tile="<%= tile % 4 %>"><img loading="<%= eager ? 'eager' : 'lazy' %>" src="/journal/leaves-<%= 1 + Math.floor(tile / 4) %>.webp" alt="" width="1672" height="940"></span>

@@ -1,0 +1,7 @@
+<div class="meta">
+  <% const category = post.categories.first(); if (category) { %>
+    <a href="<%= local(category.path) %>" data-category="<%= category.name %>"><%= label(category.name) %></a>
+  <% } %>
+  <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY.MM.DD') %></time>
+  <span><%- icon('clock') %><%= min2read(post.content) %> <%= t('分钟','min') %></span>
+</div>

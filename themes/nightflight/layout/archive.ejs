@@ -1,0 +1,21 @@
+<%- partial('parts/shelf') %>
+<h1 class="section-title"><%= journalTitle(page) %></h1>
+<% if (page.archive) { %>
+  <div class="archive">
+    <% let current;
+       page.posts.each(post => {
+         const month = date(post.date, 'YYYY/MM');
+         if (month !== current) { current = month; %>
+           <h2><a href="/<%= en ? 'en/' : '' %>archives/<%= month.slice(0, 4) %>/"><%= month.slice(0, 4) %></a> <a href="/<%= en ? 'en/' : '' %>archives/<%= month %>/"><%= en ? post.date.clone().locale('en').format('MMMM') : month.slice(-2) + ' 月' %></a></h2>
+         <% } %>
+         <a class="entry" href="<%= local(post.path) %>">
+           <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'MM.DD') %></time>
+           <%- partial('parts/cover', { slug: post.slug, eager: false }) %>
+           <strong><%= storyTitle(post) %></strong><%- icon('arrow') %>
+         </a>
+    <% }) %>
+  </div>
+  <% if (page.total > 1) { %><nav class="pagination" aria-label="<%= t('翻页','Pages') %>"><%- paginator({prev_text:t('上一页','Previous'), next_text:t('下一页','Next')}) %></nav><% } %>
+<% } else { %>
+  <%- partial('parts/cards') %>
+<% } %>

@@ -1,23 +1,19 @@
 # Franklin爱家个人博客
 
-首页是 Franklin 的 3D 工作室，展示 Flyn、esp32-iphone 和 Karto。原有 Hexo + Butterfly 文章列表位于 `/blog/`，文章永久链接保持不变。详见[架构与验证](docs/architecture.md)。
+首页是 Franklin 的 3D 工作室，展示 Flyn、esp32-iphone 和 Karto。博客「夜航手记」使用本站的 Hexo 主题 Night Flight。中文入口在 `/blog/`，英文入口在 `/en/blog/`。中英文页面共享中文正文，文章永久链接保持不变。详见[架构与验证](docs/architecture.md)。
 
 ## 技术栈
 
 - **Hexo**: 快速、简洁且高效的静态站点生成器
-- **Butterfly**: 优雅美观的 Hexo 主题
+- **Night Flight** 使用 EJS、原生 JavaScript 和本地插画生成双语博客
 - **GitHub Pages**: 免费网站托管服务
 
 ## 功能特性
 
-- 文章分类和标签
-- 友情链接页面
-- 关于我页面
-- 时间线功能
-- 评论系统（Twikoo）
-- 搜索功能
-- MacOS 风格代码高亮
-- Mermaid 图表支持
+- 黄昏与夜鲸两幅全景、互动星图、封面与列表布局
+- 全文搜索、分类、标签、归档与本机收藏
+- 英文导读、中文原文、双语时间线、友链和关于页
+- 章节目录、阅读进度、字号调整、代码复制、图片放大和静态 Mermaid 图表
 
 ## 本地开发
 
@@ -55,12 +51,9 @@ npm run deploy
 
 以 main 为目标的 PR 会自动构建并运行测试。推送到 main 分支后，GitHub Actions 会自动构建并部署到 GitHub Pages。
 
-## 后续配置
+## 写文章
 
-- [ ] 申请 Twikoo 腾讯云开发环境并配置环境 ID
-- [ ] 添加自定义头像和封面图片
-- [ ] 配置社交链接
-- [ ] 配置搜索功能
+中文原文放在 `source/_posts/`。在 `translations/en/` 新建同名 Markdown 文件，首行写 `# English title`，空一行后写英文导读。文章内容、日期、标签和链接继续来自中文源文件。可在 `themes/nightflight/_config.yml` 的 `covers` 中选择封面，在 `english` 中补充分类及标签译名。修改翻译、主题配置或构建脚本后重新构建。
 
 ## 项目结构
 
@@ -76,7 +69,9 @@ npm run deploy
 │   ├── timeline/             # 时间线页面
 │   ├── categories/           # 分类页面
 │   └── tags/                 # 标签页面
-├── themes/butterfly/         # Butterfly 主题
+├── translations/en/          # 文章导读和辅助页的英文内容
+├── themes/nightflight/       # 博客模板、构建助手、样式、交互和插画
+├── themes/butterfly/         # 保留的旧主题子模块
 ├── _config.yml               # Hexo 主配置
 ├── _config.butterfly.yml     # Butterfly 主题配置
 ├── .github/workflows/        # GitHub Actions 工作流

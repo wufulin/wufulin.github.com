@@ -1,0 +1,27 @@
+<%- partial('parts/shelf') %>
+<%- partial('parts/cards') %>
+<p class="empty" hidden><%= t('还没有收藏。点亮封面上的星星，文章就会留在这里。','Star an article to save it here on this browser.') %></p>
+<dialog id="chart" aria-labelledby="chart-title">
+  <div class="chart-head">
+    <h2 id="chart-title"><%- icon('constellation') %> <%= t('夜航星图','Night Flight · Star map') %></h2>
+    <button data-dismiss aria-label="<%= t('关闭星图','Close star map') %>"><%- icon('close') %></button>
+  </div>
+  <div class="atlas">
+    <div class="sky-map">
+      <div class="stars">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline/><path/></svg>
+        <i class="beacon" aria-hidden="true"></i>
+      </div>
+      <div class="orbit">
+        <button data-turn="-1" aria-label="<%= t('上一颗星','Previous star') %>"><%- icon('arrow') %></button>
+        <output></output>
+        <button data-turn="1" aria-label="<%= t('下一颗星','Next star') %>"><%- icon('arrow') %></button>
+      </div>
+    </div>
+    <a class="postcard">
+      <span class="destination" aria-live="polite"></span>
+      <span class="postmark" aria-hidden="true"><%- icon('plane') %></span>
+      <span class="read-on"><%= t('阅读这篇','Read this story') %> <%- icon('arrow') %></span>
+    </a>
+  </div>
+</dialog>
