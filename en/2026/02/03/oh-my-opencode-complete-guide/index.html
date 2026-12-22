@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#152544">
+  <title>How Oh My OpenCode coordinates a team of agents · Franklin’s Night Flight</title>
+  <meta name="description" content="How Oh My OpenCode coordinates a team of agents">
+  <link rel="canonical" href="https://wufulin.github.io/en/2026/02/03/oh-my-opencode-complete-guide/">
+  <link rel="alternate" hreflang="zh-CN" href="https://wufulin.github.io/2026/02/03/oh-my-opencode-complete-guide/">
+  <link rel="alternate" hreflang="en" href="https://wufulin.github.io/en/2026/02/03/oh-my-opencode-complete-guide/">
+  <meta property="og:image" content="https://wufulin.github.io/journal/flight.webp">
+  <link rel="icon" href="/studio/mark.svg">
+  <link rel="alternate" type="application/atom+xml" title="Franklin · Chinese feed" href="/atom.xml">
+  <link rel="preload" href="/studio/outfit.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <script>
+    try {
+      if (localStorage.getItem('journal:theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/journal/journal.css">
+  <link rel="stylesheet" href="/journal/reader.css">
+  <script src="/journal/journal.js" defer></script>
+  <script src="/journal/reader.js" defer></script>
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 4v15c3 0 7 0 10 2 3-2 7-2 10-2V4c-3 0-7 0-10 2Zm0 0v15"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3.8 21a8.2 6.3 0 1 1 16.4 0"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3a9.1 9.1 0 1 0 10.8 11Z"/><path d="M18 3v5m-2.5-2.5h5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 7 1-5.05 4.93 1.19 6.95L12 17.9l-6.24 3.28 1.19-6.95L1.9 9.3l7-1z"/></symbol>
+  <symbol id="i-constellation" viewBox="0 0 24 24"><circle cx="4" cy="15" r="2"/><circle cx="10" cy="5" r="2"/><circle cx="20" cy="10" r="2"/><circle cx="15" cy="19" r="2"/><path d="m5 13 4-6m3-1 6 3m1 3-3 5M6 16l7 2"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 18V6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 4a1 1 0 0 1 1-1h8l9 9a1.3 1.3 0 0 1 0 2l-7 7a1.3 1.3 0 0 1-2 0l-9-9z"/><circle cx="8" cy="8" r="1"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="5" rx="1.5"/><path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9m-10 5h4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 5h.5M9 5h11M4 12h.5M9 12h11M4 19h.5M9 19h11"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2q2 0 4-2.5m6-8Q17 6 19 6h2m-3-3 3 3-3 3"/></symbol>
+  <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 4a16 16 0 0 1 16 16M4 10a10 10 0 0 1 10 10"/><circle cx="5.5" cy="18.5" r="1.5"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="m2 10 20-8-8 20-3-9-9-3Zm9 3L22 2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></symbol>
+</svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="sky strip">
+    <div class="mast">
+      <a href="/" class="brand" aria-label="Franklin’s studio"><img src="/studio/mark.svg" alt=""><span>Franklin<b>.</b></span></a>
+      <nav class="glass" aria-label="Main navigation">
+        
+          <a href="/" aria-label="Studio" ><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Studio</span></a>
+        
+          <a href="/#works" aria-label="Work" ><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Work</span></a>
+        
+          <a href="/en/blog/" aria-label="Blog" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>Blog</span></a>
+        
+          <a href="/en/about/" aria-label="About" ><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span>About</span></a>
+        
+      </nav>
+      <div class="tools">
+        <button hidden class="glass" id="search" title="Search (⌘/Ctrl K)" aria-label="Search articles"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><kbd>⌘ K</kbd></button>
+        <button hidden class="glass" id="theme" aria-label="Toggle night reading"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+        <a class="glass language" href="/2026/02/03/oh-my-opencode-complete-guide/" lang="zh-CN" aria-label="简体中文" title="简体中文">中</a>
+      </div>
+    </div>
+    
+  </header>
+  <main id="main" class="wrap">
+<article class="story">
+  <div class="progress" aria-hidden="true"></div>
+  <a class="back" href="/en/blog/"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg> Night Flight</a>
+  <header class="lead">
+    <div>
+      <div class="meta">
+  
+    <a href="/en/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/" data-category="技术分享">Engineering</a>
+  
+  <time datetime="2026-02-03">2026.02.03</time>
+  <span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>12 min</span>
+</div>
+
+      <h1 >How Oh My OpenCode coordinates a team of agents</h1>
+      <div class="chips"><a href="/en/tags/AI-%E7%BC%96%E7%A8%8B/"># AI coding</a><a href="/en/tags/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/"># Developer tools</a><a href="/en/tags/Oh-My-OpenCode/"># Oh-My-OpenCode</a><a href="/en/tags/OpenCode/"># OpenCode</a><a href="/en/tags/%E5%A4%9A%E4%BB%A3%E7%90%86%E5%8D%8F%E4%BD%9C/"># Multi-agent systems</a></div>
+    </div>
+    
+<span class="art" data-tile="2"><img loading="eager" src="/journal/leaves-2.webp" alt="" width="1672" height="940"></span>
+
+  </header>
+  
+  <div class="reading">
+    <aside aria-label="Reading controls">
+      <div class="reading-tools">
+        <div class="sizes" hidden>
+          <button id="smaller" aria-label="Decrease text size" title="Decrease text size">A−</button>
+          <button id="larger" aria-label="Increase text size" title="Increase text size">A+</button>
+        </div>
+        <button hidden class="star" data-save="oh-my-opencode-complete-guide" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></button>
+
+        <button hidden id="link" aria-label="Copy article link" title="Copy article link"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+        <a href="#top" aria-label="Back to top" title="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg></a>
+      </div>
+      
+        <details class="outline"><summary>Contents</summary><nav lang="zh-CN" aria-label="文章目录"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-text">前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E4%BB%80%E4%B9%88%E6%98%AF-Oh-My-OpenCode%EF%BC%9F"><span class="toc-text">一、什么是 Oh-My-OpenCode？</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E5%AE%9A%E4%BD%8D"><span class="toc-text">核心定位</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E7%90%86%E5%BF%B5%E5%AF%B9%E6%AF%94"><span class="toc-text">核心理念对比</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E5%A4%9A%E4%BB%A3%E7%90%86%EF%BC%9F"><span class="toc-text">为什么需要多代理？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E4%B8%A4%E5%A4%A7%E6%A0%B8%E5%BF%83%E5%B7%A5%E4%BD%9C%E6%A8%A1%E5%BC%8F"><span class="toc-text">二、两大核心工作模式</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-Ultrawork-%E5%85%A8%E8%87%AA%E5%8A%A8%E6%A8%A1%E5%BC%8F%EF%BC%88ulw%EF%BC%89"><span class="toc-text">2.1 Ultrawork 全自动模式（ulw）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-Prometheus-Atlas-%E7%B2%BE%E5%AF%86%E8%A7%84%E5%88%92%E6%A8%A1%E5%BC%8F"><span class="toc-text">2.2 Prometheus + Atlas 精密规划模式</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%8111-%E4%B8%AA%E4%B8%93%E5%8C%96%E4%BB%A3%E7%90%86%E8%AF%A6%E8%A7%A3"><span class="toc-text">三、11 个专化代理详解</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E7%BC%96%E6%8E%92%E4%BB%A3%E7%90%86"><span class="toc-text">核心编排代理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%93%E4%B8%9A%E5%AE%A1%E6%9F%A5%E4%BB%A3%E7%90%86"><span class="toc-text">专业审查代理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%A0%94%E7%A9%B6%E6%8E%A2%E7%B4%A2%E4%BB%A3%E7%90%86"><span class="toc-text">研究探索代理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%A7%84%E5%88%92%E4%B8%8E%E5%A4%9A%E6%A8%A1%E6%80%81%E4%BB%A3%E7%90%86"><span class="toc-text">规划与多模态代理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%89%8B%E5%8A%A8%E8%B0%83%E7%94%A8%E4%BB%A3%E7%90%86%E7%A4%BA%E4%BE%8B"><span class="toc-text">手动调用代理示例</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A8%A1%E5%9E%8B%E8%87%AA%E5%8A%A8%E5%9B%9E%E9%80%80%E6%9C%BA%E5%88%B6"><span class="toc-text">模型自动回退机制</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%AE%89%E8%A3%85%E4%B8%8E%E9%85%8D%E7%BD%AE"><span class="toc-text">四、安装与配置</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-%E5%89%8D%E7%BD%AE%E8%A6%81%E6%B1%82"><span class="toc-text">4.1 前置要求</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-%E5%AE%89%E8%A3%85%E6%AD%A5%E9%AA%A4"><span class="toc-text">4.2 安装步骤</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-%E5%8D%B8%E8%BD%BD"><span class="toc-text">4.3 卸载</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E9%85%8D%E7%BD%AE%E8%87%AA%E5%AE%9A%E4%B9%89%EF%BC%88%E8%BF%9B%E9%98%B6%EF%BC%89"><span class="toc-text">五、配置自定义（进阶）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E4%BD%8D%E7%BD%AE"><span class="toc-text">5.1 配置文件位置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-%E5%B8%B8%E7%94%A8%E8%87%AA%E5%AE%9A%E4%B9%89%E7%A4%BA%E4%BE%8B"><span class="toc-text">5.2 常用自定义示例</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E9%AB%98%E7%BA%A7%E5%8A%9F%E8%83%BD"><span class="toc-text">六、高级功能</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-%E9%92%A9%E5%AD%90%EF%BC%88Hooks%EF%BC%89%E7%B3%BB%E7%BB%9F"><span class="toc-text">6.1 钩子（Hooks）系统</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-%E6%8A%80%E8%83%BD%EF%BC%88Skills%EF%BC%89%E7%B3%BB%E7%BB%9F"><span class="toc-text">6.2 技能（Skills）系统</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-3-MCP%EF%BC%88Model-Context-Protocol%EF%BC%89"><span class="toc-text">6.3 MCP（Model Context Protocol）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-LSP-%E6%94%AF%E6%8C%81"><span class="toc-text">6.4 LSP 支持</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5%E4%B8%8E%E6%8A%80%E5%B7%A7"><span class="toc-text">七、最佳实践与技巧</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-1-%E4%BB%BB%E5%8A%A1%E6%A8%A1%E5%BC%8F%E9%80%89%E6%8B%A9%E6%8C%87%E5%8D%97"><span class="toc-text">7.1 任务模式选择指南</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-2-%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%8A%80%E5%B7%A7"><span class="toc-text">7.2 提示词技巧</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-3-%E6%A8%A1%E5%9E%8B%E9%80%89%E6%8B%A9%E5%BB%BA%E8%AE%AE"><span class="toc-text">7.3 模型选择建议</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-4-%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96"><span class="toc-text">7.4 性能优化</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E6%95%85%E9%9A%9C%E6%8E%92%E9%99%A4"><span class="toc-text">八、故障排除</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E5%86%B3"><span class="toc-text">常见问题解决</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%B0%83%E8%AF%95%E6%8A%80%E5%B7%A7"><span class="toc-text">调试技巧</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B9%9D%E3%80%81%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0"><span class="toc-text">九、版本更新</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#v3-2-1-%E6%96%B0%E7%89%B9%E6%80%A7"><span class="toc-text">v3.2.1 新特性</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E3%80%81%E4%B8%8E%E5%85%B6%E4%BB%96%E5%B7%A5%E5%85%B7%E5%AF%B9%E6%AF%94"><span class="toc-text">十、与其他工具对比</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%80%89%E6%8B%A9%E5%BB%BA%E8%AE%AE"><span class="toc-text">选择建议</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%BB%E7%BB%93"><span class="toc-text">总结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99"><span class="toc-text">参考资料</span></a></li></ol></nav></details>
+      
+    </aside>
+    <div class="manuscript">
+      
+        <section class="guide">
+          <h2><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg> Reading guide</h2>
+          <p>Start with the choice between handing a task to Ultrawork and working through a plan with Prometheus and Atlas. The guide then introduces the eleven specialist roles in version 3.2.1, shows how to assign models and walks through common setup problems. Look for the points where a task changes hands.</p>
+
+          <a href="#original">Read the original in Chinese <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </section>
+      
+      <div class="prose" lang="zh-CN" id="original">
+        <h2>Oh-My-OpenCode 完全指南：多代理协作编程新范式</h2>
+        
+        <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>如果说 Claude Code 是单个 AI 编程助手的巅峰之作，那么 <strong>Oh-My-OpenCode（OMO）</strong> 就是将 AI 编程推向全新维度的革命性插件。它将单个 AI 代理升级为<strong>多代理协作团队</strong>，让 11 个专业代理并行工作，像一支训练有素的开发团队一样协作编码。</p>
+<p>本文基于 <strong>OMO v3.2.1</strong> 版本（最新版，包含 Hephaestus 代理和多项性能优化），从零基础开始，带你全面了解这个强大的多代理编程框架。</p>
+<hr>
+<h2 id="一、什么是-Oh-My-OpenCode？"><a href="#一、什么是-Oh-My-OpenCode？" class="headerlink" title="一、什么是 Oh-My-OpenCode？"></a>一、什么是 Oh-My-OpenCode？</h2><h3 id="核心定位"><a href="#核心定位" class="headerlink" title="核心定位"></a>核心定位</h3><p><strong>Oh-My-OpenCode</strong> 是 <a target="_blank" rel="noopener" href="https://opencode.ai/">OpenCode</a> 的顶级插件。OpenCode 本身是一个开源 AI 编码代理（类似 Claude Code &#x2F; Cursor 的开源替代），而 OMO 在其基础上添加了<strong>编排层</strong>，让多个专业代理能够像”小团队”一样协作完成任务。</p>
+<h3 id="核心理念对比"><a href="#核心理念对比" class="headerlink" title="核心理念对比"></a>核心理念对比</h3><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>传统 AI 编码助手</th>
+<th>Oh-My-OpenCode</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>工作模式</strong></td>
+<td>单代理串行处理</td>
+<td>多代理并行协作</td>
+</tr>
+<tr>
+<td><strong>任务分配</strong></td>
+<td>所有工作一个代理做</td>
+<td>专业代理各司其职</td>
+</tr>
+<tr>
+<td><strong>规划能力</strong></td>
+<td>边做边想</td>
+<td>先规划后执行</td>
+</tr>
+<tr>
+<td><strong>执行效率</strong></td>
+<td>线性处理</td>
+<td>多线程并行</td>
+</tr>
+<tr>
+<td><strong>适用场景</strong></td>
+<td>简单到中等复杂度</td>
+<td>简单到超复杂项目</td>
+</tr>
+</tbody></table>
+<h3 id="为什么需要多代理？"><a href="#为什么需要多代理？" class="headerlink" title="为什么需要多代理？"></a>为什么需要多代理？</h3><p>想象一个真实的开发团队：</p>
+<ul>
+<li><strong>架构师</strong>负责设计整体方案</li>
+<li><strong>研究员</strong>查找最佳实践和开源实现</li>
+<li><strong>开发工程师</strong>编写核心代码</li>
+<li><strong>代码审查员</strong>检查质量和安全性</li>
+<li><strong>测试工程师</strong>验证功能正确性</li>
+</ul>
+<p>OMO 就是为 AI 编码复制了这种<strong>专业化分工</strong>模式。每个代理专注自己擅长的领域，通过协调者统一调度，整体效率远超单代理。</p>
+<hr>
+<h2 id="二、两大核心工作模式"><a href="#二、两大核心工作模式" class="headerlink" title="二、两大核心工作模式"></a>二、两大核心工作模式</h2><p>OMO 提供两种截然不同的工作模式，适应不同场景需求：</p>
+<h3 id="2-1-Ultrawork-全自动模式（ulw）"><a href="#2-1-Ultrawork-全自动模式（ulw）" class="headerlink" title="2.1 Ultrawork 全自动模式（ulw）"></a>2.1 Ultrawork 全自动模式（ulw）</h3><p><strong>关键词</strong>: <code>ulw</code> 或 <code>ultrawork</code></p>
+<p>这是最简单的使用方式——<strong>脑放空，全自动</strong>。你只需要描述目标，代理团队会自主完成所有工作。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ulw 在我的 Next.js 项目中添加用户认证功能</span><br></pre></td></tr></table></figure>
+
+<p>OMO 会自动：</p>
+<ol>
+<li><strong>探索代码库</strong> - Explore 代理分析项目结构</li>
+<li><strong>研究最佳实践</strong> - Librarian 代理查找相关文档和示例</li>
+<li><strong>设计架构</strong> - Oracle 代理审查设计方案</li>
+<li><strong>实施代码</strong> - Hephaestus 代理编写高质量代码</li>
+<li><strong>测试验证</strong> - 自动运行测试并修复问题</li>
+</ol>
+<p><strong>适用场景</strong>:</p>
+<ul>
+<li>✅ 快速原型开发</li>
+<li>✅ 修复已知 Bug</li>
+<li>✅ 添加标准功能（如认证、CRUD）</li>
+<li>✅ 代码重构和优化</li>
+</ul>
+<p><strong>不适合</strong>:</p>
+<ul>
+<li>❌ 需要深度架构设计的复杂系统</li>
+<li>❌ 跨多会话的长期项目</li>
+</ul>
+<h3 id="2-2-Prometheus-Atlas-精密规划模式"><a href="#2-2-Prometheus-Atlas-精密规划模式" class="headerlink" title="2.2 Prometheus + Atlas 精密规划模式"></a>2.2 Prometheus + Atlas 精密规划模式</h3><p><strong>进入方式</strong>: 按 <code>Tab</code> 键进入 Prometheus 模式</p>
+<p>这是 OMO 的<strong>精密规划模式</strong>，适合复杂&#x2F;多会话任务。</p>
+<p><strong>工作流程</strong>:</p>
+<ol>
+<li><strong>按 Tab 进入 Prometheus 模式</strong></li>
+<li><strong>描述你的任务</strong> - 例如”重构用户模块，将单体架构改为微服务”</li>
+<li><strong>Prometheus 提问澄清</strong> - 它会问细节问题，确保理解需求</li>
+<li><strong>审阅生成的计划</strong> - 计划保存在 <code>.sisyphus/plans/*.md</code></li>
+<li><strong>输入 <code>/start-work</code> 启动执行</strong> - Atlas 代理按规划执行</li>
+</ol>
+<p><strong>核心优势</strong>:</p>
+<ul>
+<li>复杂任务先规划，避免返工</li>
+<li>计划文件可保存，支持跨会话继续</li>
+<li>多步骤任务有清晰的执行路径</li>
+</ul>
+<p><strong>适用场景</strong>:</p>
+<ul>
+<li>✅ 大型重构项目</li>
+<li>✅ 多文件改动的新功能</li>
+<li>✅ 需要多轮迭代的复杂任务</li>
+<li>✅ 跨会话的长期项目</li>
+</ul>
+<hr>
+<h2 id="三、11-个专化代理详解"><a href="#三、11-个专化代理详解" class="headerlink" title="三、11 个专化代理详解"></a>三、11 个专化代理详解</h2><p>OMO 的核心竞争力在于其<strong>专业化代理团队</strong>。每个代理都有明确的职责和推荐的 AI 模型：</p>
+<h3 id="核心编排代理"><a href="#核心编排代理" class="headerlink" title="核心编排代理"></a>核心编排代理</h3><table>
+<thead>
+<tr>
+<th>代理名</th>
+<th>推荐模型</th>
+<th>核心职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Sisyphus</strong></td>
+<td>Claude Opus 4.5</td>
+<td><strong>主编排者</strong>，Todo 驱动，全局协调并行执行</td>
+</tr>
+<tr>
+<td><strong>Hephaestus</strong></td>
+<td>GPT-5.2 Codex</td>
+<td><strong>深度工作者</strong>，目标导向，先探索后行动，精炼代码</td>
+</tr>
+</tbody></table>
+<h3 id="专业审查代理"><a href="#专业审查代理" class="headerlink" title="专业审查代理"></a>专业审查代理</h3><table>
+<thead>
+<tr>
+<th>代理名</th>
+<th>推荐模型</th>
+<th>核心职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Oracle</strong></td>
+<td>GPT-5.2</td>
+<td><strong>架构师</strong>，负责设计、代码审阅、调试（只读，不修改代码）</td>
+</tr>
+<tr>
+<td><strong>Momus</strong></td>
+<td>GPT-5.2</td>
+<td><strong>计划审阅者</strong>，确保计划清晰、可验证</td>
+</tr>
+</tbody></table>
+<h3 id="研究探索代理"><a href="#研究探索代理" class="headerlink" title="研究探索代理"></a>研究探索代理</h3><table>
+<thead>
+<tr>
+<th>代理名</th>
+<th>推荐模型</th>
+<th>核心职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Librarian</strong></td>
+<td>GLM-4.7</td>
+<td><strong>研究员</strong>，多仓库分析、文档检索、开源实现示例查找</td>
+</tr>
+<tr>
+<td><strong>Explore</strong></td>
+<td>Claude Haiku 4.5</td>
+<td><strong>探索者</strong>，快速代码库探索、模式匹配</td>
+</tr>
+<tr>
+<td><strong>Metis</strong></td>
+<td>Claude Opus 4.5</td>
+<td><strong>分析者</strong>，计划前分析，识别隐藏意图和风险</td>
+</tr>
+</tbody></table>
+<h3 id="规划与多模态代理"><a href="#规划与多模态代理" class="headerlink" title="规划与多模态代理"></a>规划与多模态代理</h3><table>
+<thead>
+<tr>
+<th>代理名</th>
+<th>推荐模型</th>
+<th>核心职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Prometheus</strong></td>
+<td>Claude Opus 4.5</td>
+<td><strong>规划者</strong>，通过访谈生成详细工作计划</td>
+</tr>
+<tr>
+<td><strong>Multimodal-looker</strong></td>
+<td>Gemini-3-flash</td>
+<td><strong>视觉分析师</strong>，分析图片、PDF、设计图</td>
+</tr>
+</tbody></table>
+<h3 id="手动调用代理示例"><a href="#手动调用代理示例" class="headerlink" title="手动调用代理示例"></a>手动调用代理示例</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 架构审查</span></span><br><span class="line">@oracle 审阅这个微服务架构设计</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查找开源实现</span></span><br><span class="line">@librarian 用户权限管理在开源项目中是怎么实现的？</span><br><span class="line"></span><br><span class="line"><span class="comment"># 探索代码库</span></span><br><span class="line">@explore 搜索项目中所有 TODO 和 FIXME</span><br></pre></td></tr></table></figure>
+
+<h3 id="模型自动回退机制"><a href="#模型自动回退机制" class="headerlink" title="模型自动回退机制"></a>模型自动回退机制</h3><p>OMO 智能的模型选择策略：</p>
+<ul>
+<li><strong>原生订阅</strong> → 使用官方 API（最优质量）</li>
+<li><strong>Copilot 订阅</strong> → 使用 GitHub Copilot 内置模型</li>
+<li><strong>Zen &#x2F; Z.ai</strong> → 使用第三方代理服务</li>
+</ul>
+<hr>
+<h2 id="四、安装与配置"><a href="#四、安装与配置" class="headerlink" title="四、安装与配置"></a>四、安装与配置</h2><h3 id="4-1-前置要求"><a href="#4-1-前置要求" class="headerlink" title="4.1 前置要求"></a>4.1 前置要求</h3><ul>
+<li><strong>OpenCode</strong> ≥ 1.0.150</li>
+<li><strong>Bun</strong> 或 <strong>Node.js</strong> ≥ 22.x</li>
+</ul>
+<h3 id="4-2-安装步骤"><a href="#4-2-安装步骤" class="headerlink" title="4.2 安装步骤"></a>4.2 安装步骤</h3><p><strong>步骤 1：安装 OpenCode</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">curl -fsSL https://opencode.ai/install | bash</span><br><span class="line"></span><br><span class="line"><span class="comment"># 验证版本</span></span><br><span class="line">opencode --version  <span class="comment"># 需 ≥ 1.0.150</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>步骤 2：安装 Oh-My-OpenCode</strong></p>
+<p>推荐方式（互动式安装）：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 使用 Bun（推荐）</span></span><br><span class="line">bunx oh-my-opencode install</span><br><span class="line"></span><br><span class="line"><span class="comment"># 或使用 npx</span></span><br><span class="line">npx oh-my-opencode install</span><br></pre></td></tr></table></figure>
+
+<p>安装程序会询问你的订阅情况（Claude Pro&#x2F;Max、ChatGPT Plus、Gemini、GitHub Copilot 等），自动生成最佳配置。</p>
+<p><strong>步骤 3：认证模型提供商</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">opencode auth login</span><br></pre></td></tr></table></figure>
+
+<p>按提示选择：</p>
+<ul>
+<li><strong>Anthropic（Claude）</strong> → Claude Pro&#x2F;Max OAuth</li>
+<li><strong>Google（Gemini）</strong> → Antigravity OAuth（支持多账号负载均衡）</li>
+<li><strong>OpenAI &#x2F; GitHub Copilot</strong> → 对应认证流程</li>
+</ul>
+<p><strong>步骤 4：验证安装</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 检查配置</span></span><br><span class="line"><span class="built_in">cat</span> ~/.config/opencode/opencode.json  <span class="comment"># 应包含 &quot;oh-my-opencode&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看可用模型</span></span><br><span class="line">opencode models</span><br></pre></td></tr></table></figure>
+
+<h3 id="4-3-卸载"><a href="#4-3-卸载" class="headerlink" title="4.3 卸载"></a>4.3 卸载</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 编辑配置移除插件</span></span><br><span class="line"><span class="comment"># ~/.config/opencode/opencode.json</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 删除配置文件</span></span><br><span class="line"><span class="built_in">rm</span> -f ~/.config/opencode/oh-my-opencode.json</span><br><span class="line"><span class="built_in">rm</span> -f .opencode/oh-my-opencode.json</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="五、配置自定义（进阶）"><a href="#五、配置自定义（进阶）" class="headerlink" title="五、配置自定义（进阶）"></a>五、配置自定义（进阶）</h2><h3 id="5-1-配置文件位置"><a href="#5-1-配置文件位置" class="headerlink" title="5.1 配置文件位置"></a>5.1 配置文件位置</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">~/.config/opencode/oh-my-opencode.json  <span class="comment"># 支持 JSONC 注释</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="5-2-常用自定义示例"><a href="#5-2-常用自定义示例" class="headerlink" title="5.2 常用自定义示例"></a>5.2 常用自定义示例</h3><p><strong>代理模型自定义</strong>:</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;agents&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;oracle&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span> <span class="attr">&quot;model&quot;</span><span class="punctuation">:</span> <span class="string">&quot;openai/gpt-5.2&quot;</span> <span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;explore&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span> </span><br><span class="line">      <span class="attr">&quot;model&quot;</span><span class="punctuation">:</span> <span class="string">&quot;anthropic/claude-haiku-4-5&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;temperature&quot;</span><span class="punctuation">:</span> <span class="number">0.3</span></span><br><span class="line">    <span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;multimodal-looker&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span> <span class="attr">&quot;disable&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span> <span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>类别（Categories）配置</strong>:</p>
+<p>用于 <code>delegate_task</code> 时指定领域模型：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;categories&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;visual-engineering&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span> </span><br><span class="line">      <span class="attr">&quot;model&quot;</span><span class="punctuation">:</span> <span class="string">&quot;google/gemini-3-pro-preview&quot;</span> </span><br><span class="line">    <span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;ultrabrain&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span> </span><br><span class="line">      <span class="attr">&quot;model&quot;</span><span class="punctuation">:</span> <span class="string">&quot;openai/gpt-5.2-codex&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;variant&quot;</span><span class="punctuation">:</span> <span class="string">&quot;xhigh&quot;</span></span><br><span class="line">    <span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p>视觉任务会自动使用 Gemini，深度编码任务使用 GPT-5.2 Codex。</p>
+<p><strong>后台任务并发配置</strong>:</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;background_task&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;defaultConcurrency&quot;</span><span class="punctuation">:</span> <span class="number">5</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;providerConcurrency&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span> <span class="attr">&quot;anthropic&quot;</span><span class="punctuation">:</span> <span class="number">3</span> <span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>启用 tmux 可视化</strong>:</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;tmux&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span> <span class="attr">&quot;enabled&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span> <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p>在 tmux 中可以看到并行代理的执行状态，非常直观。</p>
+<hr>
+<h2 id="六、高级功能"><a href="#六、高级功能" class="headerlink" title="六、高级功能"></a>六、高级功能</h2><h3 id="6-1-钩子（Hooks）系统"><a href="#6-1-钩子（Hooks）系统" class="headerlink" title="6.1 钩子（Hooks）系统"></a>6.1 钩子（Hooks）系统</h3><p>OMO 内置 25+ 钩子，可以精细控制代理行为：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;disabled_hooks&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="string">&quot;comment-checker&quot;</span><span class="punctuation">]</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>重要钩子说明</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>钩子名</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>todo-continuation-enforcer</code></td>
+<td>强制完成 TODO，不允许遗漏</td>
+</tr>
+<tr>
+<td><code>ralph-loop</code></td>
+<td>防止无限循环，检测重复模式</td>
+</tr>
+<tr>
+<td><code>context-window-monitor</code></td>
+<td>上下文窗口管理，防止超出限制</td>
+</tr>
+</tbody></table>
+<h3 id="6-2-技能（Skills）系统"><a href="#6-2-技能（Skills）系统" class="headerlink" title="6.2 技能（Skills）系统"></a>6.2 技能（Skills）系统</h3><p>自定义技能支持浏览器自动化（Playwright 或 agent-browser）：</p>
+<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="section"># skill: web-analyzer</span></span><br><span class="line"></span><br><span class="line">使用 Playwright 分析网页性能</span><br><span class="line"></span><br><span class="line"><span class="section">## 触发条件</span></span><br><span class="line">当用户要求分析网页加载性能时</span><br><span class="line"></span><br><span class="line"><span class="section">## 执行步骤</span></span><br><span class="line"><span class="bullet">1.</span> 使用 Playwright 打开目标网页</span><br><span class="line"><span class="bullet">2.</span> 收集 Performance API 数据</span><br><span class="line"><span class="bullet">3.</span> 分析关键指标（FCP, LCP, TTI）</span><br><span class="line"><span class="bullet">4.</span> 生成优化建议报告</span><br></pre></td></tr></table></figure>
+
+<h3 id="6-3-MCP（Model-Context-Protocol）"><a href="#6-3-MCP（Model-Context-Protocol）" class="headerlink" title="6.3 MCP（Model Context Protocol）"></a>6.3 MCP（Model Context Protocol）</h3><p>内置 MCP 服务器：</p>
+<ul>
+<li><strong>websearch</strong> - 网页搜索</li>
+<li><strong>context7</strong> - 代码库语义搜索</li>
+<li><strong>grep_app</strong> - 代码片段查找</li>
+</ul>
+<p>可以禁用不需要的 MCP：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;disabled_mcp&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="string">&quot;websearch&quot;</span><span class="punctuation">]</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="6-4-LSP-支持"><a href="#6-4-LSP-支持" class="headerlink" title="6.4 LSP 支持"></a>6.4 LSP 支持</h3><p>添加语言服务器获得更智能的代码分析：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;lsp&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;typescript-language-server&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">      <span class="attr">&quot;command&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="string">&quot;typescript-language-server&quot;</span><span class="punctuation">,</span> <span class="string">&quot;--stdio&quot;</span><span class="punctuation">]</span></span><br><span class="line">    <span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;rust-analyzer&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">      <span class="attr">&quot;command&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="string">&quot;rust-analyzer&quot;</span><span class="punctuation">]</span></span><br><span class="line">    <span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="七、最佳实践与技巧"><a href="#七、最佳实践与技巧" class="headerlink" title="七、最佳实践与技巧"></a>七、最佳实践与技巧</h2><h3 id="7-1-任务模式选择指南"><a href="#7-1-任务模式选择指南" class="headerlink" title="7.1 任务模式选择指南"></a>7.1 任务模式选择指南</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">小任务（&lt; 10 分钟）→ 直接用 ulw</span><br><span class="line">│</span><br><span class="line">大任务（&gt; 30 分钟）→ 必用 Prometheus 规划模式</span><br><span class="line">│</span><br><span class="line">多会话项目 → 计划文件自动保存，/start-work 继续</span><br><span class="line">│</span><br><span class="line">紧急修复 → ulw + 明确目标</span><br><span class="line">│</span><br><span class="line">架构重构 → Prometheus + Oracle 审阅</span><br></pre></td></tr></table></figure>
+
+<h3 id="7-2-提示词技巧"><a href="#7-2-提示词技巧" class="headerlink" title="7.2 提示词技巧"></a>7.2 提示词技巧</h3><p><strong>高效提示公式</strong>:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">[上下文] + [具体目标] + [约束条件] + [ulw 可选]</span><br><span class="line"></span><br><span class="line">示例：</span><br><span class="line">&quot;在这个 Express.js 项目中 [上下文]，</span><br><span class="line">添加 JWT 认证中间件 [目标]，</span><br><span class="line">使用 passport-jwt 库，不要改动现有路由 [约束]，</span><br><span class="line">ulw [全自动模式]&quot;</span><br></pre></td></tr></table></figure>
+
+<h3 id="7-3-模型选择建议"><a href="#7-3-模型选择建议" class="headerlink" title="7.3 模型选择建议"></a>7.3 模型选择建议</h3><table>
+<thead>
+<tr>
+<th>任务类型</th>
+<th>推荐模型</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>快速查询</td>
+<td>Claude Haiku 4.5</td>
+<td>最快最便宜</td>
+</tr>
+<tr>
+<td>日常开发</td>
+<td>Claude Sonnet 4.5</td>
+<td>性价比平衡</td>
+</tr>
+<tr>
+<td>架构设计</td>
+<td>Claude Opus 4.5</td>
+<td>最高质量</td>
+</tr>
+<tr>
+<td>深度编码</td>
+<td>GPT-5.2 Codex</td>
+<td>代码生成最强</td>
+</tr>
+<tr>
+<td>视觉分析</td>
+<td>Gemini-3 Pro</td>
+<td>多模态能力</td>
+</tr>
+</tbody></table>
+<h3 id="7-4-性能优化"><a href="#7-4-性能优化" class="headerlink" title="7.4 性能优化"></a>7.4 性能优化</h3><ol>
+<li><strong>限制并发数</strong> - 根据 API 配额调整 <code>defaultConcurrency</code></li>
+<li><strong>禁用不常用代理</strong> - 如不用图片分析可禁用 <code>multimodal-looker</code></li>
+<li><strong>使用本地模型</strong> - 简单查询可用 Ollama 本地模型</li>
+<li><strong>合理配置钩子</strong> - 只启用必要的钩子减少开销</li>
+</ol>
+<hr>
+<h2 id="八、故障排除"><a href="#八、故障排除" class="headerlink" title="八、故障排除"></a>八、故障排除</h2><h3 id="常见问题解决"><a href="#常见问题解决" class="headerlink" title="常见问题解决"></a>常见问题解决</h3><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>解决方案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>配置不生效</td>
+<td>检查 OpenCode 版本（&gt;1.0.132），删除旧配置重装</td>
+</tr>
+<tr>
+<td>模型不可用</td>
+<td>运行 <code>opencode models</code> 检查，重新 <code>auth login</code></td>
+</tr>
+<tr>
+<td>并发问题</td>
+<td>查看后台任务日志，降低 <code>defaultConcurrency</code></td>
+</tr>
+<tr>
+<td>卡死&#x2F;无响应</td>
+<td>检查 tmux 状态，查看后台任务是否超时</td>
+</tr>
+<tr>
+<td>代理不执行</td>
+<td>确认代理未被禁用，检查模型配置是否正确</td>
+</tr>
+</tbody></table>
+<h3 id="调试技巧"><a href="#调试技巧" class="headerlink" title="调试技巧"></a>调试技巧</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看详细日志</span></span><br><span class="line">opencode --verbose</span><br><span class="line"></span><br><span class="line"><span class="comment"># 检查代理状态</span></span><br><span class="line"><span class="built_in">cat</span> .sisyphus/state.json</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看计划文件</span></span><br><span class="line"><span class="built_in">ls</span> -la .sisyphus/plans/</span><br><span class="line"></span><br><span class="line"><span class="comment"># 手动测试代理</span></span><br><span class="line">@oracle 分析当前项目架构</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="九、版本更新"><a href="#九、版本更新" class="headerlink" title="九、版本更新"></a>九、版本更新</h2><p>OMO 会自动检查更新，也可手动更新：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">bunx oh-my-opencode install</span><br></pre></td></tr></table></figure>
+
+<p>查看最新版本：<a target="_blank" rel="noopener" href="https://github.com/code-yeongyu/oh-my-opencode/releases">GitHub Releases</a></p>
+<h3 id="v3-2-1-新特性"><a href="#v3-2-1-新特性" class="headerlink" title="v3.2.1 新特性"></a>v3.2.1 新特性</h3><ul>
+<li>✅ 修复后台代理并发槽泄漏问题</li>
+<li>✅ 支持 GitHub Copilot Gemini 模型预览</li>
+<li>✅ Hephaestus 代理已稳定（v3.2.0 引入）</li>
+</ul>
+<hr>
+<h2 id="十、与其他工具对比"><a href="#十、与其他工具对比" class="headerlink" title="十、与其他工具对比"></a>十、与其他工具对比</h2><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>工作模式</th>
+<th>优势</th>
+<th>劣势</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>OMO</strong></td>
+<td>多代理协作</td>
+<td>专业化分工，并行高效</td>
+<td>配置较复杂</td>
+</tr>
+<tr>
+<td><strong>Claude Code</strong></td>
+<td>单代理</td>
+<td>简单易用，开箱即用</td>
+<td>复杂任务效率较低</td>
+</tr>
+<tr>
+<td><strong>Cursor</strong></td>
+<td>单代理+IDE</td>
+<td>深度 IDE 集成</td>
+<td>仅限编辑器内使用</td>
+</tr>
+<tr>
+<td><strong>GitHub Copilot</strong></td>
+<td>代码补全</td>
+<td>实时补全，低延迟</td>
+<td>非完整代理</td>
+</tr>
+</tbody></table>
+<h3 id="选择建议"><a href="#选择建议" class="headerlink" title="选择建议"></a>选择建议</h3><ul>
+<li><strong>OMO 适合</strong>: 复杂项目、需要多步骤协调、追求极致效率的开发者</li>
+<li><strong>Claude Code 适合</strong>: 快速原型、简单任务、不想配置的用户</li>
+<li><strong>Cursor 适合</strong>: 习惯在 IDE 内工作、重视代码补全的开发者</li>
+</ul>
+<hr>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>Oh-My-OpenCode 代表了 AI 编程的<strong>新范式</strong>——从单兵作战到团队协作。11 个专业代理各司其职，Prometheus 负责规划，Sisyphus 负责编排，Hephaestus 负责深度编码，Oracle 负责审查…这种分工模式让 AI 能够处理越来越复杂的软件开发任务。</p>
+<p><strong>核心价值</strong>：</p>
+<ul>
+<li>🚀 <strong>效率倍增</strong> - 并行代理同时处理不同子任务</li>
+<li>🎯 <strong>专业化</strong> - 每个代理专注自己擅长的领域</li>
+<li>📋 <strong>可规划</strong> - 复杂任务先规划后执行，避免返工</li>
+<li>🔧 <strong>可定制</strong> - 丰富的配置选项，适应不同工作流</li>
+</ul>
+<p><strong>下一步行动</strong>：</p>
+<ol>
+<li>安装 OpenCode 和 OMO</li>
+<li>从简单的 <code>ulw</code> 任务开始体验</li>
+<li>逐步尝试 Prometheus 规划模式</li>
+<li>根据需求自定义代理和配置</li>
+</ol>
+<p>让代理为你编码，享受真正的”Ultrawork”！</p>
+<hr>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><ol>
+<li><strong>Oh-My-OpenCode GitHub</strong>: <a target="_blank" rel="noopener" href="https://github.com/code-yeongyu/oh-my-opencode">github.com&#x2F;code-yeongyu&#x2F;oh-my-opencode</a></li>
+<li><strong>OpenCode 官网</strong>: <a target="_blank" rel="noopener" href="https://opencode.ai/">opencode.ai</a></li>
+<li><strong>本文参考的微信文章</strong>: 《Oh-My-OpenCode 3.2.1从新手到专家完整操作手册》by 码农不器</li>
+</ol>
+<hr>
+<p><em>本文基于 OMO v3.2.1 版本整理，如有更新请以官方文档为准。</em></p>
+
+      </div>
+    </div>
+  </div>
+  <nav class="turn" aria-label="More stories">
+    <a href="/en/2026/02/04/litellm-go-code-analysis/"><span>Newer</span>One Go client for many language models</a>
+    <a class="next" href="/en/2026/01/30/moltbot-memory-mechanism/"><span>Older</span>Inside Moltbot’s local memory</a>
+  </nav>
+</article>
+<dialog id="viewer" aria-label="Image viewer"><button data-dismiss aria-label="Close image"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><img alt=""></dialog>
+</main>
+  <footer class="wrap">
+    <a class="signature" href="/"><img src="/studio/mark.svg" alt="">© 2026 Franklin</a>
+    <nav aria-label="Footer">
+      <a href="/en/timeline/">Timeline</a>
+      <a href="/en/links/">Friends</a>
+      <a target="_blank" rel="noopener" href="https://github.com/wufulin">GitHub</a>
+      <a href="/atom.xml"><svg class="icon" aria-hidden="true"><use href="#i-rss"/></svg> RSS (ZH)</a>
+    </nav>
+    <a class="up" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg> Back to top</a>
+  </footer>
+  <dialog id="finder" aria-label="Full-text search">
+    <div class="query">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="text" inputmode="search" enterkeyhint="search" aria-label="Search titles, text and tags" placeholder="Search titles, text and tags…" autofocus>
+      <button data-dismiss aria-label="Close search"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <p role="status"></p>
+    <div class="matches"></div>
+  </dialog>
+  <div role="status" class="toast"></div>
+</body>
+</html>

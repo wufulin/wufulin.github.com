@@ -1,170 +1,120 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Moltbot完全指南:打造你的24/7个人AI助手 | Franklin爱家</title><meta name="author" content="Franklin"><meta name="copyright" content="Franklin"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="前言想象一下,如果有一个 AI 助手,能够在你常用的任何聊天软件中随时待命,记得你说的每一句话,还能主动提醒你重要事项——这不是科幻电影,而是Moltbot正在实现的未来。 2026 年开年,Moltbot 作为一个开源个人 AI 助手项目引爆了技术圈,甚至让 Mac mini 一度卖断货。它让 Claude、GPT 等大模型 AI 真正融入我们的日常工作和生活,成为第一个”有记忆、会主动”的 A">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Moltbot完全指南:打造你的24&#x2F;7个人AI助手">
-<meta property="og:url" content="https://wufulin.github.io/2026/01/27/moltbot-tutorial/index.html">
-<meta property="og:site_name" content="Franklin爱家">
-<meta property="og:description" content="前言想象一下,如果有一个 AI 助手,能够在你常用的任何聊天软件中随时待命,记得你说的每一句话,还能主动提醒你重要事项——这不是科幻电影,而是Moltbot正在实现的未来。 2026 年开年,Moltbot 作为一个开源个人 AI 助手项目引爆了技术圈,甚至让 Mac mini 一度卖断货。它让 Claude、GPT 等大模型 AI 真正融入我们的日常工作和生活,成为第一个”有记忆、会主动”的 A">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://wufulin.github.io/img/default_cover5.jpg">
-<meta property="article:published_time" content="2026-01-27T04:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-22T14:13:15.284Z">
-<meta property="article:author" content="Franklin">
-<meta property="article:tag" content="AI Agent">
-<meta property="article:tag" content="AI助手">
-<meta property="article:tag" content="Moltbot">
-<meta property="article:tag" content="开源项目">
-<meta property="article:tag" content="自动化">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://wufulin.github.io/img/default_cover5.jpg"><script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Moltbot完全指南:打造你的24/7个人AI助手",
-  "url": "https://wufulin.github.io/2026/01/27/moltbot-tutorial/",
-  "image": "https://wufulin.github.io/img/default_cover5.jpg",
-  "datePublished": "2026-01-27T04:00:00.000Z",
-  "dateModified": "2026-12-22T14:13:15.284Z",
-  "author": [
-    {
-      "@type": "Person",
-      "name": "Franklin",
-      "url": "https://wufulin.github.io"
-    }
-  ]
-}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://wufulin.github.io/2026/01/27/moltbot-tutorial/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
-    (() => {
-      
-    const saveToLocal = {
-      set: (key, value, ttl) => {
-        if (!ttl) return
-        const expiry = Date.now() + ttl * 86400000
-        localStorage.setItem(key, JSON.stringify({ value, expiry }))
-      },
-      get: key => {
-        const itemStr = localStorage.getItem(key)
-        if (!itemStr) return undefined
-        const { value, expiry } = JSON.parse(itemStr)
-        if (Date.now() > expiry) {
-          localStorage.removeItem(key)
-          return undefined
-        }
-        return value
-      }
-    }
-
-    window.btf = {
-      saveToLocal,
-      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
-        const script = document.createElement('script')
-        script.src = url
-        script.async = true
-        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
-        script.onload = script.onreadystatechange = () => {
-          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
-        }
-        script.onerror = reject
-        document.head.appendChild(script)
-      }),
-      getCSS: (url, id) => new Promise((resolve, reject) => {
-        const link = document.createElement('link')
-        link.rel = 'stylesheet'
-        link.href = url
-        if (id) link.id = id
-        link.onload = link.onreadystatechange = () => {
-          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
-        }
-        link.onerror = reject
-        document.head.appendChild(link)
-      }),
-      addGlobalFn: (key, fn, name = false, parent = window) => {
-        if (!false && key.startsWith('pjax')) return
-        const globalFn = parent.globalFn || {}
-        globalFn[key] = globalFn[key] || {}
-        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
-        parent.globalFn = globalFn
-      }
-    }
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#152544">
+  <title>Moltbot完全指南:打造你的24/7个人AI助手 · Franklin 的夜航手记</title>
+  <meta name="description" content="Moltbot完全指南:打造你的24/7个人AI助手">
+  <link rel="canonical" href="https://wufulin.github.io/2026/01/27/moltbot-tutorial/">
+  <link rel="alternate" hreflang="zh-CN" href="https://wufulin.github.io/2026/01/27/moltbot-tutorial/">
+  <link rel="alternate" hreflang="en" href="https://wufulin.github.io/en/2026/01/27/moltbot-tutorial/">
+  <meta property="og:image" content="https://wufulin.github.io/journal/flight.webp">
+  <link rel="icon" href="/studio/mark.svg">
+  <link rel="alternate" type="application/atom+xml" title="Franklin爱家" href="/atom.xml">
+  <link rel="preload" href="/studio/outfit.woff2" as="font" type="font/woff2" crossorigin>
   
-      
-      const activateDarkMode = () => {
-        document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
-        }
-      }
-      const activateLightMode = () => {
-        document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
-        }
-      }
+  <script>
+    try {
+      if (localStorage.getItem('journal:theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/journal/journal.css">
+  <link rel="stylesheet" href="/journal/reader.css">
+  <script src="/journal/journal.js" defer></script>
+  <script src="/journal/reader.js" defer></script>
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 4v15c3 0 7 0 10 2 3-2 7-2 10-2V4c-3 0-7 0-10 2Zm0 0v15"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3.8 21a8.2 6.3 0 1 1 16.4 0"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3a9.1 9.1 0 1 0 10.8 11Z"/><path d="M18 3v5m-2.5-2.5h5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 7 1-5.05 4.93 1.19 6.95L12 17.9l-6.24 3.28 1.19-6.95L1.9 9.3l7-1z"/></symbol>
+  <symbol id="i-constellation" viewBox="0 0 24 24"><circle cx="4" cy="15" r="2"/><circle cx="10" cy="5" r="2"/><circle cx="20" cy="10" r="2"/><circle cx="15" cy="19" r="2"/><path d="m5 13 4-6m3-1 6 3m1 3-3 5M6 16l7 2"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 18V6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 4a1 1 0 0 1 1-1h8l9 9a1.3 1.3 0 0 1 0 2l-7 7a1.3 1.3 0 0 1-2 0l-9-9z"/><circle cx="8" cy="8" r="1"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="5" rx="1.5"/><path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9m-10 5h4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 5h.5M9 5h11M4 12h.5M9 12h11M4 19h.5M9 19h11"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2q2 0 4-2.5m6-8Q17 6 19 6h2m-3-3 3 3-3 3"/></symbol>
+  <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 4a16 16 0 0 1 16 16M4 10a10 10 0 0 1 10 10"/><circle cx="5.5" cy="18.5" r="1.5"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="m2 10 20-8-8 20-3-9-9-3Zm9 3L22 2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></symbol>
+</svg>
 
-      btf.activateDarkMode = activateDarkMode
-      btf.activateLightMode = activateLightMode
-
-      const theme = saveToLocal.get('theme')
-    
-          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="sky strip">
+    <div class="mast">
+      <a href="/" class="brand" aria-label="Franklin 的工作室"><img src="/studio/mark.svg" alt=""><span>Franklin<b>.</b></span></a>
+      <nav class="glass" aria-label="主导航">
         
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
-      }
+          <a href="/" aria-label="工作室" ><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>工作室</span></a>
+        
+          <a href="/#works" aria-label="作品" ><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>作品</span></a>
+        
+          <a href="/blog/" aria-label="博客" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>博客</span></a>
+        
+          <a href="/about/" aria-label="关于" ><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span>关于</span></a>
+        
+      </nav>
+      <div class="tools">
+        <button hidden class="glass" id="search" title="搜索文章 (⌘/Ctrl K)" aria-label="搜索文章"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><kbd>⌘ K</kbd></button>
+        <button hidden class="glass" id="theme" aria-label="切换夜间阅读"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+        <a class="glass language" href="/en/2026/01/27/moltbot-tutorial/" lang="en" aria-label="English" title="English">EN</a>
+      </div>
+    </div>
     
-      
-    const detectApple = () => {
-      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
-        document.documentElement.classList.add('apple')
-      }
-    }
-    detectApple()
+  </header>
+  <main id="main" class="wrap">
+<article class="story">
+  <div class="progress" aria-hidden="true"></div>
+  <a class="back" href="/blog/"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg> 夜航手记</a>
+  <header class="lead">
+    <div>
+      <div class="meta">
   
-    })()
-  </script><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: undefined,
-  translate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":true},
-  copy: {
-    success: '复制成功',
-    error: '复制失败',
-    noSupport: '浏览器不支持'
-  },
-  relativeDate: {
-    homepage: false,
-    post: false
-  },
-  runtime: '',
-  dateSuffix: {
-    just: '刚刚',
-    min: '分钟前',
-    hour: '小时前',
-    day: '天前',
-    month: '个月前'
-  },
-  copyright: undefined,
-  lightbox: 'null',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.12.0/dist/infinitegrid.min.js',
-    buttonText: '加载更多'
-  },
-  isPhotoFigcaption: false,
-  islazyloadPlugin: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: 'Moltbot完全指南:打造你的24/7个人AI助手',
-  isHighlightShrink: false,
-  isToc: true,
-  pageType: 'post'
-}</script><meta name="generator" content="Hexo 8.1.1"><link rel="alternate" href="/atom.xml" title="Franklin爱家" type="application/atom+xml">
-</head><body><div class="bg-animation" id="web_bg" style="background-color: #F4EFEB;"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">10</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">34</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 文章</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/timeline/"><i class="fa-fw fas fa-clock"></i><span> 时间线</span></a></div><div class="menus_item"><a class="site-page" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/default_cover5.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Franklin爱家</span></a><a class="nav-page-title" href="/"><span class="site-name">Moltbot完全指南:打造你的24/7个人AI助手</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 文章</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/timeline/"><i class="fa-fw fas fa-clock"></i><span> 时间线</span></a></div><div class="menus_item"><a class="site-page" href="/links/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Moltbot完全指南:打造你的24/7个人AI助手</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-01-27T04:00:00.000Z" title="发表于 2026-01-27 12:00:00">2026-01-27</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-22T14:13:15.284Z" title="更新于 2026-12-22 22:13:15">2026-12-22</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%8A%80%E6%9C%AF%E6%95%99%E7%A8%8B/">技术教程</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">3.7k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>12分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>想象一下,如果有一个 AI 助手,能够在你常用的任何聊天软件中随时待命,记得你说的每一句话,还能主动提醒你重要事项——这不是科幻电影,而是<strong>Moltbot</strong>正在实现的未来。</p>
+    <a href="/categories/%E6%8A%80%E6%9C%AF%E6%95%99%E7%A8%8B/" data-category="技术教程">技术教程</a>
+  
+  <time datetime="2026-01-27">2026.01.27</time>
+  <span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>13 分钟</span>
+</div>
+
+      <h1 >Moltbot完全指南:打造你的24/7个人AI助手</h1>
+      <div class="chips"><a href="/tags/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/"># 开源项目</a><a href="/tags/AI-Agent/"># AI Agent</a><a href="/tags/Moltbot/"># Moltbot</a><a href="/tags/AI%E5%8A%A9%E6%89%8B/"># AI助手</a><a href="/tags/%E8%87%AA%E5%8A%A8%E5%8C%96/"># 自动化</a></div>
+    </div>
+    
+<span class="art" data-tile="1"><img loading="eager" src="/journal/leaves-3.webp" alt="" width="1672" height="940"></span>
+
+  </header>
+  
+  <div class="reading">
+    <aside aria-label="阅读工具">
+      <div class="reading-tools">
+        <div class="sizes" hidden>
+          <button id="smaller" aria-label="缩小字号" title="缩小字号">A−</button>
+          <button id="larger" aria-label="放大字号" title="放大字号">A+</button>
+        </div>
+        <button hidden class="star" data-save="moltbot-tutorial" aria-label="收藏文章" title="收藏文章" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></button>
+
+        <button hidden id="link" aria-label="复制文章链接" title="复制文章链接"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+        <a href="#top" aria-label="回到顶部" title="回到顶部"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg></a>
+      </div>
+      
+        <details class="outline"><summary>文章目录</summary><nav lang="zh-CN" aria-label="文章目录"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-text">前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E4%BB%80%E4%B9%88%E6%98%AF-Moltbot"><span class="toc-text">一、什么是 Moltbot?</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E5%AE%9A%E4%B9%89"><span class="toc-text">核心定义</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9%E5%AF%B9%E6%AF%94"><span class="toc-text">核心特点对比</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E7%90%86%E5%BF%B5"><span class="toc-text">核心理念</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81Moltbot-%E7%9A%84%E6%A0%B8%E5%BF%83%E6%9E%B6%E6%9E%84"><span class="toc-text">二、Moltbot 的核心架构</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E5%B1%82-Gateway-%E7%BD%91%E5%85%B3"><span class="toc-text">第一层:Gateway 网关</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E5%B1%82-Channels-%E6%B8%A0%E9%81%93"><span class="toc-text">第二层:Channels 渠道</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%89%E5%B1%82-LLM-%E5%A4%A7%E6%A8%A1%E5%9E%8B"><span class="toc-text">第三层:LLM 大模型</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E5%9B%9B%E5%A4%A7%E6%A0%B8%E5%BF%83%E4%BC%98%E5%8A%BF"><span class="toc-text">三、四大核心优势</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%85%A8%E6%B8%A0%E9%81%93%E6%97%A0%E7%BC%9D%E6%8E%A5%E5%85%A5"><span class="toc-text">1. 全渠道无缝接入</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%8C%81%E4%B9%85%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F"><span class="toc-text">2. 持久记忆系统</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E4%B8%BB%E5%8A%A8%E6%8E%A8%E9%80%81%E8%83%BD%E5%8A%9B"><span class="toc-text">3. 主动推送能力</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-Skills-%E6%8A%80%E8%83%BD%E7%B3%BB%E7%BB%9F"><span class="toc-text">4. Skills 技能系统</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97"><span class="toc-text">四、快速安装配置指南</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%8E%AF%E5%A2%83%E8%A6%81%E6%B1%82"><span class="toc-text">环境要求</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5-%E5%85%A8%E5%B1%80%E5%AE%89%E8%A3%85"><span class="toc-text">第一步:全局安装</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5-%E8%BF%90%E8%A1%8C%E9%85%8D%E7%BD%AE%E5%90%91%E5%AF%BC"><span class="toc-text">第二步:运行配置向导</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5-%E9%AA%8C%E8%AF%81%E5%AE%89%E8%A3%85"><span class="toc-text">第三步:验证安装</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E5%AE%9E%E6%88%98%E9%85%8D%E7%BD%AE-%E8%BF%9E%E6%8E%A5-Discord"><span class="toc-text">五、实战配置:连接 Discord</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%AD%A5%E9%AA%A4-1-%E5%88%9B%E5%BB%BA-Discord-Bot"><span class="toc-text">步骤 1:创建 Discord Bot</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%AD%A5%E9%AA%A4-2-%E9%85%8D%E7%BD%AE-Bot-%E6%9D%83%E9%99%90"><span class="toc-text">步骤 2:配置 Bot 权限</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%AD%A5%E9%AA%A4-3-%E9%82%80%E8%AF%B7-Bot-%E5%88%B0%E6%9C%8D%E5%8A%A1%E5%99%A8"><span class="toc-text">步骤 3:邀请 Bot 到服务器</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%AD%A5%E9%AA%A4-4-%E9%85%8D%E7%BD%AE-Moltbot"><span class="toc-text">步骤 4:配置 Moltbot</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%AD%A5%E9%AA%A4-5-%E6%B5%8B%E8%AF%95%E5%AF%B9%E8%AF%9D"><span class="toc-text">步骤 5:测试对话</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81AI-%E6%A8%A1%E5%9E%8B%E9%85%8D%E7%BD%AE%E8%AF%A6%E8%A7%A3"><span class="toc-text">六、AI 模型配置详解</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%B9%E6%A1%88%E4%B8%80-%E5%AE%98%E6%96%B9-Anthropic-API"><span class="toc-text">方案一:官方 Anthropic API</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%B9%E6%A1%88%E4%BA%8C-%E7%AC%AC%E4%B8%89%E6%96%B9-API-%E4%BB%A3%E7%90%86-%E6%8E%A8%E8%8D%90%E5%9B%BD%E5%86%85%E7%94%A8%E6%88%B7"><span class="toc-text">方案二:第三方 API 代理(推荐国内用户)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%B9%E6%A1%88%E4%B8%89-OAuth-%E8%AE%A2%E9%98%85%E8%AE%A4%E8%AF%81"><span class="toc-text">方案三:OAuth 订阅认证</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E5%AE%9E%E7%94%A8-Skills-%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B"><span class="toc-text">七、实用 Skills 配置示例</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E7%BD%91%E9%A1%B5%E6%90%9C%E7%B4%A2-Skill"><span class="toc-text">1. 网页搜索 Skill</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%96%87%E4%BB%B6%E6%93%8D%E4%BD%9C-Skill"><span class="toc-text">2. 文件操作 Skill</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%B5%8F%E8%A7%88%E5%99%A8-Skill"><span class="toc-text">3. 浏览器 Skill</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E8%87%AA%E5%AE%9A%E4%B9%89-Skill"><span class="toc-text">4. 自定义 Skill</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E6%88%90%E6%9C%AC%E4%BC%B0%E7%AE%97%E4%B8%8E%E4%BC%98%E5%8C%96"><span class="toc-text">八、成本估算与优化</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%88%90%E6%9C%AC%E4%BC%98%E5%8C%96%E5%BB%BA%E8%AE%AE"><span class="toc-text">成本优化建议</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B9%9D%E3%80%81%E4%B8%8E%E5%85%B6%E4%BB%96%E6%96%B9%E6%A1%88%E5%AF%B9%E6%AF%94"><span class="toc-text">九、与其他方案对比</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%80%89%E6%8B%A9%E5%BB%BA%E8%AE%AE"><span class="toc-text">选择建议</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E3%80%81%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98-FAQ"><span class="toc-text">十、常见问题 FAQ</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Q1-Moltbot-%E9%9C%80%E8%A6%81-VPS-%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%90%97"><span class="toc-text">Q1: Moltbot 需要 VPS 服务器吗?</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q2-%E6%B2%A1%E6%9C%89%E6%B5%B7%E5%A4%96%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%80%8E%E4%B9%88%E8%8E%B7%E5%8F%96-Claude-API"><span class="toc-text">Q2: 没有海外信用卡怎么获取 Claude API?</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q3-Moltbot-%E6%94%AF%E6%8C%81%E4%B8%AD%E6%96%87%E5%90%97"><span class="toc-text">Q3: Moltbot 支持中文吗?</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q4-%E5%A6%82%E4%BD%95%E4%BF%9D%E8%AF%81%E5%AF%B9%E8%AF%9D%E9%9A%90%E7%A7%81"><span class="toc-text">Q4: 如何保证对话隐私?</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q5-%E9%81%87%E5%88%B0%E9%97%AE%E9%A2%98%E5%8E%BB%E5%93%AA%E9%87%8C%E6%B1%82%E5%8A%A9"><span class="toc-text">Q5: 遇到问题去哪里求助?</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q6-Windows-%E7%94%A8%E6%88%B7%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85"><span class="toc-text">Q6: Windows 用户如何安装?</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%B8%80%E3%80%81%E8%BF%9B%E9%98%B6%E7%8E%A9%E6%B3%95"><span class="toc-text">十一、进阶玩法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%A4%9A-Agent-%E5%8D%8F%E4%BD%9C"><span class="toc-text">1. 多 Agent 协作</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%87%AA%E5%8A%A8%E5%8C%96%E5%B7%A5%E4%BD%9C%E6%B5%81"><span class="toc-text">2. 自动化工作流</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%99%BA%E8%83%BD%E5%AE%B6%E5%B1%85%E9%9B%86%E6%88%90"><span class="toc-text">3. 智能家居集成</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E4%BB%A3%E7%A0%81%E5%BC%80%E5%8F%91%E8%BE%85%E5%8A%A9"><span class="toc-text">4. 代码开发辅助</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%BA%8C%E3%80%81%E5%AE%9E%E9%99%85%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF"><span class="toc-text">十二、实际应用场景</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%BA%E6%99%AF-1-%E4%B8%AA%E4%BA%BA%E4%BA%8B%E5%8A%A1%E5%8A%A9%E7%90%86"><span class="toc-text">场景 1:个人事务助理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%BA%E6%99%AF-2-%E7%9F%A5%E8%AF%86%E5%BA%93%E7%AE%A1%E7%90%86"><span class="toc-text">场景 2:知识库管理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%BA%E6%99%AF-3-%E7%BD%91%E9%A1%B5%E4%BB%BB%E5%8A%A1%E8%87%AA%E5%8A%A8%E5%8C%96"><span class="toc-text">场景 3:网页任务自动化</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%B8%89%E3%80%81%E6%80%BB%E7%BB%93%E4%B8%8E%E5%B1%95%E6%9C%9B"><span class="toc-text">十三、总结与展望</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E4%BB%B7%E5%80%BC"><span class="toc-text">核心价值</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#AI-Agent-%E7%9A%84%E6%9C%AA%E6%9D%A5"><span class="toc-text">AI Agent 的未来</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%8B%E4%B8%80%E6%AD%A5%E8%A1%8C%E5%8A%A8"><span class="toc-text">下一步行动</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99"><span class="toc-text">参考资料</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%99%84%E5%BD%95-%E6%9E%B6%E6%9E%84%E7%A4%BA%E6%84%8F%E5%9B%BE"><span class="toc-text">附录:架构示意图</span></a></li></ol></nav></details>
+      
+    </aside>
+    <div class="manuscript">
+      
+      <div class="prose" lang="zh-CN" id="original">
+        
+        
+        <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>想象一下,如果有一个 AI 助手,能够在你常用的任何聊天软件中随时待命,记得你说的每一句话,还能主动提醒你重要事项——这不是科幻电影,而是<strong>Moltbot</strong>正在实现的未来。</p>
 <p>2026 年开年,Moltbot 作为一个开源个人 AI 助手项目引爆了技术圈,甚至让 Mac mini 一度卖断货。它让 Claude、GPT 等大模型 AI 真正融入我们的日常工作和生活,成为第一个”有记忆、会主动”的 AI 助手。</p>
 <p>本文将带你从零开始,全面了解 Moltbot 的核心功能,并手把手教你搭建属于自己的 AI 助手。</p>
 <h2 id="一、什么是-Moltbot"><a href="#一、什么是-Moltbot" class="headerlink" title="一、什么是 Moltbot?"></a>一、什么是 Moltbot?</h2><h3 id="核心定义"><a href="#核心定义" class="headerlink" title="核心定义"></a>核心定义</h3><p><strong>Moltbot</strong>是由 Peter Steinberger(PSPDFKit 创始人)开发的开源个人 AI 助手框架。与传统 AI 聊天机器人不同,Moltbot 采用”<strong>无处不在</strong>“的设计理念——它直接运行在你熟悉的聊天软件中。</p>
@@ -651,138 +601,39 @@
 </ul>
 </li>
 </ol>
-<h2 id="附录-架构示意图"><a href="#附录-架构示意图" class="headerlink" title="附录:架构示意图"></a>附录:架构示意图</h2><div class="mermaid-wrap"><pre class="mermaid-src" data-config="{}" hidden>
-    graph TD
-A[用户] --&gt; B[聊天软件]
-B --&gt; C[Moltbot Gateway]
-C --&gt; D[Channels层]
-D --&gt; D1[Discord]
-D --&gt; D2[Telegram]
-D --&gt; D3[WhatsApp]
-C --&gt; E[Memory层]
-E --&gt; E1[对话历史]
-E --&gt; E2[知识库]
-C --&gt; F[Skills层]
-F --&gt; F1[网页搜索]
-F --&gt; F2[文件操作]
-F --&gt; F3[自定义插件]
-C --&gt; G[LLM层]
-G --&gt; G1[Claude API]
-G --&gt; G2[GPT API]
-G --&gt; G3[本地模型]
-  </pre></div>
+<h2 id="附录-架构示意图"><a href="#附录-架构示意图" class="headerlink" title="附录:架构示意图"></a>附录:架构示意图</h2><figure class="diagram"><img alt="流程图" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNDE5LjAwNSA0MDguNSIgd2lkdGg9IjE0MTkuMDA1IiBoZWlnaHQ9IjQwOC41IiBzdHlsZT0iLS1iZzojZmFmNWU5Oy0tZmc6IzIwMmU0OTstLWFjY2VudDojYWY1NTJlO2JhY2tncm91bmQ6dmFyKC0tYmcpIj4KPHN0eWxlPgogIAogIHRleHQgeyBmb250LWZhbWlseTogJ091dGZpdCcsIHN5c3RlbS11aSwgc2Fucy1zZXJpZjsgfQogIHN2ZyB7CiAgICAvKiBEZXJpdmVkIGZyb20gLS1iZyBhbmQgLS1mZyAob3ZlcnJpZGFibGUgdmlhIC0tbGluZSwgLS1hY2NlbnQsIGV0Yy4pICovCiAgICAtLV90ZXh0OiAgICAgICAgICB2YXIoLS1mZyk7CiAgICAtLV90ZXh0LXNlYzogICAgICB2YXIoLS1tdXRlZCwgY29sb3ItbWl4KGluIHNyZ2IsIHZhcigtLWZnKSA2MCUsIHZhcigtLWJnKSkpOwogICAgLS1fdGV4dC1tdXRlZDogICAgdmFyKC0tbXV0ZWQsIGNvbG9yLW1peChpbiBzcmdiLCB2YXIoLS1mZykgNDAlLCB2YXIoLS1iZykpKTsKICAgIC0tX3RleHQtZmFpbnQ6ICAgIGNvbG9yLW1peChpbiBzcmdiLCB2YXIoLS1mZykgMjUlLCB2YXIoLS1iZykpOwogICAgLS1fbGluZTogICAgICAgICAgdmFyKC0tbGluZSwgY29sb3ItbWl4KGluIHNyZ2IsIHZhcigtLWZnKSA1MCUsIHZhcigtLWJnKSkpOwogICAgLS1fYXJyb3c6ICAgICAgICAgdmFyKC0tYWNjZW50LCBjb2xvci1taXgoaW4gc3JnYiwgdmFyKC0tZmcpIDg1JSwgdmFyKC0tYmcpKSk7CiAgICAtLV9ub2RlLWZpbGw6ICAgICB2YXIoLS1zdXJmYWNlLCBjb2xvci1taXgoaW4gc3JnYiwgdmFyKC0tZmcpIDMlLCB2YXIoLS1iZykpKTsKICAgIC0tX25vZGUtc3Ryb2tlOiAgIHZhcigtLWJvcmRlciwgY29sb3ItbWl4KGluIHNyZ2IsIHZhcigtLWZnKSAyMCUsIHZhcigtLWJnKSkpOwogICAgLS1fZ3JvdXAtZmlsbDogICAgdmFyKC0tYmcpOwogICAgLS1fZ3JvdXAtaGRyOiAgICAgY29sb3ItbWl4KGluIHNyZ2IsIHZhcigtLWZnKSA1JSwgdmFyKC0tYmcpKTsKICAgIC0tX2lubmVyLXN0cm9rZTogIGNvbG9yLW1peChpbiBzcmdiLCB2YXIoLS1mZykgMTIlLCB2YXIoLS1iZykpOwogICAgLS1fa2V5LWJhZGdlOiAgICAgY29sb3ItbWl4KGluIHNyZ2IsIHZhcigtLWZnKSAxMCUsIHZhcigtLWJnKSk7CiAgfQo8L3N0eWxlPgo8ZGVmcz4KICA8bWFya2VyIGlkPSJhcnJvd2hlYWQiIG1hcmtlcldpZHRoPSI4IiBtYXJrZXJIZWlnaHQ9IjUiIHJlZlg9IjciIHJlZlk9IjIuNSIgb3JpZW50PSJhdXRvIj4KICAgIDxwb2x5Z29uIHBvaW50cz0iMCAwLCA4IDIuNSwgMCA1IiBmaWxsPSJ2YXIoLS1fYXJyb3cpIiBzdHJva2U9InZhcigtLV9hcnJvdykiIHN0cm9rZS13aWR0aD0iMC43NSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4KICA8L21hcmtlcj4KICA8bWFya2VyIGlkPSJhcnJvd2hlYWQtc3RhcnQiIG1hcmtlcldpZHRoPSI4IiBtYXJrZXJIZWlnaHQ9IjUiIHJlZlg9IjEiIHJlZlk9IjIuNSIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPgogICAgPHBvbHlnb24gcG9pbnRzPSI4IDAsIDAgMi41LCA4IDUiIGZpbGw9InZhcigtLV9hcnJvdykiIHN0cm9rZT0idmFyKC0tX2Fycm93KSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPgogIDwvbWFya2VyPgo8L2RlZnM+Cjxwb2x5bGluZSBjbGFzcz0iZWRnZSIgZGF0YS1mcm9tPSJBIiBkYXRhLXRvPSJCIiBkYXRhLXN0eWxlPSJzb2xpZCIgZGF0YS1hcnJvdy1zdGFydD0iZmFsc2UiIGRhdGEtYXJyb3ctZW5kPSJ0cnVlIiBwb2ludHM9IjY0MS40MDU1ODMzMzMzMzM0LDU4LjkwMDAwMDAwMDAwMDAwNiA2NDEuNDA1NTgzMzMzMzMzNCwxMDYuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ2YXIoLS1fbGluZSkiIHN0cm9rZS13aWR0aD0iMSIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiAvPgo8cG9seWxpbmUgY2xhc3M9ImVkZ2UiIGRhdGEtZnJvbT0iQiIgZGF0YS10bz0iQyIgZGF0YS1zdHlsZT0ic29saWQiIGRhdGEtYXJyb3ctc3RhcnQ9ImZhbHNlIiBkYXRhLWFycm93LWVuZD0idHJ1ZSIgcG9pbnRzPSI2NDEuNDA1NTgzMzMzMzMzNCwxNDMuOCA2NDEuNDA1NTgzMzMzMzMzNCwxOTEuOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ2YXIoLS1fbGluZSkiIHN0cm9rZS13aWR0aD0iMSIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiAvPgo8cG9seWxpbmUgY2xhc3M9ImVkZ2UiIGRhdGEtZnJvbT0iQyIgZGF0YS10bz0iRCIgZGF0YS1zdHlsZT0ic29saWQiIGRhdGEtYXJyb3ctc3RhcnQ9ImZhbHNlIiBkYXRhLWFycm93LWVuZD0idHJ1ZSIgcG9pbnRzPSI2NDEuNDA1NTgzMzMzMzMzNCwyMjguNzAwMDAwMDAwMDAwMDIgNjQxLjQwNTU4MzMzMzMzMzQsMjQzLjcwMDAwMDAwMDAwMDA1IDE4OC41MDY5OTk5OTk5OTk5OCwyNDMuNzAwMDAwMDAwMDAwMDUgMTg4LjUwNjk5OTk5OTk5OTk4LDI1OC43MDAwMDAwMDAwMDAwNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ2YXIoLS1fbGluZSkiIHN0cm9rZS13aWR0aD0iMSIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiAvPgo8cG9seWxpbmUgY2xhc3M9ImVkZ2UiIGRhdGEtZnJvbT0iRCIgZGF0YS10bz0iRDEiIGRhdGEtc3R5bGU9InNvbGlkIiBkYXRhLWFycm93LXN0YXJ0PSJmYWxzZSIgZGF0YS1hcnJvdy1lbmQ9InRydWUiIHBvaW50cz0iMTg4LjUwNjk5OTk5OTk5OTk4LDI5NS42IDE4OC41MDY5OTk5OTk5OTk5OCwzMTMuNiA2Ni42ODcsMzEzLjYgNjYuNjg3LDMzMS42IiBmaWxsPSJub25lIiBzdHJva2U9InZhcigtLV9saW5lKSIgc3Ryb2tlLXdpZHRoPSIxIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIC8+Cjxwb2x5bGluZSBjbGFzcz0iZWRnZSIgZGF0YS1mcm9tPSJEIiBkYXRhLXRvPSJEMiIgZGF0YS1zdHlsZT0ic29saWQiIGRhdGEtYXJyb3ctc3RhcnQ9ImZhbHNlIiBkYXRhLWFycm93LWVuZD0idHJ1ZSIgcG9pbnRzPSIxODguNTA2OTk5OTk5OTk5OTgsMjk1LjYgMTg4LjUwNjk5OTk5OTk5OTk4LDMxMy42IDE4OC41MDcsMzEzLjYgMTg4LjUwNywzMzEuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ2YXIoLS1fbGluZSkiIHN0cm9rZS13aWR0aD0iMSIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiAvPgo8cG9seWxpbmUgY2xhc3M9ImVkZ2UiIGRhdGEtZnJvbT0iRCIgZGF0YS10bz0iRDMiIGRhdGEtc3R5bGU9InNvbGlkIiBkYXRhLWFycm93LXN0YXJ0PSJmYWxzZSIgZGF0YS1hcnJvdy1lbmQ9InRydWUiIHBvaW50cz0iMTg4LjUwNjk5OTk5OTk5OTk4LDI5NS42IDE4OC41MDY5OTk5OTk5OTk5OCwzMTMuNiAzMTYuNjI1NTAwMDAwMDAwMDUsMzEzLjYgMzE2LjYyNTUwMDAwMDAwMDA1LDMzMS42IiBmaWxsPSJub25lIiBzdHJva2U9InZhcigtLV9saW5lKSIgc3Ryb2tlLXdpZHRoPSIxIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIC8+Cjxwb2x5bGluZSBjbGFzcz0iZWRnZSIgZGF0YS1mcm9tPSJDIiBkYXRhLXRvPSJFIiBkYXRhLXN0eWxlPSJzb2xpZCIgZGF0YS1hcnJvdy1zdGFydD0iZmFsc2UiIGRhdGEtYXJyb3ctZW5kPSJ0cnVlIiBwb2ludHM9IjY0MS40MDU1ODMzMzMzMzM0LDIyOC43MDAwMDAwMDAwMDAwMiA2NDEuNDA1NTgzMzMzMzMzNCwyNDMuNzAwMDAwMDAwMDAwMDUgNTA3LjEzNiwyNDMuNzAwMDAwMDAwMDAwMDUgNTA3LjEzNiwyNTguNzAwMDAwMDAwMDAwMDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0idmFyKC0tX2xpbmUpIiBzdHJva2Utd2lkdGg9IjEiIG1hcmtlci1lbmQ9InVybCgjYXJyb3doZWFkKSIgLz4KPHBvbHlsaW5lIGNsYXNzPSJlZGdlIiBkYXRhLWZyb209IkUiIGRhdGEtdG89IkUxIiBkYXRhLXN0eWxlPSJzb2xpZCIgZGF0YS1hcnJvdy1zdGFydD0iZmFsc2UiIGRhdGEtYXJyb3ctZW5kPSJ0cnVlIiBwb2ludHM9IjUwNy4xMzYsMjk1LjYgNTA3LjEzNiwzMTMuNiA0NDYuMjI2MDAwMDAwMDAwMDYsMzEzLjYgNDQ2LjIyNjAwMDAwMDAwMDA2LDMzMS42IiBmaWxsPSJub25lIiBzdHJva2U9InZhcigtLV9saW5lKSIgc3Ryb2tlLXdpZHRoPSIxIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIC8+Cjxwb2x5bGluZSBjbGFzcz0iZWRnZSIgZGF0YS1mcm9tPSJFIiBkYXRhLXRvPSJFMiIgZGF0YS1zdHlsZT0ic29saWQiIGRhdGEtYXJyb3ctc3RhcnQ9ImZhbHNlIiBkYXRhLWFycm93LWVuZD0idHJ1ZSIgcG9pbnRzPSI1MDcuMTM2LDI5NS42IDUwNy4xMzYsMzEzLjYgNTY4LjA0NjAwMDAwMDAwMDIsMzEzLjYgNTY4LjA0NjAwMDAwMDAwMDIsMzMxLjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0idmFyKC0tX2xpbmUpIiBzdHJva2Utd2lkdGg9IjEiIG1hcmtlci1lbmQ9InVybCgjYXJyb3doZWFkKSIgLz4KPHBvbHlsaW5lIGNsYXNzPSJlZGdlIiBkYXRhLWZyb209IkMiIGRhdGEtdG89IkYiIGRhdGEtc3R5bGU9InNvbGlkIiBkYXRhLWFycm93LXN0YXJ0PSJmYWxzZSIgZGF0YS1hcnJvdy1lbmQ9InRydWUiIHBvaW50cz0iNjQxLjQwNTU4MzMzMzMzMzQsMjI4LjcwMDAwMDAwMDAwMDAyIDY0MS40MDU1ODMzMzMzMzM0LDI0My43MDAwMDAwMDAwMDAwNSA4MTkuMDk2LDI0My43MDAwMDAwMDAwMDAwNSA4MTkuMDk2LDI1OC43MDAwMDAwMDAwMDAwNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ2YXIoLS1fbGluZSkiIHN0cm9rZS13aWR0aD0iMSIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiAvPgo8cG9seWxpbmUgY2xhc3M9ImVkZ2UiIGRhdGEtZnJvbT0iRiIgZGF0YS10bz0iRjEiIGRhdGEtc3R5bGU9InNvbGlkIiBkYXRhLWFycm93LXN0YXJ0PSJmYWxzZSIgZGF0YS1hcnJvdy1lbmQ9InRydWUiIHBvaW50cz0iODE5LjA5NiwyOTUuNiA4MTkuMDk2LDMxMy42IDY4OS44NjYwMDAwMDAwMDAxLDMxMy42IDY4OS44NjYwMDAwMDAwMDAxLDMzMS42IiBmaWxsPSJub25lIiBzdHJva2U9InZhcigtLV9saW5lKSIgc3Ryb2tlLXdpZHRoPSIxIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIC8+Cjxwb2x5bGluZSBjbGFzcz0iZWRnZSIgZGF0YS1mcm9tPSJGIiBkYXRhLXRvPSJGMiIgZGF0YS1zdHlsZT0ic29saWQiIGRhdGEtYXJyb3ctc3RhcnQ9ImZhbHNlIiBkYXRhLWFycm93LWVuZD0idHJ1ZSIgcG9pbnRzPSI4MTkuMDk2LDI5NS42IDgxOS4wOTYsMzEzLjYgODE5LjA5NjAwMDAwMDAwMDEsMzEzLjYgODE5LjA5NjAwMDAwMDAwMDEsMzMxLjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0idmFyKC0tX2xpbmUpIiBzdHJva2Utd2lkdGg9IjEiIG1hcmtlci1lbmQ9InVybCgjYXJyb3doZWFkKSIgLz4KPHBvbHlsaW5lIGNsYXNzPSJlZGdlIiBkYXRhLWZyb209IkYiIGRhdGEtdG89IkYzIiBkYXRhLXN0eWxlPSJzb2xpZCIgZGF0YS1hcnJvdy1zdGFydD0iZmFsc2UiIGRhdGEtYXJyb3ctZW5kPSJ0cnVlIiBwb2ludHM9IjgxOS4wOTYsMjk1LjYgODE5LjA5NiwzMTMuNiA5NTUuNzM2MDAwMDAwMDAwMSwzMTMuNiA5NTUuNzM2MDAwMDAwMDAwMSwzMzEuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ2YXIoLS1fbGluZSkiIHN0cm9rZS13aWR0aD0iMSIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiAvPgo8cG9seWxpbmUgY2xhc3M9ImVkZ2UiIGRhdGEtZnJvbT0iQyIgZGF0YS10bz0iRyIgZGF0YS1zdHlsZT0ic29saWQiIGRhdGEtYXJyb3ctc3RhcnQ9ImZhbHNlIiBkYXRhLWFycm93LWVuZD0idHJ1ZSIgcG9pbnRzPSI2NDEuNDA1NTgzMzMzMzMzNCwyMjguNzAwMDAwMDAwMDAwMDIgNjQxLjQwNTU4MzMzMzMzMzQsMjQzLjcwMDAwMDAwMDAwMDA1IDEyMjEuOTc2NDk5OTk5OTk5OCwyNDMuNzAwMDAwMDAwMDAwMDUgMTIyMS45NzY0OTk5OTk5OTk4LDI1OC43MDAwMDAwMDAwMDAwNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ2YXIoLS1fbGluZSkiIHN0cm9rZS13aWR0aD0iMSIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiAvPgo8cG9seWxpbmUgY2xhc3M9ImVkZ2UiIGRhdGEtZnJvbT0iRyIgZGF0YS10bz0iRzEiIGRhdGEtc3R5bGU9InNvbGlkIiBkYXRhLWFycm93LXN0YXJ0PSJmYWxzZSIgZGF0YS1hcnJvdy1lbmQ9InRydWUiIHBvaW50cz0iMTIyMS45NzY0OTk5OTk5OTk4LDI5NS42IDEyMjEuOTc2NDk5OTk5OTk5OCwzMTMuNiAxMDk0Ljk2OTUsMzEzLjYgMTA5NC45Njk1LDMzMS42IiBmaWxsPSJub25lIiBzdHJva2U9InZhcigtLV9saW5lKSIgc3Ryb2tlLXdpZHRoPSIxIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIC8+Cjxwb2x5bGluZSBjbGFzcz0iZWRnZSIgZGF0YS1mcm9tPSJHIiBkYXRhLXRvPSJHMiIgZGF0YS1zdHlsZT0ic29saWQiIGRhdGEtYXJyb3ctc3RhcnQ9ImZhbHNlIiBkYXRhLWFycm93LWVuZD0idHJ1ZSIgcG9pbnRzPSIxMjIxLjk3NjQ5OTk5OTk5OTgsMjk1LjYgMTIyMS45NzY0OTk5OTk5OTk4LDMxMy42IDEyMjEuOTc2NSwzMTMuNiAxMjIxLjk3NjUsMzMxLjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0idmFyKC0tX2xpbmUpIiBzdHJva2Utd2lkdGg9IjEiIG1hcmtlci1lbmQ9InVybCgjYXJyb3doZWFkKSIgLz4KPHBvbHlsaW5lIGNsYXNzPSJlZGdlIiBkYXRhLWZyb209IkciIGRhdGEtdG89IkczIiBkYXRhLXN0eWxlPSJzb2xpZCIgZGF0YS1hcnJvdy1zdGFydD0iZmFsc2UiIGRhdGEtYXJyb3ctZW5kPSJ0cnVlIiBwb2ludHM9IjEyMjEuOTc2NDk5OTk5OTk5OCwyOTUuNiAxMjIxLjk3NjQ5OTk5OTk5OTgsMzEzLjYgMTM0Ni4zOSwzMTMuNiAxMzQ2LjM5LDMzMS42IiBmaWxsPSJub25lIiBzdHJva2U9InZhcigtLV9saW5lKSIgc3Ryb2tlLXdpZHRoPSIxIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIC8+CjxnIGNsYXNzPSJub2RlIiBkYXRhLWlkPSJBIiBkYXRhLWxhYmVsPSLnlKjmiLciIGRhdGEtc2hhcGU9InJlY3RhbmdsZSI+CiAgPHJlY3QgeD0iNjA1LjYxMDU4MzMzMzMzMzUiIHk9IjIyIiB3aWR0aD0iNzEuNTkiIGhlaWdodD0iMzYuOTAwMDAwMDAwMDAwMDA2IiByeD0iMCIgcnk9IjAiIGZpbGw9InZhcigtLV9ub2RlLWZpbGwpIiBzdHJva2U9InZhcigtLV9ub2RlLXN0cm9rZSkiIHN0cm9rZS13aWR0aD0iMC43NSIgLz4KICA8dGV4dCB4PSI2NDEuNDA1NTgzMzMzMzMzNCIgeT0iNDAuNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9InZhcigtLV90ZXh0KSIgZHk9IjQuNTUiPueUqOaItzwvdGV4dD4KPC9nPgo8ZyBjbGFzcz0ibm9kZSIgZGF0YS1pZD0iQiIgZGF0YS1sYWJlbD0i6IGK5aSp6L2v5Lu2IiBkYXRhLXNoYXBlPSJyZWN0YW5nbGUiPgogIDxyZWN0IHg9IjU5MC43OTA1ODMzMzMzMzM0IiB5PSIxMDYuOSIgd2lkdGg9IjEwMS4yMjk5OTk5OTk5OTk5OSIgaGVpZ2h0PSIzNi45MDAwMDAwMDAwMDAwMDYiIHJ4PSIwIiByeT0iMCIgZmlsbD0idmFyKC0tX25vZGUtZmlsbCkiIHN0cm9rZT0idmFyKC0tX25vZGUtc3Ryb2tlKSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiAvPgogIDx0ZXh0IHg9IjY0MS40MDU1ODMzMzMzMzM0IiB5PSIxMjUuMzUwMDAwMDAwMDAwMDEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9InZhcigtLV90ZXh0KSIgZHk9IjQuNTUiPuiBiuWkqei9r+S7tjwvdGV4dD4KPC9nPgo8ZyBjbGFzcz0ibm9kZSIgZGF0YS1pZD0iQyIgZGF0YS1sYWJlbD0iTW9sdGJvdCBHYXRld2F5IiBkYXRhLXNoYXBlPSJyZWN0YW5nbGUiPgogIDxyZWN0IHg9IjU3My4wMDY1ODMzMzMzMzM0IiB5PSIxOTEuOCIgd2lkdGg9IjEzNi43OTgiIGhlaWdodD0iMzYuOTAwMDAwMDAwMDAwMDA2IiByeD0iMCIgcnk9IjAiIGZpbGw9InZhcigtLV9ub2RlLWZpbGwpIiBzdHJva2U9InZhcigtLV9ub2RlLXN0cm9rZSkiIHN0cm9rZS13aWR0aD0iMC43NSIgLz4KICA8dGV4dCB4PSI2NDEuNDA1NTgzMzMzMzMzNCIgeT0iMjEwLjI1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSJ2YXIoLS1fdGV4dCkiIGR5PSI0LjU1Ij5Nb2x0Ym90IEdhdGV3YXk8L3RleHQ+CjwvZz4KPGcgY2xhc3M9Im5vZGUiIGRhdGEtaWQ9IkQiIGRhdGEtbGFiZWw9IkNoYW5uZWxz5bGCIiBkYXRhLXNoYXBlPSJyZWN0YW5nbGUiPgogIDxyZWN0IHg9IjEzMS45NjM5OTk5OTk5OTk5NyIgeT0iMjU4LjcwMDAwMDAwMDAwMDA1IiB3aWR0aD0iMTEzLjA4NiIgaGVpZ2h0PSIzNi45MDAwMDAwMDAwMDAwMDYiIHJ4PSIwIiByeT0iMCIgZmlsbD0idmFyKC0tX25vZGUtZmlsbCkiIHN0cm9rZT0idmFyKC0tX25vZGUtc3Ryb2tlKSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiAvPgogIDx0ZXh0IHg9IjE4OC41MDY5OTk5OTk5OTk5OCIgeT0iMjc3LjE1MDAwMDAwMDAwMDAzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSJ2YXIoLS1fdGV4dCkiIGR5PSI0LjU1Ij5DaGFubmVsc+WxgjwvdGV4dD4KPC9nPgo8ZyBjbGFzcz0ibm9kZSIgZGF0YS1pZD0iRDEiIGRhdGEtbGFiZWw9IkRpc2NvcmQiIGRhdGEtc2hhcGU9InJlY3RhbmdsZSI+CiAgPHJlY3QgeD0iMjIiIHk9IjMzMS42IiB3aWR0aD0iODkuMzc0IiBoZWlnaHQ9IjM2LjkwMDAwMDAwMDAwMDAwNiIgcng9IjAiIHJ5PSIwIiBmaWxsPSJ2YXIoLS1fbm9kZS1maWxsKSIgc3Ryb2tlPSJ2YXIoLS1fbm9kZS1zdHJva2UpIiBzdHJva2Utd2lkdGg9IjAuNzUiIC8+CiAgPHRleHQgeD0iNjYuNjg3IiB5PSIzNTAuMDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9InZhcigtLV90ZXh0KSIgZHk9IjQuNTUiPkRpc2NvcmQ8L3RleHQ+CjwvZz4KPGcgY2xhc3M9Im5vZGUiIGRhdGEtaWQ9IkQyIiBkYXRhLWxhYmVsPSJUZWxlZ3JhbSIgZGF0YS1zaGFwZT0icmVjdGFuZ2xlIj4KICA8cmVjdCB4PSIxMzkuMzc0MDAwMDAwMDAwMDIiIHk9IjMzMS42IiB3aWR0aD0iOTguMjY1OTk5OTk5OTk5OTkiIGhlaWdodD0iMzYuOTAwMDAwMDAwMDAwMDA2IiByeD0iMCIgcnk9IjAiIGZpbGw9InZhcigtLV9ub2RlLWZpbGwpIiBzdHJva2U9InZhcigtLV9ub2RlLXN0cm9rZSkiIHN0cm9rZS13aWR0aD0iMC43NSIgLz4KICA8dGV4dCB4PSIxODguNTA3IiB5PSIzNTAuMDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9InZhcigtLV90ZXh0KSIgZHk9IjQuNTUiPlRlbGVncmFtPC90ZXh0Pgo8L2c+CjxnIGNsYXNzPSJub2RlIiBkYXRhLWlkPSJEMyIgZGF0YS1sYWJlbD0iV2hhdHNBcHAiIGRhdGEtc2hhcGU9InJlY3RhbmdsZSI+CiAgPHJlY3QgeD0iMjY1LjY0MDAwMDAwMDAwMDA0IiB5PSIzMzEuNiIgd2lkdGg9IjEwMS45NzEiIGhlaWdodD0iMzYuOTAwMDAwMDAwMDAwMDA2IiByeD0iMCIgcnk9IjAiIGZpbGw9InZhcigtLV9ub2RlLWZpbGwpIiBzdHJva2U9InZhcigtLV9ub2RlLXN0cm9rZSkiIHN0cm9rZS13aWR0aD0iMC43NSIgLz4KICA8dGV4dCB4PSIzMTYuNjI1NTAwMDAwMDAwMDUiIHk9IjM1MC4wNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0idmFyKC0tX3RleHQpIiBkeT0iNC41NSI+V2hhdHNBcHA8L3RleHQ+CjwvZz4KPGcgY2xhc3M9Im5vZGUiIGRhdGEtaWQ9IkUiIGRhdGEtbGFiZWw9Ik1lbW9yeeWxgiIgZGF0YS1zaGFwZT0icmVjdGFuZ2xlIj4KICA8cmVjdCB4PSI0NTQuNjY4NTAwMDAwMDAwMDUiIHk9IjI1OC43MDAwMDAwMDAwMDAwNSIgd2lkdGg9IjEwNC45MzQ5OTk5OTk5OTk5OSIgaGVpZ2h0PSIzNi45MDAwMDAwMDAwMDAwMDYiIHJ4PSIwIiByeT0iMCIgZmlsbD0idmFyKC0tX25vZGUtZmlsbCkiIHN0cm9rZT0idmFyKC0tX25vZGUtc3Ryb2tlKSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiAvPgogIDx0ZXh0IHg9IjUwNy4xMzYiIHk9IjI3Ny4xNTAwMDAwMDAwMDAwMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0idmFyKC0tX3RleHQpIiBkeT0iNC41NSI+TWVtb3J55bGCPC90ZXh0Pgo8L2c+CjxnIGNsYXNzPSJub2RlIiBkYXRhLWlkPSJFMSIgZGF0YS1sYWJlbD0i5a+56K+d5Y6G5Y+yIiBkYXRhLXNoYXBlPSJyZWN0YW5nbGUiPgogIDxyZWN0IHg9IjM5NS42MTEwMDAwMDAwMDAwNSIgeT0iMzMxLjYiIHdpZHRoPSIxMDEuMjI5OTk5OTk5OTk5OTkiIGhlaWdodD0iMzYuOTAwMDAwMDAwMDAwMDA2IiByeD0iMCIgcnk9IjAiIGZpbGw9InZhcigtLV9ub2RlLWZpbGwpIiBzdHJva2U9InZhcigtLV9ub2RlLXN0cm9rZSkiIHN0cm9rZS13aWR0aD0iMC43NSIgLz4KICA8dGV4dCB4PSI0NDYuMjI2MDAwMDAwMDAwMDYiIHk9IjM1MC4wNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0idmFyKC0tX3RleHQpIiBkeT0iNC41NSI+5a+56K+d5Y6G5Y+yPC90ZXh0Pgo8L2c+CjxnIGNsYXNzPSJub2RlIiBkYXRhLWlkPSJFMiIgZGF0YS1sYWJlbD0i55+l6K+G5bqTIiBkYXRhLXNoYXBlPSJyZWN0YW5nbGUiPgogIDxyZWN0IHg9IjUyNC44NDEwMDAwMDAwMDAxIiB5PSIzMzEuNiIgd2lkdGg9Ijg2LjQxIiBoZWlnaHQ9IjM2LjkwMDAwMDAwMDAwMDAwNiIgcng9IjAiIHJ5PSIwIiBmaWxsPSJ2YXIoLS1fbm9kZS1maWxsKSIgc3Ryb2tlPSJ2YXIoLS1fbm9kZS1zdHJva2UpIiBzdHJva2Utd2lkdGg9IjAuNzUiIC8+CiAgPHRleHQgeD0iNTY4LjA0NjAwMDAwMDAwMDIiIHk9IjM1MC4wNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0idmFyKC0tX3RleHQpIiBkeT0iNC41NSI+55+l6K+G5bqTPC90ZXh0Pgo8L2c+CjxnIGNsYXNzPSJub2RlIiBkYXRhLWlkPSJGIiBkYXRhLWxhYmVsPSJTa2lsbHPlsYIiIGRhdGEtc2hhcGU9InJlY3RhbmdsZSI+CiAgPHJlY3QgeD0iNzc0LjQwOSIgeT0iMjU4LjcwMDAwMDAwMDAwMDA1IiB3aWR0aD0iODkuMzc0IiBoZWlnaHQ9IjM2LjkwMDAwMDAwMDAwMDAwNiIgcng9IjAiIHJ5PSIwIiBmaWxsPSJ2YXIoLS1fbm9kZS1maWxsKSIgc3Ryb2tlPSJ2YXIoLS1fbm9kZS1zdHJva2UpIiBzdHJva2Utd2lkdGg9IjAuNzUiIC8+CiAgPHRleHQgeD0iODE5LjA5NiIgeT0iMjc3LjE1MDAwMDAwMDAwMDAzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSJ2YXIoLS1fdGV4dCkiIGR5PSI0LjU1Ij5Ta2lsbHPlsYI8L3RleHQ+CjwvZz4KPGcgY2xhc3M9Im5vZGUiIGRhdGEtaWQ9IkYxIiBkYXRhLWxhYmVsPSLnvZHpobXmkJzntKIiIGRhdGEtc2hhcGU9InJlY3RhbmdsZSI+CiAgPHJlY3QgeD0iNjM5LjI1MTAwMDAwMDAwMDEiIHk9IjMzMS42IiB3aWR0aD0iMTAxLjIyOTk5OTk5OTk5OTk5IiBoZWlnaHQ9IjM2LjkwMDAwMDAwMDAwMDAwNiIgcng9IjAiIHJ5PSIwIiBmaWxsPSJ2YXIoLS1fbm9kZS1maWxsKSIgc3Ryb2tlPSJ2YXIoLS1fbm9kZS1zdHJva2UpIiBzdHJva2Utd2lkdGg9IjAuNzUiIC8+CiAgPHRleHQgeD0iNjg5Ljg2NjAwMDAwMDAwMDEiIHk9IjM1MC4wNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0idmFyKC0tX3RleHQpIiBkeT0iNC41NSI+572R6aG15pCc57SiPC90ZXh0Pgo8L2c+CjxnIGNsYXNzPSJub2RlIiBkYXRhLWlkPSJGMiIgZGF0YS1sYWJlbD0i5paH5Lu25pON5L2cIiBkYXRhLXNoYXBlPSJyZWN0YW5nbGUiPgogIDxyZWN0IHg9Ijc2OC40ODEwMDAwMDAwMDAxIiB5PSIzMzEuNiIgd2lkdGg9IjEwMS4yMjk5OTk5OTk5OTk5OSIgaGVpZ2h0PSIzNi45MDAwMDAwMDAwMDAwMDYiIHJ4PSIwIiByeT0iMCIgZmlsbD0idmFyKC0tX25vZGUtZmlsbCkiIHN0cm9rZT0idmFyKC0tX25vZGUtc3Ryb2tlKSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiAvPgogIDx0ZXh0IHg9IjgxOS4wOTYwMDAwMDAwMDAxIiB5PSIzNTAuMDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9InZhcigtLV90ZXh0KSIgZHk9IjQuNTUiPuaWh+S7tuaTjeS9nDwvdGV4dD4KPC9nPgo8ZyBjbGFzcz0ibm9kZSIgZGF0YS1pZD0iRjMiIGRhdGEtbGFiZWw9IuiHquWumuS5ieaPkuS7tiIgZGF0YS1zaGFwZT0icmVjdGFuZ2xlIj4KICA8cmVjdCB4PSI4OTcuNzExMDAwMDAwMDAwMSIgeT0iMzMxLjYiIHdpZHRoPSIxMTYuMDUiIGhlaWdodD0iMzYuOTAwMDAwMDAwMDAwMDA2IiByeD0iMCIgcnk9IjAiIGZpbGw9InZhcigtLV9ub2RlLWZpbGwpIiBzdHJva2U9InZhcigtLV9ub2RlLXN0cm9rZSkiIHN0cm9rZS13aWR0aD0iMC43NSIgLz4KICA8dGV4dCB4PSI5NTUuNzM2MDAwMDAwMDAwMSIgeT0iMzUwLjA1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSJ2YXIoLS1fdGV4dCkiIGR5PSI0LjU1Ij7oh6rlrprkuYnmj5Lku7Y8L3RleHQ+CjwvZz4KPGcgY2xhc3M9Im5vZGUiIGRhdGEtaWQ9IkciIGRhdGEtbGFiZWw9IkxMTeWxgiIgZGF0YS1zaGFwZT0icmVjdGFuZ2xlIj4KICA8cmVjdCB4PSIxMTc5LjE0MTk5OTk5OTk5OTgiIHk9IjI1OC43MDAwMDAwMDAwMDAwNSIgd2lkdGg9Ijg1LjY2OTAwMDAwMDAwMDAxIiBoZWlnaHQ9IjM2LjkwMDAwMDAwMDAwMDAwNiIgcng9IjAiIHJ5PSIwIiBmaWxsPSJ2YXIoLS1fbm9kZS1maWxsKSIgc3Ryb2tlPSJ2YXIoLS1fbm9kZS1zdHJva2UpIiBzdHJva2Utd2lkdGg9IjAuNzUiIC8+CiAgPHRleHQgeD0iMTIyMS45NzY0OTk5OTk5OTk4IiB5PSIyNzcuMTUwMDAwMDAwMDAwMDMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9InZhcigtLV90ZXh0KSIgZHk9IjQuNTUiPkxMTeWxgjwvdGV4dD4KPC9nPgo8ZyBjbGFzcz0ibm9kZSIgZGF0YS1pZD0iRzEiIGRhdGEtbGFiZWw9IkNsYXVkZSBBUEkiIGRhdGEtc2hhcGU9InJlY3RhbmdsZSI+CiAgPHJlY3QgeD0iMTA0MS43NjEiIHk9IjMzMS42IiB3aWR0aD0iMTA2LjQxNjk5OTk5OTk5OTk5IiBoZWlnaHQ9IjM2LjkwMDAwMDAwMDAwMDAwNiIgcng9IjAiIHJ5PSIwIiBmaWxsPSJ2YXIoLS1fbm9kZS1maWxsKSIgc3Ryb2tlPSJ2YXIoLS1fbm9kZS1zdHJva2UpIiBzdHJva2Utd2lkdGg9IjAuNzUiIC8+CiAgPHRleHQgeD0iMTA5NC45Njk1IiB5PSIzNTAuMDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9InZhcigtLV90ZXh0KSIgZHk9IjQuNTUiPkNsYXVkZSBBUEk8L3RleHQ+CjwvZz4KPGcgY2xhc3M9Im5vZGUiIGRhdGEtaWQ9IkcyIiBkYXRhLWxhYmVsPSJHUFQgQVBJIiBkYXRhLXNoYXBlPSJyZWN0YW5nbGUiPgogIDxyZWN0IHg9IjExNzYuMTc3OTk5OTk5OTk5OSIgeT0iMzMxLjYiIHdpZHRoPSI5MS41OTcwMDAwMDAwMDAwMSIgaGVpZ2h0PSIzNi45MDAwMDAwMDAwMDAwMDYiIHJ4PSIwIiByeT0iMCIgZmlsbD0idmFyKC0tX25vZGUtZmlsbCkiIHN0cm9rZT0idmFyKC0tX25vZGUtc3Ryb2tlKSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiAvPgogIDx0ZXh0IHg9IjEyMjEuOTc2NSIgeT0iMzUwLjA1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSJ2YXIoLS1fdGV4dCkiIGR5PSI0LjU1Ij5HUFQgQVBJPC90ZXh0Pgo8L2c+CjxnIGNsYXNzPSJub2RlIiBkYXRhLWlkPSJHMyIgZGF0YS1sYWJlbD0i5pys5Zyw5qih5Z6LIiBkYXRhLXNoYXBlPSJyZWN0YW5nbGUiPgogIDxyZWN0IHg9IjEyOTUuNzc1IiB5PSIzMzEuNiIgd2lkdGg9IjEwMS4yMjk5OTk5OTk5OTk5OSIgaGVpZ2h0PSIzNi45MDAwMDAwMDAwMDAwMDYiIHJ4PSIwIiByeT0iMCIgZmlsbD0idmFyKC0tX25vZGUtZmlsbCkiIHN0cm9rZT0idmFyKC0tX25vZGUtc3Ryb2tlKSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiAvPgogIDx0ZXh0IHg9IjEzNDYuMzkiIHk9IjM1MC4wNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0idmFyKC0tX3RleHQpIiBkeT0iNC41NSI+5pys5Zyw5qih5Z6LPC90ZXh0Pgo8L2c+Cjwvc3ZnPg=="></figure>
 
 <p><em>图:Moltbot 完整架构图</em></p>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://wufulin.github.io">Franklin</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://wufulin.github.io/2026/01/27/moltbot-tutorial/">https://wufulin.github.io/2026/01/27/moltbot-tutorial/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://wufulin.github.io" target="_blank">Franklin爱家</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/">开源项目</a><a class="post-meta__tags" href="/tags/AI-Agent/">AI Agent</a><a class="post-meta__tags" href="/tags/Moltbot/">Moltbot</a><a class="post-meta__tags" href="/tags/AI%E5%8A%A9%E6%89%8B/">AI助手</a><a class="post-meta__tags" href="/tags/%E8%87%AA%E5%8A%A8%E5%8C%96/">自动化</a></div><div class="post-share"><div class="social-share" data-image="/img/default_cover5.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/01/29/claude-code-complete-guide/" title="Claude Code 完全指南：从入门到精通的 13+6 个核心技巧"><img class="cover" src="/img/default_cover1.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">Claude Code 完全指南：从入门到精通的 13+6 个核心技巧</div></div><div class="info-2"><div class="info-item-1">前言Claude Code 是 Anthropic 推出的智能编程助手，它不仅仅是一个聊天工具，更是一个能与你的开发环境深度集成的”编程伙伴”。本文整理了 Claude Code 创始工程师 Boris Cherny 每天实际在用的 13 个核心方法，以及高级功能和最佳实践，帮助你真正掌握这个强大的开发工具。  第一部分：Boris Cherny 的 13 个核心工作方法方法 1-2：并行工作，榨干工具价值终端同时跑 5 个 Claude 实例 Boris 在终端里同时开启 5 个 Claude 窗口，每个窗口处理不同的任务：  窗口 1：正在写新功能的代码 窗口 2：跑测试找 Bug 窗口 3：查 API 文档 窗口 4：做代码重构 窗口 5：处理用户反馈  关键技巧是开启系统通知功能。当某个 Claude 需要输入时，系统会弹出提醒。这样就不需要盯着某一个窗口傻等，而是可以在不同任务间灵活切换。 网页版再开 5-10 个任务 除了终端的 5 个窗口，Boris 还会在浏览器里打开 claude.ai&#x2F;code，再启动 5-10 个 Claude 会话。他甚至会在手机...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/01/30/moltbot-memory-mechanism/" title="Moltbot记忆机制深度解析：本地优先的AI长期记忆架构"><img class="cover" src="/img/default_cover6.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-01-30</div><div class="info-item-2">Moltbot记忆机制深度解析：本地优先的AI长期记忆架构</div></div><div class="info-2"><div class="info-item-1">引言在 AI 助手领域，记忆一直是制约用户体验的核心瓶颈。传统的 ChatGPT、Claude 等对话系统，每次新会话都是”从零开始”，用户不得不反复提供背景信息。Moltbot（原 Clawdbot）的出现彻底改变了这一局面，其独特的本地优先长期记忆架构让 AI 真正拥有了”永不遗忘”的能力。 本文将深入剖析 Moltbot 记忆机制的技术原理，揭示其如何通过 Markdown 文件系统、语义检索层和智能上下文管理，构建出一个既私密又强大的个人记忆库。 一、传统AI记忆的困境1.1 上下文窗口的局限大语言模型（LLM）的”记忆”本质上是一个滑动窗口: 123[系统提示] + [历史对话] + [当前输入] → LLM → [输出]         ↑___________________↑              上下文窗口  当对话长度超过窗口限制（如 8K、32K、200K tokens），早期的信息就会被丢弃。这种”失忆”导致:  跨会话无法保持连贯性 重要细节容易被遗忘 用户需要不断重复背景信息  1.2 云端记忆的隐私风险部分 AI 产品提供”云端记忆”功能，但这意...</div></div></div></a><a class="pagination-related" href="/2026/02/04/litellm-go-code-analysis/" title="LiteLLM Go 代码库深度分析报告"><img class="cover" src="/img/default_cover4.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-02-04</div><div class="info-item-2">LiteLLM Go 代码库深度分析报告</div></div><div class="info-2"><div class="info-item-1">LiteLLM Go 代码库深度分析报告一、项目整体架构1.1 项目概述LiteLLM 是一个用 Go 语言编写的多提供商 LLM（大型语言模型）客户端库。它提供了一个统一的 API 接口，允许开发者通过一致的编程模式调用多个 LLM 提供商（OpenAI、Anthropic、Google Gemini、DeepSeek、AWS Bedrock 等）。 核心理念：  显式配置：不支持环境变量自动发现，要求开发者明确配置提供商 单一绑定：每个客户端实例只绑定一个提供商，避免隐式路由 可预测行为：快速失败而非猜测，明确的错误处理策略  1.2 项目结构12345678910111213141516171819202122232425262728293031323334353637/tmp/litellm/├── go.mod                    # Go 模块定义 (Go 1.25)├── README.md / README_CN.md  # 中英文文档├── LICENSE                   # Apache 许可证├── doc.go    ...</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="twikoo-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Franklin</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">10</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">34</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/wufulin" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-number">1.</span> <span class="toc-text">前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E4%BB%80%E4%B9%88%E6%98%AF-Moltbot"><span class="toc-number">2.</span> <span class="toc-text">一、什么是 Moltbot?</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E5%AE%9A%E4%B9%89"><span class="toc-number">2.1.</span> <span class="toc-text">核心定义</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E7%89%B9%E7%82%B9%E5%AF%B9%E6%AF%94"><span class="toc-number">2.2.</span> <span class="toc-text">核心特点对比</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E7%90%86%E5%BF%B5"><span class="toc-number">2.3.</span> <span class="toc-text">核心理念</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81Moltbot-%E7%9A%84%E6%A0%B8%E5%BF%83%E6%9E%B6%E6%9E%84"><span class="toc-number">3.</span> <span class="toc-text">二、Moltbot 的核心架构</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E5%B1%82-Gateway-%E7%BD%91%E5%85%B3"><span class="toc-number">3.1.</span> <span class="toc-text">第一层:Gateway 网关</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E5%B1%82-Channels-%E6%B8%A0%E9%81%93"><span class="toc-number">3.2.</span> <span class="toc-text">第二层:Channels 渠道</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%89%E5%B1%82-LLM-%E5%A4%A7%E6%A8%A1%E5%9E%8B"><span class="toc-number">3.3.</span> <span class="toc-text">第三层:LLM 大模型</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E5%9B%9B%E5%A4%A7%E6%A0%B8%E5%BF%83%E4%BC%98%E5%8A%BF"><span class="toc-number">4.</span> <span class="toc-text">三、四大核心优势</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%85%A8%E6%B8%A0%E9%81%93%E6%97%A0%E7%BC%9D%E6%8E%A5%E5%85%A5"><span class="toc-number">4.1.</span> <span class="toc-text">1. 全渠道无缝接入</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%8C%81%E4%B9%85%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F"><span class="toc-number">4.2.</span> <span class="toc-text">2. 持久记忆系统</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E4%B8%BB%E5%8A%A8%E6%8E%A8%E9%80%81%E8%83%BD%E5%8A%9B"><span class="toc-number">4.3.</span> <span class="toc-text">3. 主动推送能力</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-Skills-%E6%8A%80%E8%83%BD%E7%B3%BB%E7%BB%9F"><span class="toc-number">4.4.</span> <span class="toc-text">4. Skills 技能系统</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97"><span class="toc-number">5.</span> <span class="toc-text">四、快速安装配置指南</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%8E%AF%E5%A2%83%E8%A6%81%E6%B1%82"><span class="toc-number">5.1.</span> <span class="toc-text">环境要求</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5-%E5%85%A8%E5%B1%80%E5%AE%89%E8%A3%85"><span class="toc-number">5.2.</span> <span class="toc-text">第一步:全局安装</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5-%E8%BF%90%E8%A1%8C%E9%85%8D%E7%BD%AE%E5%90%91%E5%AF%BC"><span class="toc-number">5.3.</span> <span class="toc-text">第二步:运行配置向导</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5-%E9%AA%8C%E8%AF%81%E5%AE%89%E8%A3%85"><span class="toc-number">5.4.</span> <span class="toc-text">第三步:验证安装</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E5%AE%9E%E6%88%98%E9%85%8D%E7%BD%AE-%E8%BF%9E%E6%8E%A5-Discord"><span class="toc-number">6.</span> <span class="toc-text">五、实战配置:连接 Discord</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%AD%A5%E9%AA%A4-1-%E5%88%9B%E5%BB%BA-Discord-Bot"><span class="toc-number">6.1.</span> <span class="toc-text">步骤 1:创建 Discord Bot</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%AD%A5%E9%AA%A4-2-%E9%85%8D%E7%BD%AE-Bot-%E6%9D%83%E9%99%90"><span class="toc-number">6.2.</span> <span class="toc-text">步骤 2:配置 Bot 权限</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%AD%A5%E9%AA%A4-3-%E9%82%80%E8%AF%B7-Bot-%E5%88%B0%E6%9C%8D%E5%8A%A1%E5%99%A8"><span class="toc-number">6.3.</span> <span class="toc-text">步骤 3:邀请 Bot 到服务器</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%AD%A5%E9%AA%A4-4-%E9%85%8D%E7%BD%AE-Moltbot"><span class="toc-number">6.4.</span> <span class="toc-text">步骤 4:配置 Moltbot</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%AD%A5%E9%AA%A4-5-%E6%B5%8B%E8%AF%95%E5%AF%B9%E8%AF%9D"><span class="toc-number">6.5.</span> <span class="toc-text">步骤 5:测试对话</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81AI-%E6%A8%A1%E5%9E%8B%E9%85%8D%E7%BD%AE%E8%AF%A6%E8%A7%A3"><span class="toc-number">7.</span> <span class="toc-text">六、AI 模型配置详解</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%B9%E6%A1%88%E4%B8%80-%E5%AE%98%E6%96%B9-Anthropic-API"><span class="toc-number">7.1.</span> <span class="toc-text">方案一:官方 Anthropic API</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%B9%E6%A1%88%E4%BA%8C-%E7%AC%AC%E4%B8%89%E6%96%B9-API-%E4%BB%A3%E7%90%86-%E6%8E%A8%E8%8D%90%E5%9B%BD%E5%86%85%E7%94%A8%E6%88%B7"><span class="toc-number">7.2.</span> <span class="toc-text">方案二:第三方 API 代理(推荐国内用户)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%B9%E6%A1%88%E4%B8%89-OAuth-%E8%AE%A2%E9%98%85%E8%AE%A4%E8%AF%81"><span class="toc-number">7.3.</span> <span class="toc-text">方案三:OAuth 订阅认证</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E5%AE%9E%E7%94%A8-Skills-%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B"><span class="toc-number">8.</span> <span class="toc-text">七、实用 Skills 配置示例</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E7%BD%91%E9%A1%B5%E6%90%9C%E7%B4%A2-Skill"><span class="toc-number">8.1.</span> <span class="toc-text">1. 网页搜索 Skill</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%96%87%E4%BB%B6%E6%93%8D%E4%BD%9C-Skill"><span class="toc-number">8.2.</span> <span class="toc-text">2. 文件操作 Skill</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%B5%8F%E8%A7%88%E5%99%A8-Skill"><span class="toc-number">8.3.</span> <span class="toc-text">3. 浏览器 Skill</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E8%87%AA%E5%AE%9A%E4%B9%89-Skill"><span class="toc-number">8.4.</span> <span class="toc-text">4. 自定义 Skill</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E6%88%90%E6%9C%AC%E4%BC%B0%E7%AE%97%E4%B8%8E%E4%BC%98%E5%8C%96"><span class="toc-number">9.</span> <span class="toc-text">八、成本估算与优化</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%88%90%E6%9C%AC%E4%BC%98%E5%8C%96%E5%BB%BA%E8%AE%AE"><span class="toc-number">9.1.</span> <span class="toc-text">成本优化建议</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B9%9D%E3%80%81%E4%B8%8E%E5%85%B6%E4%BB%96%E6%96%B9%E6%A1%88%E5%AF%B9%E6%AF%94"><span class="toc-number">10.</span> <span class="toc-text">九、与其他方案对比</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%80%89%E6%8B%A9%E5%BB%BA%E8%AE%AE"><span class="toc-number">10.1.</span> <span class="toc-text">选择建议</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E3%80%81%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98-FAQ"><span class="toc-number">11.</span> <span class="toc-text">十、常见问题 FAQ</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Q1-Moltbot-%E9%9C%80%E8%A6%81-VPS-%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%90%97"><span class="toc-number">11.1.</span> <span class="toc-text">Q1: Moltbot 需要 VPS 服务器吗?</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q2-%E6%B2%A1%E6%9C%89%E6%B5%B7%E5%A4%96%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%80%8E%E4%B9%88%E8%8E%B7%E5%8F%96-Claude-API"><span class="toc-number">11.2.</span> <span class="toc-text">Q2: 没有海外信用卡怎么获取 Claude API?</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q3-Moltbot-%E6%94%AF%E6%8C%81%E4%B8%AD%E6%96%87%E5%90%97"><span class="toc-number">11.3.</span> <span class="toc-text">Q3: Moltbot 支持中文吗?</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q4-%E5%A6%82%E4%BD%95%E4%BF%9D%E8%AF%81%E5%AF%B9%E8%AF%9D%E9%9A%90%E7%A7%81"><span class="toc-number">11.4.</span> <span class="toc-text">Q4: 如何保证对话隐私?</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q5-%E9%81%87%E5%88%B0%E9%97%AE%E9%A2%98%E5%8E%BB%E5%93%AA%E9%87%8C%E6%B1%82%E5%8A%A9"><span class="toc-number">11.5.</span> <span class="toc-text">Q5: 遇到问题去哪里求助?</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q6-Windows-%E7%94%A8%E6%88%B7%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85"><span class="toc-number">11.6.</span> <span class="toc-text">Q6: Windows 用户如何安装?</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%B8%80%E3%80%81%E8%BF%9B%E9%98%B6%E7%8E%A9%E6%B3%95"><span class="toc-number">12.</span> <span class="toc-text">十一、进阶玩法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%A4%9A-Agent-%E5%8D%8F%E4%BD%9C"><span class="toc-number">12.1.</span> <span class="toc-text">1. 多 Agent 协作</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%87%AA%E5%8A%A8%E5%8C%96%E5%B7%A5%E4%BD%9C%E6%B5%81"><span class="toc-number">12.2.</span> <span class="toc-text">2. 自动化工作流</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%99%BA%E8%83%BD%E5%AE%B6%E5%B1%85%E9%9B%86%E6%88%90"><span class="toc-number">12.3.</span> <span class="toc-text">3. 智能家居集成</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E4%BB%A3%E7%A0%81%E5%BC%80%E5%8F%91%E8%BE%85%E5%8A%A9"><span class="toc-number">12.4.</span> <span class="toc-text">4. 代码开发辅助</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%BA%8C%E3%80%81%E5%AE%9E%E9%99%85%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF"><span class="toc-number">13.</span> <span class="toc-text">十二、实际应用场景</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%BA%E6%99%AF-1-%E4%B8%AA%E4%BA%BA%E4%BA%8B%E5%8A%A1%E5%8A%A9%E7%90%86"><span class="toc-number">13.1.</span> <span class="toc-text">场景 1:个人事务助理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%BA%E6%99%AF-2-%E7%9F%A5%E8%AF%86%E5%BA%93%E7%AE%A1%E7%90%86"><span class="toc-number">13.2.</span> <span class="toc-text">场景 2:知识库管理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%BA%E6%99%AF-3-%E7%BD%91%E9%A1%B5%E4%BB%BB%E5%8A%A1%E8%87%AA%E5%8A%A8%E5%8C%96"><span class="toc-number">13.3.</span> <span class="toc-text">场景 3:网页任务自动化</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%B8%89%E3%80%81%E6%80%BB%E7%BB%93%E4%B8%8E%E5%B1%95%E6%9C%9B"><span class="toc-number">14.</span> <span class="toc-text">十三、总结与展望</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E4%BB%B7%E5%80%BC"><span class="toc-number">14.1.</span> <span class="toc-text">核心价值</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#AI-Agent-%E7%9A%84%E6%9C%AA%E6%9D%A5"><span class="toc-number">14.2.</span> <span class="toc-text">AI Agent 的未来</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%8B%E4%B8%80%E6%AD%A5%E8%A1%8C%E5%8A%A8"><span class="toc-number">14.3.</span> <span class="toc-text">下一步行动</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99"><span class="toc-number">15.</span> <span class="toc-text">参考资料</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%99%84%E5%BD%95-%E6%9E%B6%E6%9E%84%E7%A4%BA%E6%84%8F%E5%9B%BE"><span class="toc-number">16.</span> <span class="toc-text">附录:架构示意图</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/07/14/xhs-internal-api-chrome-cdp/" title="绕过搜索 DOM，直接调用小红书内部 API：Chrome CDP 实战"><img src="/img/default_cover3.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="绕过搜索 DOM，直接调用小红书内部 API：Chrome CDP 实战"/></a><div class="content"><a class="title" href="/2026/07/14/xhs-internal-api-chrome-cdp/" title="绕过搜索 DOM，直接调用小红书内部 API：Chrome CDP 实战">绕过搜索 DOM，直接调用小红书内部 API：Chrome CDP 实战</a><time datetime="2026-07-14T10:00:00.000Z" title="发表于 2026-07-14 18:00:00">2026-07-14</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/02/24/30/" title="海来阿木：离异又丧女，30岁终于登上春晚"><img src="/img/default_cover8.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="海来阿木：离异又丧女，30岁终于登上春晚"/></a><div class="content"><a class="title" href="/2026/02/24/30/" title="海来阿木：离异又丧女，30岁终于登上春晚">海来阿木：离异又丧女，30岁终于登上春晚</a><time datetime="2026-02-24T05:27:39.000Z" title="发表于 2026-02-24 13:27:39">2026-02-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/02/06/ai-agent/" title="AI Agent 记忆系统深度解析"><img src="/img/default_cover6.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="AI Agent 记忆系统深度解析"/></a><div class="content"><a class="title" href="/2026/02/06/ai-agent/" title="AI Agent 记忆系统深度解析">AI Agent 记忆系统深度解析</a><time datetime="2026-02-06T07:46:55.000Z" title="发表于 2026-02-06 15:46:55">2026-02-06</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/02/04/github-skills/" title="Skills的最正确用法：将整个Github变成你的超级技能库"><img src="/img/default_cover5.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Skills的最正确用法：将整个Github变成你的超级技能库"/></a><div class="content"><a class="title" href="/2026/02/04/github-skills/" title="Skills的最正确用法：将整个Github变成你的超级技能库">Skills的最正确用法：将整个Github变成你的超级技能库</a><time datetime="2026-02-04T07:30:00.000Z" title="发表于 2026-02-04 15:30:00">2026-02-04</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/02/04/nanoclaw/" title="NanoClaw 代码深度分析"><img src="/img/default_cover7.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="NanoClaw 代码深度分析"/></a><div class="content"><a class="title" href="/2026/02/04/nanoclaw/" title="NanoClaw 代码深度分析">NanoClaw 代码深度分析</a><time datetime="2026-02-04T02:00:00.000Z" title="发表于 2026-02-04 10:00:00">2026-02-04</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(/img/footer_bg.jpg);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Franklin</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.1</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.3"></script><script src="/js/main.js?v=5.5.3"></script><div class="js-pjax"><script>(() => {
-  const runMermaid = ele => {
-    window.loadMermaid = true
-    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? '' : ''
 
-    ele.forEach((item, index) => {
-      const mermaidSrc = item.firstElementChild
-      const config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
-      if (!config.theme) {
-        config.theme = theme
-      }
-      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
-      const mermaidID = `mermaid-${index}`
-      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
-
-      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
-      const renderMermaid = svg => {
-        mermaidSrc.insertAdjacentHTML('afterend', svg)
-      }
-
-      // mermaid v9 and v10 compatibility
-      typeof renderFn === 'string' ? renderMermaid(renderFn) : renderFn.then(({ svg }) => renderMermaid(svg))
-    })
-  }
-
-  const codeToMermaid = () => {
-    const codeMermaidEle = document.querySelectorAll('pre > code.mermaid')
-    if (codeMermaidEle.length === 0) return
-
-    codeMermaidEle.forEach(ele => {
-      const preEle = document.createElement('pre')
-      preEle.className = 'mermaid-src'
-      preEle.hidden = true
-      preEle.textContent = ele.textContent
-      const newEle = document.createElement('div')
-      newEle.className = 'mermaid-wrap'
-      newEle.appendChild(preEle)
-      ele.parentNode.replaceWith(newEle)
-    })
-  }
-
-  const loadMermaid = () => {
-    if (false) codeToMermaid()
-    const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
-    if ($mermaid.length === 0) return
-
-    const runMermaidFn = () => runMermaid($mermaid)
-    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
-    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@11.12.2/dist/mermaid.min.js').then(runMermaidFn)
-  }
-
-  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
-  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
-})()</script><script>(() => {
-  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
-  const option = null
-
-  const getCount = () => {
-    const countELement = document.getElementById('twikoo-count')
-    if(!countELement) return
-    twikoo.getCommentsCount({
-      envId: '',
-      region: '',
-      urls: [window.location.pathname],
-      includeReply: false
-    }).then(res => {
-      countELement.textContent = res[0].count
-    }).catch(err => {
-      console.error(err)
-    })
-  }
-
-  const init = (el = document, path = location.pathname) => {
-    twikoo.init({
-      el: el.querySelector('#twikoo-wrap'),
-      envId: '',
-      region: '',
-      onCommentLoaded: () => {
-        btf.loadLightbox(document.querySelectorAll('#twikoo .tk-content img:not(.tk-owo-emotion)'))
-      },
-      ...option,
-      path: isShuoshuo ? path : (option && option.path) || path
-    })
-
-    GLOBAL_CONFIG_SITE.pageType === 'post' && getCount()
-
-    isShuoshuo && (window.shuoshuoComment.destroyTwikoo = () => {
-      if (el.children.length) {
-        el.innerHTML = ''
-        el.classList.add('no-comment')
-      }
-    })
-  }
-
-  const loadTwikoo = (el, path) => {
-    if (typeof twikoo === 'object') setTimeout(() => init(el, path), 0)
-    else btf.getScript('https://cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.all.min.js').then(() => init(el, path))
-  }
-
-  if (isShuoshuo) {
-    'Twikoo' === 'Twikoo'
-      ? window.shuoshuoComment = { loadComment: loadTwikoo }
-      : window.loadOtherComment = loadTwikoo
-    return
-  }
-
-  if ('Twikoo' === 'Twikoo' || !true) {
-    if (true) btf.loadComment(document.getElementById('twikoo-wrap'), loadTwikoo)
-    else loadTwikoo()
-  } else {
-    window.loadOtherComment = loadTwikoo
-  }
-})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
+      </div>
+    </div>
+  </div>
+  <nav class="turn" aria-label="相邻文章">
+    <a href="/2026/01/29/claude-code-complete-guide/"><span>上一篇</span>Claude Code 完全指南：从入门到精通的 13+6 个核心技巧</a>
+    
+  </nav>
+</article>
+<dialog id="viewer" aria-label="查看大图"><button data-dismiss aria-label="关闭大图"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><img alt=""></dialog>
+</main>
+  <footer class="wrap">
+    <a class="signature" href="/"><img src="/studio/mark.svg" alt="">© 2026 Franklin</a>
+    <nav aria-label="页脚">
+      <a href="/timeline/">时间线</a>
+      <a href="/links/">友链</a>
+      <a target="_blank" rel="noopener" href="https://github.com/wufulin">GitHub</a>
+      <a href="/atom.xml"><svg class="icon" aria-hidden="true"><use href="#i-rss"/></svg> RSS</a>
+    </nav>
+    <a class="up" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg> 回到顶部</a>
+  </footer>
+  <dialog id="finder" aria-label="全文搜索">
+    <div class="query">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="text" inputmode="search" enterkeyhint="search" aria-label="搜索标题、正文和标签" placeholder="搜索标题、正文和标签…" autofocus>
+      <button data-dismiss aria-label="关闭搜索"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <p role="status"></p>
+    <div class="matches"></div>
+  </dialog>
+  <div role="status" class="toast"></div>
+</body>
+</html>

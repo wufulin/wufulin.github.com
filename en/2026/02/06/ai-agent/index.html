@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#152544">
+  <title>How AI agents remember · Franklin’s Night Flight</title>
+  <meta name="description" content="How AI agents remember">
+  <link rel="canonical" href="https://wufulin.github.io/en/2026/02/06/ai-agent/">
+  <link rel="alternate" hreflang="zh-CN" href="https://wufulin.github.io/2026/02/06/ai-agent/">
+  <link rel="alternate" hreflang="en" href="https://wufulin.github.io/en/2026/02/06/ai-agent/">
+  <meta property="og:image" content="https://wufulin.github.io/journal/flight.webp">
+  <link rel="icon" href="/studio/mark.svg">
+  <link rel="alternate" type="application/atom+xml" title="Franklin · Chinese feed" href="/atom.xml">
+  <link rel="preload" href="/studio/outfit.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <script>
+    try {
+      if (localStorage.getItem('journal:theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/journal/journal.css">
+  <link rel="stylesheet" href="/journal/reader.css">
+  <script src="/journal/journal.js" defer></script>
+  <script src="/journal/reader.js" defer></script>
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 4v15c3 0 7 0 10 2 3-2 7-2 10-2V4c-3 0-7 0-10 2Zm0 0v15"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3.8 21a8.2 6.3 0 1 1 16.4 0"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3a9.1 9.1 0 1 0 10.8 11Z"/><path d="M18 3v5m-2.5-2.5h5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 7 1-5.05 4.93 1.19 6.95L12 17.9l-6.24 3.28 1.19-6.95L1.9 9.3l7-1z"/></symbol>
+  <symbol id="i-constellation" viewBox="0 0 24 24"><circle cx="4" cy="15" r="2"/><circle cx="10" cy="5" r="2"/><circle cx="20" cy="10" r="2"/><circle cx="15" cy="19" r="2"/><path d="m5 13 4-6m3-1 6 3m1 3-3 5M6 16l7 2"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 18V6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 4a1 1 0 0 1 1-1h8l9 9a1.3 1.3 0 0 1 0 2l-7 7a1.3 1.3 0 0 1-2 0l-9-9z"/><circle cx="8" cy="8" r="1"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="5" rx="1.5"/><path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9m-10 5h4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 5h.5M9 5h11M4 12h.5M9 12h11M4 19h.5M9 19h11"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2q2 0 4-2.5m6-8Q17 6 19 6h2m-3-3 3 3-3 3"/></symbol>
+  <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 4a16 16 0 0 1 16 16M4 10a10 10 0 0 1 10 10"/><circle cx="5.5" cy="18.5" r="1.5"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="m2 10 20-8-8 20-3-9-9-3Zm9 3L22 2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></symbol>
+</svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="sky strip">
+    <div class="mast">
+      <a href="/" class="brand" aria-label="Franklin’s studio"><img src="/studio/mark.svg" alt=""><span>Franklin<b>.</b></span></a>
+      <nav class="glass" aria-label="Main navigation">
+        
+          <a href="/" aria-label="Studio" ><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Studio</span></a>
+        
+          <a href="/#works" aria-label="Work" ><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Work</span></a>
+        
+          <a href="/en/blog/" aria-label="Blog" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>Blog</span></a>
+        
+          <a href="/en/about/" aria-label="About" ><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span>About</span></a>
+        
+      </nav>
+      <div class="tools">
+        <button hidden class="glass" id="search" title="Search (⌘/Ctrl K)" aria-label="Search articles"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><kbd>⌘ K</kbd></button>
+        <button hidden class="glass" id="theme" aria-label="Toggle night reading"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+        <a class="glass language" href="/2026/02/06/ai-agent/" lang="zh-CN" aria-label="简体中文" title="简体中文">中</a>
+      </div>
+    </div>
+    
+  </header>
+  <main id="main" class="wrap">
+<article class="story">
+  <div class="progress" aria-hidden="true"></div>
+  <a class="back" href="/en/blog/"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg> Night Flight</a>
+  <header class="lead">
+    <div>
+      <div class="meta">
+  
+    <a href="/en/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/" data-category="技术分享">Engineering</a>
+  
+  <time datetime="2026-02-06">2026.02.06</time>
+  <span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>8 min</span>
+</div>
+
+      <h1 id="AI-Agent-记忆系统深度解析">How AI agents remember</h1>
+      <div class="chips"><a href="/en/tags/agent/"># agent</a><a href="/en/tags/%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F%E6%B7%B1%E5%BA%A6%E8%A7%A3%E6%9E%90/"># Memory systems</a></div>
+    </div>
+    
+<span class="art" data-tile="2"><img loading="eager" src="/journal/leaves-1.webp" alt="" width="1672" height="940"></span>
+
+  </header>
+  
+  <div class="reading">
+    <aside aria-label="Reading controls">
+      <div class="reading-tools">
+        <div class="sizes" hidden>
+          <button id="smaller" aria-label="Decrease text size" title="Decrease text size">A−</button>
+          <button id="larger" aria-label="Increase text size" title="Increase text size">A+</button>
+        </div>
+        <button hidden class="star" data-save="ai-agent" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></button>
+
+        <button hidden id="link" aria-label="Copy article link" title="Copy article link"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+        <a href="#top" aria-label="Back to top" title="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg></a>
+      </div>
+      
+        <details class="outline"><summary>Contents</summary><nav lang="zh-CN" aria-label="文章目录"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-text">前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81Memory-%E5%9F%BA%E7%A1%80%E6%A6%82%E5%BF%B5"><span class="toc-text">一、Memory 基础概念</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-1-%E8%AE%B0%E5%BF%86%E7%9A%84%E5%AE%9A%E4%B9%89%E4%B8%8E%E5%88%86%E7%B1%BB"><span class="toc-text">1.1 记忆的定义与分类</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-%E5%90%84-Agent-%E6%A1%86%E6%9E%B6%E7%9A%84%E5%AE%9A%E4%B9%89%E5%B7%AE%E5%BC%82"><span class="toc-text">1.2 各 Agent 框架的定义差异</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81Agent-%E6%A1%86%E6%9E%B6%E9%9B%86%E6%88%90%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F%E7%9A%84%E6%9E%B6%E6%9E%84"><span class="toc-text">二、Agent 框架集成记忆系统的架构</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-Agent-%E6%A1%86%E6%9E%B6%E9%9B%86%E6%88%90%E8%AE%B0%E5%BF%86%E7%9A%84%E9%80%9A%E7%94%A8%E6%A8%A1%E5%BC%8F"><span class="toc-text">2.1 Agent 框架集成记忆的通用模式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-%E7%9F%AD%E6%9C%9F%E8%AE%B0%E5%BF%86%EF%BC%88Session-%E4%BC%9A%E8%AF%9D%EF%BC%89"><span class="toc-text">2.2 短期记忆（Session 会话）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%EF%BC%88%E8%B7%A8%E4%BC%9A%E8%AF%9D%EF%BC%89"><span class="toc-text">2.3 长期记忆（跨会话）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E7%9F%AD%E6%9C%9F%E8%AE%B0%E5%BF%86%E7%9A%84%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B%E7%AD%96%E7%95%A5"><span class="toc-text">三、短期记忆的上下文工程策略</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-%E6%A0%B8%E5%BF%83%E7%AD%96%E7%95%A5"><span class="toc-text">3.1 核心策略</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E5%90%84%E6%A1%86%E6%9E%B6%E7%9A%84%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F"><span class="toc-text">3.2 各框架的实现方式</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%E6%8A%80%E6%9C%AF%E6%9E%B6%E6%9E%84"><span class="toc-text">四、长期记忆技术架构</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-%E6%A0%B8%E5%BF%83%E7%BB%84%E4%BB%B6"><span class="toc-text">4.1 核心组件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-Record-Retrieve-%E6%B5%81%E7%A8%8B"><span class="toc-text">4.2 Record &amp; Retrieve 流程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%E4%B8%8E-RAG-%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="toc-text">4.3 长期记忆与 RAG 的区别</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-4-%E5%85%B3%E9%94%AE%E6%8C%91%E6%88%98"><span class="toc-text">4.4 关键挑战</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-5-Agent-%E6%A1%86%E6%9E%B6%E9%9B%86%E6%88%90"><span class="toc-text">4.5 Agent 框架集成</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E8%A1%8C%E4%B8%9A%E8%B6%8B%E5%8A%BF%E4%B8%8E%E4%BA%A7%E5%93%81%E5%AF%B9%E6%AF%94"><span class="toc-text">五、行业趋势与产品对比</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-%E6%8A%80%E6%9C%AF%E5%8F%91%E5%B1%95%E8%B6%8B%E5%8A%BF"><span class="toc-text">5.1 技术发展趋势</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-%E5%BC%80%E6%BA%90%E4%BA%A7%E5%93%81%E5%AF%B9%E6%AF%94"><span class="toc-text">5.2 开源产品对比</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%93%E8%AF%AD"><span class="toc-text">结语</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E6%96%87%E6%A1%A3"><span class="toc-text">参考文档</span></a></li></ol></nav></details>
+      
+    </aside>
+    <div class="manuscript">
+      
+        <section class="guide">
+          <h2><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg> Reading guide</h2>
+          <p>What should an assistant carry into your next conversation? Liu Zunfei draws a useful distinction between the messages a model can see right now and the memories it can retrieve across sessions. Follow a fact from the conversation into storage and back, then compare how Google ADK, LangChain and AgentScope handle that round trip.</p>
+
+          <a href="#original">Read the original in Chinese <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </section>
+      
+      <div class="prose" lang="zh-CN" id="original">
+        <h2>AI Agent 记忆系统深度解析</h2>
+        
+        <blockquote>
+<p><strong>作者</strong>: 柳遵飞（翼严）<br><strong>来源</strong>: 阿里云开发者<br><strong>原文链接</strong>: <a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/mftM6jr0YiFxRATeNvm5Qg">https://mp.weixin.qq.com/s/mftM6jr0YiFxRATeNvm5Qg</a></p>
+</blockquote>
+<hr>
+<h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>随着 AI Agent 应用的快速发展，智能体需要处理越来越复杂的任务和更长的对话历史。然而，LLM 的上下文窗口限制、不断增长的 token 成本，以及如何让 AI”记住”用户偏好和历史交互，都成为了构建实用 AI Agent 系统面临的核心挑战。</p>
+<p>记忆系统（Memory System）正是为了解决这些问题而诞生的关键技术。记忆系统使 AI Agent 能够像人类一样，在单次对话中保持上下文连贯性（短期记忆），同时能够跨会话记住用户偏好、历史交互和领域知识（长期记忆）。这不仅提升了用户体验的连续性和个性化程度，也为构建更智能、更实用的 AI 应用奠定了基础。</p>
+<hr>
+<h2 id="一、Memory-基础概念"><a href="#一、Memory-基础概念" class="headerlink" title="一、Memory 基础概念"></a>一、Memory 基础概念</h2><h3 id="1-1-记忆的定义与分类"><a href="#1-1-记忆的定义与分类" class="headerlink" title="1.1 记忆的定义与分类"></a>1.1 记忆的定义与分类</h3><p>对于 AI Agent 而言，记忆至关重要，因为它使它们能够记住之前的互动、从反馈中学习，并适应用户的偏好。对”记忆”的定义有两个层面：</p>
+<p><strong>会话级记忆</strong>：用户和智能体 Agent 在一个会话中的多轮交互（user-query &amp; response）</p>
+<p><strong>跨会话记忆</strong>：从用户和智能体 Agent 的多个会话中抽取的通用信息，可以跨会话辅助 Agent 推理</p>
+<h3 id="1-2-各-Agent-框架的定义差异"><a href="#1-2-各-Agent-框架的定义差异" class="headerlink" title="1.2 各 Agent 框架的定义差异"></a>1.2 各 Agent 框架的定义差异</h3><p>各个 Agent 框架对记忆的概念命名各有不同，但共同的是都遵循上一节中介绍的两个不同层面的划分：会话级和跨会话级。</p>
+<table>
+<thead>
+<tr>
+<th>框架</th>
+<th>会话级记忆</th>
+<th>跨会话级记忆</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Google ADK</td>
+<td>Session</td>
+<td>Memory（长期知识库）</td>
+</tr>
+<tr>
+<td>LangChain</td>
+<td>Short-term memory</td>
+<td>Long-term memory（个人知识库外挂）</td>
+</tr>
+<tr>
+<td>AgentScope</td>
+<td>memory</td>
+<td>long_term_memory</td>
+</tr>
+</tbody></table>
+<p>习惯上，可以将会话级别的历史消息称为短期记忆，把可以跨会话共享的信息称为长期记忆，但本质上两者并不是通过简单的时间维度进行的划分，从实践层面上以是否跨 Session 会话来进行区分。长期记忆的信息从短期记忆中抽取提炼而来，根据短期记忆中的信息实时地更新迭代，而其信息又会参与到短期记忆中辅助模型进行个性化推理。</p>
+<hr>
+<h2 id="二、Agent-框架集成记忆系统的架构"><a href="#二、Agent-框架集成记忆系统的架构" class="headerlink" title="二、Agent 框架集成记忆系统的架构"></a>二、Agent 框架集成记忆系统的架构</h2><h3 id="2-1-Agent-框架集成记忆的通用模式"><a href="#2-1-Agent-框架集成记忆的通用模式" class="headerlink" title="2.1 Agent 框架集成记忆的通用模式"></a>2.1 Agent 框架集成记忆的通用模式</h3><p>各 Agent 框架集成记忆系统通常遵循以下通用模式：</p>
+<ol>
+<li><strong>Step1：推理前加载</strong> - 根据当前 user-query 从长期记忆中加载相关信息</li>
+<li><strong>Step2：上下文注入</strong> - 从长期记忆中检索的信息加入当前短期记忆中辅助模型推理</li>
+<li><strong>Step3：记忆更新</strong> - 短期记忆在推理完成后加入到长期记忆中</li>
+<li><strong>Step4：信息处理</strong> - 长期记忆模块中结合 LLM+向量化模型进行信息提取和检索</li>
+</ol>
+<h3 id="2-2-短期记忆（Session-会话）"><a href="#2-2-短期记忆（Session-会话）" class="headerlink" title="2.2 短期记忆（Session 会话）"></a>2.2 短期记忆（Session 会话）</h3><p>短期记忆存储会话中产生的各类消息，包括用户输入、模型回复、工具调用及其结果等。这些消息直接参与模型推理，实时更新，并受模型的 maxToken 限制。当消息累积导致上下文窗口超出限制时，需要通过上下文工程策略（压缩、卸载、摘要等）进行处理，这也是上下文工程主要处理的部分。</p>
+<p><strong>核心特点</strong>：</p>
+<ul>
+<li>存储会话中的所有交互消息（用户输入、模型回复、工具调用等）</li>
+<li>直接参与模型推理，作为 LLM 的输入上下文</li>
+<li>实时更新，每次交互都会新增消息</li>
+<li>受模型 maxToken 限制，需要上下文工程策略进行优化</li>
+</ul>
+<h3 id="2-3-长期记忆（跨会话）"><a href="#2-3-长期记忆（跨会话）" class="headerlink" title="2.3 长期记忆（跨会话）"></a>2.3 长期记忆（跨会话）</h3><p>长期记忆与短期记忆形成双向交互：</p>
+<p><strong>Record（写入）</strong>：从短期记忆的会话消息中提取有效信息，通过LLM进行语义理解和抽取，存储到长期记忆中</p>
+<p><strong>Retrieve（检索）</strong>：根据当前用户查询，从长期记忆中检索相关信息，注入到短期记忆中作为上下文，辅助模型推理</p>
+<p><strong>常见组件</strong>：Mem0、Zep、Memos、ReMe 等</p>
+<p><strong>信息组织维度</strong>：</p>
+<ul>
+<li><strong>用户维度（个人记忆）</strong>：个人知识库、用户画像、个性化推荐</li>
+<li><strong>业务领域维度</strong>：领域经验、工具使用经验、可沉淀至知识库</li>
+</ul>
+<hr>
+<h2 id="三、短期记忆的上下文工程策略"><a href="#三、短期记忆的上下文工程策略" class="headerlink" title="三、短期记忆的上下文工程策略"></a>三、短期记忆的上下文工程策略</h2><h3 id="3-1-核心策略"><a href="#3-1-核心策略" class="headerlink" title="3.1 核心策略"></a>3.1 核心策略</h3><h4 id="上下文缩减（Context-Reduction）"><a href="#上下文缩减（Context-Reduction）" class="headerlink" title="上下文缩减（Context Reduction）"></a>上下文缩减（Context Reduction）</h4><p>通过减少上下文中的信息量来降低 token 消耗：</p>
+<ol>
+<li><strong>保留预览内容</strong>：对于大块内容，只保留前 N 个字符或关键片段作为预览</li>
+<li><strong>总结摘要</strong>：使用 LLM 对整段内容进行总结摘要，保留关键信息</li>
+</ol>
+<h4 id="上下文卸载（Context-Offloading）"><a href="#上下文卸载（Context-Offloading）" class="headerlink" title="上下文卸载（Context Offloading）"></a>上下文卸载（Context Offloading）</h4><p>当内容被缩减后，原始完整内容被卸载到外部存储，消息中只保留引用。当需要完整内容时，可以通过引用重新加载。</p>
+<p><strong>优势</strong>：上下文更干净、占用更小、信息不丢、随取随用</p>
+<p><strong>适用场景</strong>：网页搜索结果、超长工具输出、临时计划等</p>
+<h4 id="上下文隔离（Context-Isolation）"><a href="#上下文隔离（Context-Isolation）" class="headerlink" title="上下文隔离（Context Isolation）"></a>上下文隔离（Context Isolation）</h4><p>通过多智能体架构，将上下文拆分到不同的子智能体中。主智能体编写任务指令，发送给子智能体，子智能体完成任务后返回结果。</p>
+<p><strong>优势</strong>：上下文小、开销低、简单直接</p>
+<h3 id="3-2-各框架的实现方式"><a href="#3-2-各框架的实现方式" class="headerlink" title="3.2 各框架的实现方式"></a>3.2 各框架的实现方式</h3><p><strong>Google ADK</strong>：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> google.adk.apps.app <span class="keyword">import</span> App, EventsCompactionConfig</span><br><span class="line"></span><br><span class="line">app = App(</span><br><span class="line">    name=<span class="string">&#x27;my-agent&#x27;</span>,</span><br><span class="line">    root_agent=root_agent,</span><br><span class="line">    events_compaction_config=EventsCompactionConfig(</span><br><span class="line">        compaction_interval=<span class="number">3</span>,  <span class="comment"># 每3次新调用触发压缩</span></span><br><span class="line">        overlap_size=<span class="number">1</span>          <span class="comment"># 包含前一个窗口的最后一次调用</span></span><br><span class="line">    ),</span><br><span class="line">)</span><br></pre></td></tr></table></figure>
+
+<p><strong>LangChain</strong>：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> langchain.agents <span class="keyword">import</span> create_agent</span><br><span class="line"><span class="keyword">from</span> langchain.agents.middleware <span class="keyword">import</span> SummarizationMiddleware</span><br><span class="line"></span><br><span class="line">agent = create_agent(</span><br><span class="line">    model=<span class="string">&quot;gpt-4o&quot;</span>,</span><br><span class="line">    tools=[...],</span><br><span class="line">    middleware=[</span><br><span class="line">        SummarizationMiddleware(</span><br><span class="line">            model=<span class="string">&quot;gpt-4o-mini&quot;</span>,</span><br><span class="line">            max_tokens_before_summary=<span class="number">4000</span>,  <span class="comment"># 4000 tokens时触发摘要</span></span><br><span class="line">            messages_to_keep=<span class="number">20</span>,  <span class="comment"># 摘要后保留最后20条消息</span></span><br><span class="line">        ),</span><br><span class="line">    ],</span><br><span class="line">)</span><br></pre></td></tr></table></figure>
+
+<p><strong>AgentScope</strong>：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">AutoContextMemory</span> <span class="variable">memory</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">AutoContextMemory</span>(</span><br><span class="line">    AutoContextConfig.builder()</span><br><span class="line">        .msgThreshold(<span class="number">100</span>)</span><br><span class="line">        .maxToken(<span class="number">128</span> * <span class="number">1024</span>)</span><br><span class="line">        .tokenRatio(<span class="number">0.75</span>)</span><br><span class="line">        .build(),</span><br><span class="line">    model);</span><br><span class="line"></span><br><span class="line"><span class="type">ReActAgent</span> <span class="variable">agent</span> <span class="operator">=</span> ReActAgent.builder()</span><br><span class="line">    .name(<span class="string">&quot;Assistant&quot;</span>)</span><br><span class="line">    .model(model)</span><br><span class="line">    .memory(memory)</span><br><span class="line">    .build();</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="四、长期记忆技术架构"><a href="#四、长期记忆技术架构" class="headerlink" title="四、长期记忆技术架构"></a>四、长期记忆技术架构</h2><h3 id="4-1-核心组件"><a href="#4-1-核心组件" class="headerlink" title="4.1 核心组件"></a>4.1 核心组件</h3><ol>
+<li><strong>LLM 大模型</strong>：提取短期记忆中的有效信息</li>
+<li><strong>Embedder 向量化</strong>：将文本转换为语义向量</li>
+<li><strong>VectorStore 向量数据库</strong>：持久化存储记忆向量</li>
+<li><strong>GraphStore 图数据库</strong>：存储实体-关系知识图谱</li>
+<li><strong>Reranker 重排序器</strong>：对检索结果按语义相关性重新排序</li>
+<li><strong>SQLite</strong>：记录所有记忆操作的审计日志</li>
+</ol>
+<h3 id="4-2-Record-Retrieve-流程"><a href="#4-2-Record-Retrieve-流程" class="headerlink" title="4.2 Record &amp; Retrieve 流程"></a>4.2 Record &amp; Retrieve 流程</h3><p><strong>Record（记录）</strong>：<br>LLM 事实提取 → 信息向量化 → 向量存储 → 图数据库存储 → SQLite 操作日志</p>
+<p><strong>Retrieve（检索）</strong>：<br>User query 向量化 → 向量数据库语义检索 → 图数据库关系补充 → Reranker-LLM 排序 → 结果返回</p>
+<h3 id="4-3-长期记忆与-RAG-的区别"><a href="#4-3-长期记忆与-RAG-的区别" class="headerlink" title="4.3 长期记忆与 RAG 的区别"></a>4.3 长期记忆与 RAG 的区别</h3><p>技术层面相似（向量化、相似性检索、上下文注入），但功能层面不同：</p>
+<ul>
+<li><strong>RAG</strong>：面向静态知识库</li>
+<li><strong>长期记忆</strong>：面向个性化、动态更新的用户记忆</li>
+</ul>
+<h3 id="4-4-关键挑战"><a href="#4-4-关键挑战" class="headerlink" title="4.4 关键挑战"></a>4.4 关键挑战</h3><ol>
+<li><strong>准确性</strong>：记忆建模、管理、检索相关性</li>
+<li><strong>安全和隐私</strong>：数据加密、防恶意攻击、用户数据掌控权</li>
+<li><strong>多模态记忆</strong>：跨模态关联与检索、统一表示、毫秒级响应</li>
+</ol>
+<h3 id="4-5-Agent-框架集成"><a href="#4-5-Agent-框架集成" class="headerlink" title="4.5 Agent 框架集成"></a>4.5 Agent 框架集成</h3><p><strong>集成 Mem0</strong>：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">Mem0LongTermMemory</span> <span class="variable">mem0Memory</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Mem0LongTermMemory</span>(</span><br><span class="line">    Mem0Config.builder()</span><br><span class="line">        .apiKey(<span class="string">&quot;your-mem0-api-key&quot;</span>)</span><br><span class="line">        .build());</span><br><span class="line"></span><br><span class="line"><span class="type">ReActAgent</span> <span class="variable">agent</span> <span class="operator">=</span> ReActAgent.builder()</span><br><span class="line">    .name(<span class="string">&quot;Assistant&quot;</span>)</span><br><span class="line">    .model(model)</span><br><span class="line">    .memory(memory)  <span class="comment">// 短期记忆</span></span><br><span class="line">    .longTermMemory(mem0Memory)  <span class="comment">// 长期记忆</span></span><br><span class="line">    .build();</span><br></pre></td></tr></table></figure>
+
+<p><strong>集成 ReMe</strong>：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">ReMeLongTermMemory</span> <span class="variable">remeMemory</span> <span class="operator">=</span> ReMeLongTermMemory.builder()</span><br><span class="line">    .userId(<span class="string">&quot;user123&quot;</span>)</span><br><span class="line">    .apiBaseUrl(<span class="string">&quot;http://localhost:8002&quot;</span>)</span><br><span class="line">    .build();</span><br><span class="line"></span><br><span class="line"><span class="type">ReActAgent</span> <span class="variable">agent</span> <span class="operator">=</span> ReActAgent.builder()</span><br><span class="line">    .name(<span class="string">&quot;Assistant&quot;</span>)</span><br><span class="line">    .model(model)</span><br><span class="line">    .memory(memory)</span><br><span class="line">    .longTermMemory(remeMemory)</span><br><span class="line">    .longTermMemoryMode(LongTermMemoryMode.BOTH)</span><br><span class="line">    .build();</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="五、行业趋势与产品对比"><a href="#五、行业趋势与产品对比" class="headerlink" title="五、行业趋势与产品对比"></a>五、行业趋势与产品对比</h2><h3 id="5-1-技术发展趋势"><a href="#5-1-技术发展趋势" class="headerlink" title="5.1 技术发展趋势"></a>5.1 技术发展趋势</h3><ul>
+<li><strong>Memory-as-a-Service (MaaS)</strong>：记忆即服务，成为 AI 应用基础设施</li>
+<li><strong>精细化记忆管理</strong>：借鉴人脑机制，分层动态架构</li>
+<li><strong>多模态记忆系统</strong>：支持文本、视觉、语音统一存储</li>
+<li><strong>参数化记忆</strong>：在 Transformer 中引入可学习记忆单元</li>
+</ul>
+<h3 id="5-2-开源产品对比"><a href="#5-2-开源产品对比" class="headerlink" title="5.2 开源产品对比"></a>5.2 开源产品对比</h3><p>目前 <strong>Mem0</strong> 是长期记忆产品的领先者，被各方作为评测基准。</p>
+<hr>
+<h2 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h2><p>记忆系统作为 AI Agent 的核心基础设施，各框架内置的压缩、卸载、摘要策略已能解决 80-90% 的通用场景问题。长期记忆未来会更加贴近人脑的记忆演化模式，以云服务模式提供通用记忆服务，共同助力 Agent 迈向更高阶的智能。</p>
+<hr>
+<h2 id="参考文档"><a href="#参考文档" class="headerlink" title="参考文档"></a>参考文档</h2><ol>
+<li><a target="_blank" rel="noopener" href="https://github.com/FlowLLM-AI/flowllm/tree/main/docs/zh/reading">FlowLLM Context Engineering</a></li>
+<li><a target="_blank" rel="noopener" href="https://google.github.io/adk-docs/sessions/memory/">Google ADK Memory</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/langchain/long-term-memory">LangChain Memory</a></li>
+<li><a target="_blank" rel="noopener" href="https://doc.agentscope.io/zh_CN/tutorial/task_memory.html">AgentScope Memory</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2511.13593">O-MEM</a></li>
+</ol>
+
+      </div>
+    </div>
+  </div>
+  <nav class="turn" aria-label="More stories">
+    <a href="/en/2026/02/24/30/"><span>Newer</span>Hailai Amu’s long road to the Spring Festival Gala</a>
+    <a class="next" href="/en/2026/02/04/github-skills/"><span>Older</span>Turning GitHub projects into reusable agent skills</a>
+  </nav>
+</article>
+<dialog id="viewer" aria-label="Image viewer"><button data-dismiss aria-label="Close image"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><img alt=""></dialog>
+</main>
+  <footer class="wrap">
+    <a class="signature" href="/"><img src="/studio/mark.svg" alt="">© 2026 Franklin</a>
+    <nav aria-label="Footer">
+      <a href="/en/timeline/">Timeline</a>
+      <a href="/en/links/">Friends</a>
+      <a target="_blank" rel="noopener" href="https://github.com/wufulin">GitHub</a>
+      <a href="/atom.xml"><svg class="icon" aria-hidden="true"><use href="#i-rss"/></svg> RSS (ZH)</a>
+    </nav>
+    <a class="up" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg> Back to top</a>
+  </footer>
+  <dialog id="finder" aria-label="Full-text search">
+    <div class="query">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="text" inputmode="search" enterkeyhint="search" aria-label="Search titles, text and tags" placeholder="Search titles, text and tags…" autofocus>
+      <button data-dismiss aria-label="Close search"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <p role="status"></p>
+    <div class="matches"></div>
+  </dialog>
+  <div role="status" class="toast"></div>
+</body>
+</html>

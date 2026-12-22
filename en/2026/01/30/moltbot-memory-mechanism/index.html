@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#152544">
+  <title>Inside Moltbot’s local memory · Franklin’s Night Flight</title>
+  <meta name="description" content="Inside Moltbot’s local memory">
+  <link rel="canonical" href="https://wufulin.github.io/en/2026/01/30/moltbot-memory-mechanism/">
+  <link rel="alternate" hreflang="zh-CN" href="https://wufulin.github.io/2026/01/30/moltbot-memory-mechanism/">
+  <link rel="alternate" hreflang="en" href="https://wufulin.github.io/en/2026/01/30/moltbot-memory-mechanism/">
+  <meta property="og:image" content="https://wufulin.github.io/journal/flight.webp">
+  <link rel="icon" href="/studio/mark.svg">
+  <link rel="alternate" type="application/atom+xml" title="Franklin · Chinese feed" href="/atom.xml">
+  <link rel="preload" href="/studio/outfit.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <script>
+    try {
+      if (localStorage.getItem('journal:theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/journal/journal.css">
+  <link rel="stylesheet" href="/journal/reader.css">
+  <script src="/journal/journal.js" defer></script>
+  <script src="/journal/reader.js" defer></script>
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 4v15c3 0 7 0 10 2 3-2 7-2 10-2V4c-3 0-7 0-10 2Zm0 0v15"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3.8 21a8.2 6.3 0 1 1 16.4 0"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3a9.1 9.1 0 1 0 10.8 11Z"/><path d="M18 3v5m-2.5-2.5h5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 7 1-5.05 4.93 1.19 6.95L12 17.9l-6.24 3.28 1.19-6.95L1.9 9.3l7-1z"/></symbol>
+  <symbol id="i-constellation" viewBox="0 0 24 24"><circle cx="4" cy="15" r="2"/><circle cx="10" cy="5" r="2"/><circle cx="20" cy="10" r="2"/><circle cx="15" cy="19" r="2"/><path d="m5 13 4-6m3-1 6 3m1 3-3 5M6 16l7 2"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 18V6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 4a1 1 0 0 1 1-1h8l9 9a1.3 1.3 0 0 1 0 2l-7 7a1.3 1.3 0 0 1-2 0l-9-9z"/><circle cx="8" cy="8" r="1"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="5" rx="1.5"/><path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9m-10 5h4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 5h.5M9 5h11M4 12h.5M9 12h11M4 19h.5M9 19h11"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2q2 0 4-2.5m6-8Q17 6 19 6h2m-3-3 3 3-3 3"/></symbol>
+  <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 4a16 16 0 0 1 16 16M4 10a10 10 0 0 1 10 10"/><circle cx="5.5" cy="18.5" r="1.5"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="m2 10 20-8-8 20-3-9-9-3Zm9 3L22 2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></symbol>
+</svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="sky strip">
+    <div class="mast">
+      <a href="/" class="brand" aria-label="Franklin’s studio"><img src="/studio/mark.svg" alt=""><span>Franklin<b>.</b></span></a>
+      <nav class="glass" aria-label="Main navigation">
+        
+          <a href="/" aria-label="Studio" ><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Studio</span></a>
+        
+          <a href="/#works" aria-label="Work" ><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Work</span></a>
+        
+          <a href="/en/blog/" aria-label="Blog" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>Blog</span></a>
+        
+          <a href="/en/about/" aria-label="About" ><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span>About</span></a>
+        
+      </nav>
+      <div class="tools">
+        <button hidden class="glass" id="search" title="Search (⌘/Ctrl K)" aria-label="Search articles"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><kbd>⌘ K</kbd></button>
+        <button hidden class="glass" id="theme" aria-label="Toggle night reading"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+        <a class="glass language" href="/2026/01/30/moltbot-memory-mechanism/" lang="zh-CN" aria-label="简体中文" title="简体中文">中</a>
+      </div>
+    </div>
+    
+  </header>
+  <main id="main" class="wrap">
+<article class="story">
+  <div class="progress" aria-hidden="true"></div>
+  <a class="back" href="/en/blog/"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg> Night Flight</a>
+  <header class="lead">
+    <div>
+      <div class="meta">
+  
+    <a href="/en/categories/%E6%8A%80%E6%9C%AF%E6%B7%B1%E5%BA%A6/" data-category="技术深度">Deep dives</a>
+  
+  <time datetime="2026-01-30">2026.01.30</time>
+  <span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>11 min</span>
+</div>
+
+      <h1 >Inside Moltbot’s local memory</h1>
+      <div class="chips"><a href="/en/tags/AI-Agent/"># AI Agent</a><a href="/en/tags/Moltbot/"># Moltbot</a><a href="/en/tags/%E8%AE%B0%E5%BF%86%E6%9C%BA%E5%88%B6/"># Memory</a><a href="/en/tags/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/"># Architecture</a><a href="/en/tags/%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86/"># Long-term memory</a></div>
+    </div>
+    
+<span class="art" data-tile="3"><img loading="eager" src="/journal/leaves-2.webp" alt="" width="1672" height="940"></span>
+
+  </header>
+  
+  <div class="reading">
+    <aside aria-label="Reading controls">
+      <div class="reading-tools">
+        <div class="sizes" hidden>
+          <button id="smaller" aria-label="Decrease text size" title="Decrease text size">A−</button>
+          <button id="larger" aria-label="Increase text size" title="Increase text size">A+</button>
+        </div>
+        <button hidden class="star" data-save="moltbot-memory-mechanism" aria-label="Save article" title="Save article" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></button>
+
+        <button hidden id="link" aria-label="Copy article link" title="Copy article link"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+        <a href="#top" aria-label="Back to top" title="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg></a>
+      </div>
+      
+        <details class="outline"><summary>Contents</summary><nav lang="zh-CN" aria-label="文章目录"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%95%E8%A8%80"><span class="toc-text">引言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E4%BC%A0%E7%BB%9FAI%E8%AE%B0%E5%BF%86%E7%9A%84%E5%9B%B0%E5%A2%83"><span class="toc-text">一、传统AI记忆的困境</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-1-%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E7%9A%84%E5%B1%80%E9%99%90"><span class="toc-text">1.1 上下文窗口的局限</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-%E4%BA%91%E7%AB%AF%E8%AE%B0%E5%BF%86%E7%9A%84%E9%9A%90%E7%A7%81%E9%A3%8E%E9%99%A9"><span class="toc-text">1.2 云端记忆的隐私风险</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81Moltbot%E8%AE%B0%E5%BF%86%E6%9E%B6%E6%9E%84%E6%A6%82%E8%A7%88"><span class="toc-text">二、Moltbot记忆架构概览</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-%E6%A0%B8%E5%BF%83%E8%AE%BE%E8%AE%A1%E5%93%B2%E5%AD%A6"><span class="toc-text">2.1 核心设计哲学</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E6%8C%81%E4%B9%85%E5%B1%82%EF%BC%9AMarkdown%E8%AE%B0%E5%BF%86%E6%96%87%E4%BB%B6"><span class="toc-text">三、持久层：Markdown记忆文件</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-%E6%96%87%E4%BB%B6%E7%BB%84%E7%BB%87%E7%BB%93%E6%9E%84"><span class="toc-text">3.1 文件组织结构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E8%AE%B0%E5%BF%86%E6%96%87%E4%BB%B6%E6%A0%BC%E5%BC%8F"><span class="toc-text">3.2 记忆文件格式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-%E5%A2%9E%E9%87%8F%E5%86%99%E5%85%A5%E6%9C%BA%E5%88%B6"><span class="toc-text">3.3 增量写入机制</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E6%A3%80%E7%B4%A2%E5%B1%82%EF%BC%9A%E5%A4%9A%E7%BB%B4%E5%BA%A6%E7%B4%A2%E5%BC%95%E7%B3%BB%E7%BB%9F"><span class="toc-text">四、检索层：多维度索引系统</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-%E8%AF%AD%E4%B9%89%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95"><span class="toc-text">4.1 语义向量索引</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2%E7%AD%96%E7%95%A5"><span class="toc-text">4.2 混合检索策略</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-%E5%AE%9E%E4%BD%93%E5%85%B3%E7%B3%BB%E5%9B%BE%E8%B0%B1"><span class="toc-text">4.3 实体关系图谱</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B1%82%EF%BC%9A%E6%99%BA%E8%83%BD%E4%B8%8A%E4%B8%8B%E6%96%87%E7%BB%84%E8%A3%85"><span class="toc-text">五、上下文层：智能上下文组装</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-%E5%8A%A8%E6%80%81%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3"><span class="toc-text">5.1 动态上下文窗口</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-%E8%AE%B0%E5%BF%86%E4%BC%98%E5%85%88%E7%BA%A7%E7%AE%97%E6%B3%95"><span class="toc-text">5.2 记忆优先级算法</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-%E4%B8%8A%E4%B8%8B%E6%96%87%E5%8E%8B%E7%BC%A9%E6%8A%80%E6%9C%AF"><span class="toc-text">5.3 上下文压缩技术</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E8%B7%A8%E5%B9%B3%E5%8F%B0%E8%AE%B0%E5%BF%86%E5%90%8C%E6%AD%A5"><span class="toc-text">六、跨平台记忆同步</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-%E7%BB%9F%E4%B8%80%E8%AE%B0%E5%BF%86%E6%A0%87%E8%AF%86"><span class="toc-text">6.1 统一记忆标识</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-%E6%B8%A0%E9%81%93%E4%B8%8A%E4%B8%8B%E6%96%87%E7%BB%A7%E6%89%BF"><span class="toc-text">6.2 渠道上下文继承</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E8%AE%B0%E5%BF%86%E7%9A%84%E5%8F%AF%E8%A7%A3%E9%87%8A%E6%80%A7%E4%B8%8E%E6%8E%A7%E5%88%B6"><span class="toc-text">七、记忆的可解释性与控制</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-1-%E4%BA%BA%E7%B1%BB%E5%8F%AF%E8%AF%BB%E7%9A%84%E5%AD%98%E5%82%A8"><span class="toc-text">7.1 人类可读的存储</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-2-%E8%AE%B0%E5%BF%86%E7%AE%A1%E7%90%86%E5%B7%A5%E5%85%B7"><span class="toc-text">7.2 记忆管理工具</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-3-%E9%9A%90%E7%A7%81%E8%BE%B9%E7%95%8C%E6%8E%A7%E5%88%B6"><span class="toc-text">7.3 隐私边界控制</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E4%B8%8E%E5%85%B6%E4%BB%96%E8%AE%B0%E5%BF%86%E6%96%B9%E6%A1%88%E5%AF%B9%E6%AF%94"><span class="toc-text">八、与其他记忆方案对比</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B9%9D%E3%80%81%E5%AE%9E%E9%99%85%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF"><span class="toc-text">九、实际应用场景</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#9-1-%E9%95%BF%E6%9C%9F%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86"><span class="toc-text">9.1 长期项目管理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-2-%E6%8C%81%E7%BB%AD%E5%AD%A6%E4%B9%A0%E8%BF%BD%E8%B8%AA"><span class="toc-text">9.2 持续学习追踪</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-3-%E4%BA%BA%E9%99%85%E5%85%B3%E7%B3%BB%E7%BB%B4%E6%8A%A4"><span class="toc-text">9.3 人际关系维护</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E3%80%81%E6%9C%AA%E6%9D%A5%E5%B1%95%E6%9C%9B"><span class="toc-text">十、未来展望</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#10-1-%E8%AE%B0%E5%BF%86%E5%A2%9E%E5%BC%BA%E6%96%B9%E5%90%91"><span class="toc-text">10.1 记忆增强方向</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-2-%E6%8A%80%E6%9C%AF%E6%BC%94%E8%BF%9B"><span class="toc-text">10.2 技术演进</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%93%E8%AF%AD"><span class="toc-text">结语</span></a></li></ol></nav></details>
+      
+    </aside>
+    <div class="manuscript">
+      
+        <section class="guide">
+          <h2><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg> Reading guide</h2>
+          <p>Imagine asking an assistant where you left off learning Rust. This article follows the answer back to a Markdown file, through keyword and vector search, and into a limited context window. A worked example divides 8,000 tokens among instructions, conversation history and retrieved memories.</p>
+
+          <a href="#original">Read the original in Chinese <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </section>
+      
+      <div class="prose" lang="zh-CN" id="original">
+        <h2>Moltbot记忆机制深度解析：本地优先的AI长期记忆架构</h2>
+        
+        <h2 id="引言"><a href="#引言" class="headerlink" title="引言"></a>引言</h2><p>在 AI 助手领域，<strong>记忆</strong>一直是制约用户体验的核心瓶颈。传统的 ChatGPT、Claude 等对话系统，每次新会话都是”从零开始”，用户不得不反复提供背景信息。Moltbot（原 Clawdbot）的出现彻底改变了这一局面，其独特的<strong>本地优先长期记忆架构</strong>让 AI 真正拥有了”永不遗忘”的能力。</p>
+<p>本文将深入剖析 Moltbot 记忆机制的技术原理，揭示其如何通过 Markdown 文件系统、语义检索层和智能上下文管理，构建出一个既私密又强大的个人记忆库。</p>
+<h2 id="一、传统AI记忆的困境"><a href="#一、传统AI记忆的困境" class="headerlink" title="一、传统AI记忆的困境"></a>一、传统AI记忆的困境</h2><h3 id="1-1-上下文窗口的局限"><a href="#1-1-上下文窗口的局限" class="headerlink" title="1.1 上下文窗口的局限"></a>1.1 上下文窗口的局限</h3><p>大语言模型（LLM）的”记忆”本质上是一个<strong>滑动窗口</strong>:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">[系统提示] + [历史对话] + [当前输入] → LLM → [输出]</span><br><span class="line">         ↑___________________↑</span><br><span class="line">              上下文窗口</span><br></pre></td></tr></table></figure>
+
+<p>当对话长度超过窗口限制（如 8K、32K、200K tokens），早期的信息就会被丢弃。这种”失忆”导致:</p>
+<ul>
+<li>跨会话无法保持连贯性</li>
+<li>重要细节容易被遗忘</li>
+<li>用户需要不断重复背景信息</li>
+</ul>
+<h3 id="1-2-云端记忆的隐私风险"><a href="#1-2-云端记忆的隐私风险" class="headerlink" title="1.2 云端记忆的隐私风险"></a>1.2 云端记忆的隐私风险</h3><p>部分 AI 产品提供”云端记忆”功能，但这意味着:</p>
+<ul>
+<li>个人数据存储在第三方服务器</li>
+<li>存在数据泄露和滥用的风险</li>
+<li>无法完全掌控自己的信息</li>
+</ul>
+<h2 id="二、Moltbot记忆架构概览"><a href="#二、Moltbot记忆架构概览" class="headerlink" title="二、Moltbot记忆架构概览"></a>二、Moltbot记忆架构概览</h2><p>Moltbot 采用<strong>三层记忆架构</strong>，从根本上解决了上述问题:</p>
+<figure class="diagram"><img alt="流程图" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDkuNzkgNjI0LjUiIHdpZHRoPSI1MDkuNzkiIGhlaWdodD0iNjI0LjUiIHN0eWxlPSItLWJnOiNmYWY1ZTk7LS1mZzojMjAyZTQ5Oy0tYWNjZW50OiNhZjU1MmU7YmFja2dyb3VuZDp2YXIoLS1iZykiPgo8c3R5bGU+CiAgCiAgdGV4dCB7IGZvbnQtZmFtaWx5OiAnT3V0Zml0Jywgc3lzdGVtLXVpLCBzYW5zLXNlcmlmOyB9CiAgc3ZnIHsKICAgIC8qIERlcml2ZWQgZnJvbSAtLWJnIGFuZCAtLWZnIChvdmVycmlkYWJsZSB2aWEgLS1saW5lLCAtLWFjY2VudCwgZXRjLikgKi8KICAgIC0tX3RleHQ6ICAgICAgICAgIHZhcigtLWZnKTsKICAgIC0tX3RleHQtc2VjOiAgICAgIHZhcigtLW11dGVkLCBjb2xvci1taXgoaW4gc3JnYiwgdmFyKC0tZmcpIDYwJSwgdmFyKC0tYmcpKSk7CiAgICAtLV90ZXh0LW11dGVkOiAgICB2YXIoLS1tdXRlZCwgY29sb3ItbWl4KGluIHNyZ2IsIHZhcigtLWZnKSA0MCUsIHZhcigtLWJnKSkpOwogICAgLS1fdGV4dC1mYWludDogICAgY29sb3ItbWl4KGluIHNyZ2IsIHZhcigtLWZnKSAyNSUsIHZhcigtLWJnKSk7CiAgICAtLV9saW5lOiAgICAgICAgICB2YXIoLS1saW5lLCBjb2xvci1taXgoaW4gc3JnYiwgdmFyKC0tZmcpIDUwJSwgdmFyKC0tYmcpKSk7CiAgICAtLV9hcnJvdzogICAgICAgICB2YXIoLS1hY2NlbnQsIGNvbG9yLW1peChpbiBzcmdiLCB2YXIoLS1mZykgODUlLCB2YXIoLS1iZykpKTsKICAgIC0tX25vZGUtZmlsbDogICAgIHZhcigtLXN1cmZhY2UsIGNvbG9yLW1peChpbiBzcmdiLCB2YXIoLS1mZykgMyUsIHZhcigtLWJnKSkpOwogICAgLS1fbm9kZS1zdHJva2U6ICAgdmFyKC0tYm9yZGVyLCBjb2xvci1taXgoaW4gc3JnYiwgdmFyKC0tZmcpIDIwJSwgdmFyKC0tYmcpKSk7CiAgICAtLV9ncm91cC1maWxsOiAgICB2YXIoLS1iZyk7CiAgICAtLV9ncm91cC1oZHI6ICAgICBjb2xvci1taXgoaW4gc3JnYiwgdmFyKC0tZmcpIDUlLCB2YXIoLS1iZykpOwogICAgLS1faW5uZXItc3Ryb2tlOiAgY29sb3ItbWl4KGluIHNyZ2IsIHZhcigtLWZnKSAxMiUsIHZhcigtLWJnKSk7CiAgICAtLV9rZXktYmFkZ2U6ICAgICBjb2xvci1taXgoaW4gc3JnYiwgdmFyKC0tZmcpIDEwJSwgdmFyKC0tYmcpKTsKICB9Cjwvc3R5bGU+CjxkZWZzPgogIDxtYXJrZXIgaWQ9ImFycm93aGVhZCIgbWFya2VyV2lkdGg9IjgiIG1hcmtlckhlaWdodD0iNSIgcmVmWD0iNyIgcmVmWT0iMi41IiBvcmllbnQ9ImF1dG8iPgogICAgPHBvbHlnb24gcG9pbnRzPSIwIDAsIDggMi41LCAwIDUiIGZpbGw9InZhcigtLV9hcnJvdykiIHN0cm9rZT0idmFyKC0tX2Fycm93KSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPgogIDwvbWFya2VyPgogIDxtYXJrZXIgaWQ9ImFycm93aGVhZC1zdGFydCIgbWFya2VyV2lkdGg9IjgiIG1hcmtlckhlaWdodD0iNSIgcmVmWD0iMSIgcmVmWT0iMi41IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICA8cG9seWdvbiBwb2ludHM9IjggMCwgMCAyLjUsIDggNSIgZmlsbD0idmFyKC0tX2Fycm93KSIgc3Ryb2tlPSJ2YXIoLS1fYXJyb3cpIiBzdHJva2Utd2lkdGg9IjAuNzUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+CiAgPC9tYXJrZXI+CjwvZGVmcz4KPGcgY2xhc3M9InN1YmdyYXBoIiBkYXRhLWlkPSJqb3VybmFsR3JvdXAwIiBkYXRhLWxhYmVsPSLmjIHkuYXlsYIiPgogIDxyZWN0IHg9IjcyLjU3MTg3NSIgeT0iMjIiIHdpZHRoPSIzNDAuMjY1IiBoZWlnaHQ9Ijk2LjkiIHJ4PSIwIiByeT0iMCIgZmlsbD0idmFyKC0tX2dyb3VwLWZpbGwpIiBzdHJva2U9InZhcigtLV9ub2RlLXN0cm9rZSkiIHN0cm9rZS13aWR0aD0iMSIgLz4KICA8cmVjdCB4PSI3Mi41NzE4NzUiIHk9IjIyIiB3aWR0aD0iMzQwLjI2NSIgaGVpZ2h0PSIyOCIgcng9IjAiIHJ5PSIwIiBmaWxsPSJ2YXIoLS1fZ3JvdXAtaGRyKSIgc3Ryb2tlPSJ2YXIoLS1fbm9kZS1zdHJva2UpIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPHRleHQgeD0iODQuNTcxODc1IiB5PSIzNiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0idmFyKC0tX3RleHQtc2VjKSIgZHk9IjQuMTk5OTk5OTk5OTk5OTk5Ij7mjIHkuYXlsYI8L3RleHQ+CjwvZz4KPGcgY2xhc3M9InN1YmdyYXBoIiBkYXRhLWlkPSJqb3VybmFsR3JvdXAxIiBkYXRhLWxhYmVsPSLmo4DntKLlsYIiPgogIDxyZWN0IHg9IjIyIiB5PSIxNzguOSIgd2lkdGg9IjQ2NS43OSIgaGVpZ2h0PSI5Ni45IiByeD0iMCIgcnk9IjAiIGZpbGw9InZhcigtLV9ncm91cC1maWxsKSIgc3Ryb2tlPSJ2YXIoLS1fbm9kZS1zdHJva2UpIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPHJlY3QgeD0iMjIiIHk9IjE3OC45IiB3aWR0aD0iNDY1Ljc5IiBoZWlnaHQ9IjI4IiByeD0iMCIgcnk9IjAiIGZpbGw9InZhcigtLV9ncm91cC1oZHIpIiBzdHJva2U9InZhcigtLV9ub2RlLXN0cm9rZSkiIHN0cm9rZS13aWR0aD0iMSIgLz4KICA8dGV4dCB4PSIzNCIgeT0iMTkyLjkiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9InZhcigtLV90ZXh0LXNlYykiIGR5PSI0LjE5OTk5OTk5OTk5OTk5OSI+5qOA57Si5bGCPC90ZXh0Pgo8L2c+CjxnIGNsYXNzPSJzdWJncmFwaCIgZGF0YS1pZD0iam91cm5hbEdyb3VwMiIgZGF0YS1sYWJlbD0i5LiK5LiL5paH5bGCIj4KICA8cmVjdCB4PSIyMjUuODg0Mzc1IiB5PSIzMzUuOCIgd2lkdGg9IjE3Ny42OSIgaGVpZ2h0PSIyNjYuNzAwMDAwMDAwMDAwMDUiIHJ4PSIwIiByeT0iMCIgZmlsbD0idmFyKC0tX2dyb3VwLWZpbGwpIiBzdHJva2U9InZhcigtLV9ub2RlLXN0cm9rZSkiIHN0cm9rZS13aWR0aD0iMSIgLz4KICA8cmVjdCB4PSIyMjUuODg0Mzc1IiB5PSIzMzUuOCIgd2lkdGg9IjE3Ny42OSIgaGVpZ2h0PSIyOCIgcng9IjAiIHJ5PSIwIiBmaWxsPSJ2YXIoLS1fZ3JvdXAtaGRyKSIgc3Ryb2tlPSJ2YXIoLS1fbm9kZS1zdHJva2UpIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPHRleHQgeD0iMjM3Ljg4NDM3NSIgeT0iMzQ5LjgiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9InZhcigtLV90ZXh0LXNlYykiIGR5PSI0LjE5OTk5OTk5OTk5OTk5OSI+5LiK5LiL5paH5bGCPC90ZXh0Pgo8L2c+Cjxwb2x5bGluZSBjbGFzcz0iZWRnZSIgZGF0YS1mcm9tPSJBIiBkYXRhLXRvPSJDIiBkYXRhLXN0eWxlPSJzb2xpZCIgZGF0YS1hcnJvdy1zdGFydD0iZmFsc2UiIGRhdGEtYXJyb3ctZW5kPSJ0cnVlIiBwb2ludHM9IjMxNC43MjkzNzUsMTAyLjkgMzE0LjcyOTM3NSwxNjIuOSAxMDMuNDM1LDE2Mi45IDEwMy40MzUsMjIyLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0idmFyKC0tX2xpbmUpIiBzdHJva2Utd2lkdGg9IjEiIG1hcmtlci1lbmQ9InVybCgjYXJyb3doZWFkKSIgLz4KPHBvbHlsaW5lIGNsYXNzPSJlZGdlIiBkYXRhLWZyb209IkEiIGRhdGEtdG89IkQiIGRhdGEtc3R5bGU9InNvbGlkIiBkYXRhLWFycm93LXN0YXJ0PSJmYWxzZSIgZGF0YS1hcnJvdy1lbmQ9InRydWUiIHBvaW50cz0iMzE0LjcyOTM3NSwxMDIuOSAzMTQuNzI5Mzc1LDE2Mi45IDI1NC44OTUsMTYyLjkgMjU0Ljg5NSwyMjIuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ2YXIoLS1fbGluZSkiIHN0cm9rZS13aWR0aD0iMSIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiAvPgo8cG9seWxpbmUgY2xhc3M9ImVkZ2UiIGRhdGEtZnJvbT0iQSIgZGF0YS10bz0iRSIgZGF0YS1zdHlsZT0ic29saWQiIGRhdGEtYXJyb3ctc3RhcnQ9ImZhbHNlIiBkYXRhLWFycm93LWVuZD0idHJ1ZSIgcG9pbnRzPSIzMTQuNzI5Mzc1LDEwMi45IDMxNC43MjkzNzUsMTYyLjkgNDA2LjM1NSwxNjIuOSA0MDYuMzU1LDIyMi45IiBmaWxsPSJub25lIiBzdHJva2U9InZhcigtLV9saW5lKSIgc3Ryb2tlLXdpZHRoPSIxIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIC8+Cjxwb2x5bGluZSBjbGFzcz0iZWRnZSIgZGF0YS1mcm9tPSJDIiBkYXRhLXRvPSJGIiBkYXRhLXN0eWxlPSJzb2xpZCIgZGF0YS1hcnJvdy1zdGFydD0iZmFsc2UiIGRhdGEtYXJyb3ctZW5kPSJ0cnVlIiBwb2ludHM9IjEwMy40MzUsMjU5LjggMTAzLjQzNSwzMTkuOCAzMTQuNzI5Mzc1LDMxOS44IDMxNC43MjkzNzUsMzc5LjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0idmFyKC0tX2xpbmUpIiBzdHJva2Utd2lkdGg9IjEiIG1hcmtlci1lbmQ9InVybCgjYXJyb3doZWFkKSIgLz4KPHBvbHlsaW5lIGNsYXNzPSJlZGdlIiBkYXRhLWZyb209IkQiIGRhdGEtdG89IkYiIGRhdGEtc3R5bGU9InNvbGlkIiBkYXRhLWFycm93LXN0YXJ0PSJmYWxzZSIgZGF0YS1hcnJvdy1lbmQ9InRydWUiIHBvaW50cz0iMjU0Ljg5NSwyNTkuOCAyNTQuODk1LDMxOS44IDMxNC43MjkzNzUsMzE5LjggMzE0LjcyOTM3NSwzNzkuOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ2YXIoLS1fbGluZSkiIHN0cm9rZS13aWR0aD0iMSIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiAvPgo8cG9seWxpbmUgY2xhc3M9ImVkZ2UiIGRhdGEtZnJvbT0iRSIgZGF0YS10bz0iRiIgZGF0YS1zdHlsZT0ic29saWQiIGRhdGEtYXJyb3ctc3RhcnQ9ImZhbHNlIiBkYXRhLWFycm93LWVuZD0idHJ1ZSIgcG9pbnRzPSI0MDYuMzU1LDI1OS44IDQwNi4zNTUsMzE5LjggMzE0LjcyOTM3NSwzMTkuOCAzMTQuNzI5Mzc1LDM3OS44IiBmaWxsPSJub25lIiBzdHJva2U9InZhcigtLV9saW5lKSIgc3Ryb2tlLXdpZHRoPSIxIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIC8+Cjxwb2x5bGluZSBjbGFzcz0iZWRnZSIgZGF0YS1mcm9tPSJGIiBkYXRhLXRvPSJHIiBkYXRhLXN0eWxlPSJzb2xpZCIgZGF0YS1hcnJvdy1zdGFydD0iZmFsc2UiIGRhdGEtYXJyb3ctZW5kPSJ0cnVlIiBwb2ludHM9IjMxNC43MjkzNzUsNDE2LjcwMDAwMDAwMDAwMDA1IDMxNC43MjkzNzUsNDY0LjcwMDAwMDAwMDAwMDA1IiBmaWxsPSJub25lIiBzdHJva2U9InZhcigtLV9saW5lKSIgc3Ryb2tlLXdpZHRoPSIxIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIC8+Cjxwb2x5bGluZSBjbGFzcz0iZWRnZSIgZGF0YS1mcm9tPSJHIiBkYXRhLXRvPSJIIiBkYXRhLXN0eWxlPSJzb2xpZCIgZGF0YS1hcnJvdy1zdGFydD0iZmFsc2UiIGRhdGEtYXJyb3ctZW5kPSJ0cnVlIiBwb2ludHM9IjMxNC43MjkzNzUsNTAxLjYgMzE0LjcyOTM3NSw1NDkuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ2YXIoLS1fbGluZSkiIHN0cm9rZS13aWR0aD0iMSIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiAvPgo8ZyBjbGFzcz0ibm9kZSIgZGF0YS1pZD0iQSIgZGF0YS1sYWJlbD0iTWFya2Rvd27mlofku7bns7vnu58iIGRhdGEtc2hhcGU9InJlY3RhbmdsZSI+CiAgPHJlY3QgeD0iMjMyLjYyMTg3NTAwMDAwMDAyIiB5PSI2NiIgd2lkdGg9IjE2NC4yMTQ5OTk5OTk5OTk5NyIgaGVpZ2h0PSIzNi45MDAwMDAwMDAwMDAwMDYiIHJ4PSIwIiByeT0iMCIgZmlsbD0idmFyKC0tX25vZGUtZmlsbCkiIHN0cm9rZT0idmFyKC0tX25vZGUtc3Ryb2tlKSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiAvPgogIDx0ZXh0IHg9IjMxNC43MjkzNzUiIHk9Ijg0LjQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSJ2YXIoLS1fdGV4dCkiIGR5PSI0LjU1Ij5NYXJrZG93buaWh+S7tuezu+e7nzwvdGV4dD4KPC9nPgo8ZyBjbGFzcz0ibm9kZSIgZGF0YS1pZD0iQiIgZGF0YS1sYWJlbD0i5YWD5pWw5o2u57Si5byVIiBkYXRhLXNoYXBlPSJyZWN0YW5nbGUiPgogIDxyZWN0IHg9Ijg4LjU3MTg3NSIgeT0iNjYiIHdpZHRoPSIxMTYuMDUiIGhlaWdodD0iMzYuOTAwMDAwMDAwMDAwMDA2IiByeD0iMCIgcnk9IjAiIGZpbGw9InZhcigtLV9ub2RlLWZpbGwpIiBzdHJva2U9InZhcigtLV9ub2RlLXN0cm9rZSkiIHN0cm9rZS13aWR0aD0iMC43NSIgLz4KICA8dGV4dCB4PSIxNDYuNTk2ODc1IiB5PSI4NC40NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0idmFyKC0tX3RleHQpIiBkeT0iNC41NSI+5YWD5pWw5o2u57Si5byVPC90ZXh0Pgo8L2c+CjxnIGNsYXNzPSJub2RlIiBkYXRhLWlkPSJDIiBkYXRhLWxhYmVsPSLor63kuYnlkJHph4/ntKLlvJUiIGRhdGEtc2hhcGU9InJlY3RhbmdsZSI+CiAgPHJlY3QgeD0iMzgiIHk9IjIyMi45IiB3aWR0aD0iMTMwLjg3IiBoZWlnaHQ9IjM2LjkwMDAwMDAwMDAwMDAwNiIgcng9IjAiIHJ5PSIwIiBmaWxsPSJ2YXIoLS1fbm9kZS1maWxsKSIgc3Ryb2tlPSJ2YXIoLS1fbm9kZS1zdHJva2UpIiBzdHJva2Utd2lkdGg9IjAuNzUiIC8+CiAgPHRleHQgeD0iMTAzLjQzNSIgeT0iMjQxLjM1MDAwMDAwMDAwMDAyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSJ2YXIoLS1fdGV4dCkiIGR5PSI0LjU1Ij7or63kuYnlkJHph4/ntKLlvJU8L3RleHQ+CjwvZz4KPGcgY2xhc3M9Im5vZGUiIGRhdGEtaWQ9IkQiIGRhdGEtbGFiZWw9IuWFs+mUruivjee0ouW8lSIgZGF0YS1zaGFwZT0icmVjdGFuZ2xlIj4KICA8cmVjdCB4PSIxOTYuODciIHk9IjIyMi45IiB3aWR0aD0iMTE2LjA1IiBoZWlnaHQ9IjM2LjkwMDAwMDAwMDAwMDAwNiIgcng9IjAiIHJ5PSIwIiBmaWxsPSJ2YXIoLS1fbm9kZS1maWxsKSIgc3Ryb2tlPSJ2YXIoLS1fbm9kZS1zdHJva2UpIiBzdHJva2Utd2lkdGg9IjAuNzUiIC8+CiAgPHRleHQgeD0iMjU0Ljg5NSIgeT0iMjQxLjM1MDAwMDAwMDAwMDAyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSJ2YXIoLS1fdGV4dCkiIGR5PSI0LjU1Ij7lhbPplK7or43ntKLlvJU8L3RleHQ+CjwvZz4KPGcgY2xhc3M9Im5vZGUiIGRhdGEtaWQ9IkUiIGRhdGEtbGFiZWw9IuaXtumXtOW6j+WIl+e0ouW8lSIgZGF0YS1zaGFwZT0icmVjdGFuZ2xlIj4KICA8cmVjdCB4PSIzNDAuOTIiIHk9IjIyMi45IiB3aWR0aD0iMTMwLjg3IiBoZWlnaHQ9IjM2LjkwMDAwMDAwMDAwMDAwNiIgcng9IjAiIHJ5PSIwIiBmaWxsPSJ2YXIoLS1fbm9kZS1maWxsKSIgc3Ryb2tlPSJ2YXIoLS1fbm9kZS1zdHJva2UpIiBzdHJva2Utd2lkdGg9IjAuNzUiIC8+CiAgPHRleHQgeD0iNDA2LjM1NSIgeT0iMjQxLjM1MDAwMDAwMDAwMDAyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSJ2YXIoLS1fdGV4dCkiIGR5PSI0LjU1Ij7ml7bpl7Tluo/liJfntKLlvJU8L3RleHQ+CjwvZz4KPGcgY2xhc3M9Im5vZGUiIGRhdGEtaWQ9IkYiIGRhdGEtbGFiZWw9IuWKqOaAgeS4iuS4i+aWh+e7hOijhSIgZGF0YS1zaGFwZT0icmVjdGFuZ2xlIj4KICA8cmVjdCB4PSIyNDEuODg0Mzc1IiB5PSIzNzkuOCIgd2lkdGg9IjE0NS42OSIgaGVpZ2h0PSIzNi45MDAwMDAwMDAwMDAwMDYiIHJ4PSIwIiByeT0iMCIgZmlsbD0idmFyKC0tX25vZGUtZmlsbCkiIHN0cm9rZT0idmFyKC0tX25vZGUtc3Ryb2tlKSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiAvPgogIDx0ZXh0IHg9IjMxNC43MjkzNzUiIHk9IjM5OC4yNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0idmFyKC0tX3RleHQpIiBkeT0iNC41NSI+5Yqo5oCB5LiK5LiL5paH57uE6KOFPC90ZXh0Pgo8L2c+CjxnIGNsYXNzPSJub2RlIiBkYXRhLWlkPSJHIiBkYXRhLWxhYmVsPSLnm7jlhbPmgKfmjpLluo8iIGRhdGEtc2hhcGU9InJlY3RhbmdsZSI+CiAgPHJlY3QgeD0iMjU2LjcwNDM3NSIgeT0iNDY0LjcwMDAwMDAwMDAwMDA1IiB3aWR0aD0iMTE2LjA1IiBoZWlnaHQ9IjM2LjkwMDAwMDAwMDAwMDAwNiIgcng9IjAiIHJ5PSIwIiBmaWxsPSJ2YXIoLS1fbm9kZS1maWxsKSIgc3Ryb2tlPSJ2YXIoLS1fbm9kZS1zdHJva2UpIiBzdHJva2Utd2lkdGg9IjAuNzUiIC8+CiAgPHRleHQgeD0iMzE0LjcyOTM3NSIgeT0iNDgzLjE1MDAwMDAwMDAwMDAzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSJ2YXIoLS1fdGV4dCkiIGR5PSI0LjU1Ij7nm7jlhbPmgKfmjpLluo88L3RleHQ+CjwvZz4KPGcgY2xhc3M9Im5vZGUiIGRhdGEtaWQ9IkgiIGRhdGEtbGFiZWw9IlRva2Vu6aKE566X566h55CGIiBkYXRhLXNoYXBlPSJyZWN0YW5nbGUiPgogIDxyZWN0IHg9IjI0NC44NDgzNzUiIHk9IjU0OS42IiB3aWR0aD0iMTM5Ljc2MiIgaGVpZ2h0PSIzNi45MDAwMDAwMDAwMDAwMDYiIHJ4PSIwIiByeT0iMCIgZmlsbD0idmFyKC0tX25vZGUtZmlsbCkiIHN0cm9rZT0idmFyKC0tX25vZGUtc3Ryb2tlKSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiAvPgogIDx0ZXh0IHg9IjMxNC43MjkzNzUiIHk9IjU2OC4wNTAwMDAwMDAwMDAxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSJ2YXIoLS1fdGV4dCkiIGR5PSI0LjU1Ij5Ub2tlbumihOeul+euoeeQhjwvdGV4dD4KPC9nPgo8L3N2Zz4="></figure>
+
+<h3 id="2-1-核心设计哲学"><a href="#2-1-核心设计哲学" class="headerlink" title="2.1 核心设计哲学"></a>2.1 核心设计哲学</h3><table>
+<thead>
+<tr>
+<th align="left">设计原则</th>
+<th align="left">实现方式</th>
+<th align="left">优势</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>本地优先</strong></td>
+<td align="left">Markdown文件存储</td>
+<td align="left">数据完全自主可控</td>
+</tr>
+<tr>
+<td align="left"><strong>人类可读</strong></td>
+<td align="left">纯文本格式</td>
+<td align="left">随时可审查、编辑、导出</td>
+</tr>
+<tr>
+<td align="left"><strong>语义化组织</strong></td>
+<td align="left">向量索引+元数据</td>
+<td align="left">支持模糊检索和关联</td>
+</tr>
+<tr>
+<td align="left"><strong>增量式更新</strong></td>
+<td align="left">追加写入</td>
+<td align="left">不丢失任何历史信息</td>
+</tr>
+</tbody></table>
+<h2 id="三、持久层：Markdown记忆文件"><a href="#三、持久层：Markdown记忆文件" class="headerlink" title="三、持久层：Markdown记忆文件"></a>三、持久层：Markdown记忆文件</h2><h3 id="3-1-文件组织结构"><a href="#3-1-文件组织结构" class="headerlink" title="3.1 文件组织结构"></a>3.1 文件组织结构</h3><p>Moltbot 将每一次对话自动归档为 Markdown 文件，采用<strong>时间+主题</strong>的双轨组织:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">~/moltbot/memories/</span><br><span class="line">├── 2026/</span><br><span class="line">│   ├── 2026-01/</span><br><span class="line">│   │   ├── 2026-01-29.md          # 按日期归档</span><br><span class="line">│   │   └── 2026-01-30.md</span><br><span class="line">│   └── 2026-02/</span><br><span class="line">│       └── 2026-02-01.md</span><br><span class="line">├── topics/</span><br><span class="line">│   ├── project-website-redesign.md    # 按主题聚合</span><br><span class="line">│   ├── learning-rust.md</span><br><span class="line">│   └── travel-japan-2026.md</span><br><span class="line">└── entities/</span><br><span class="line">    ├── person-alice.md                # 人物档案</span><br><span class="line">    ├── company-anthropic.md</span><br><span class="line">    └── concept-rag.md                 # 概念知识</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-2-记忆文件格式"><a href="#3-2-记忆文件格式" class="headerlink" title="3.2 记忆文件格式"></a>3.2 记忆文件格式</h3><p>每个记忆文件遵循特定的 frontmatter 结构:</p>
+<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line">---</span><br><span class="line">id: mem<span class="emphasis">_20260130143022</span></span><br><span class="line"><span class="emphasis">date: 2026-01-30 14:30:22</span></span><br><span class="line"><span class="emphasis">channel: discord</span></span><br><span class="line"><span class="emphasis">session: proj_</span>website<span class="emphasis">_redesign</span></span><br><span class="line"><span class="emphasis">participants: [user, moltbot]</span></span><br><span class="line"><span class="emphasis">tags: [web-design, css, decision]</span></span><br><span class="line"><span class="emphasis">vector_</span>id: vec<span class="emphasis">_a3f8d2e1</span></span><br><span class="line"><span class="emphasis">---</span></span><br><span class="line"><span class="emphasis"></span></span><br><span class="line"><span class="emphasis"># 网站重新设计讨论</span></span><br><span class="line"><span class="emphasis"></span></span><br><span class="line"><span class="emphasis">## 背景</span></span><br><span class="line"><span class="emphasis">用户希望重新设计个人博客，要求简洁现代风格。</span></span><br><span class="line"><span class="emphasis"></span></span><br><span class="line"><span class="emphasis">## 决策记录</span></span><br><span class="line"><span class="emphasis">- <span class="strong">**配色方案**</span>: 深色主题，主色 #1a1a2e，强调色 #16213e</span></span><br><span class="line"><span class="emphasis">- <span class="strong">**字体选择**</span>: Inter 用于正文，JetBrains Mono 用于代码</span></span><br><span class="line"><span class="emphasis">- <span class="strong">**技术栈**</span>: Next.js + Tailwind CSS + MDX</span></span><br><span class="line"><span class="emphasis"></span></span><br><span class="line"><span class="emphasis">## 行动项</span></span><br><span class="line"><span class="emphasis">- [ ] 完成首页线框图 (截止日期: 2026-02-05)</span></span><br><span class="line"><span class="emphasis">- [ ] 调研博客评论系统方案</span></span><br><span class="line"><span class="emphasis"></span></span><br><span class="line"><span class="emphasis">## 参考链接</span></span><br><span class="line"><span class="emphasis">- https://dribbble.com/shots/xxxxx</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="3-3-增量写入机制"><a href="#3-3-增量写入机制" class="headerlink" title="3.3 增量写入机制"></a>3.3 增量写入机制</h3><p>Moltbot 采用<strong>追加式写入</strong>策略，确保数据永不丢失:</p>
+<figure class="highlight typescript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 伪代码示意</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">MemoryWriter</span> &#123;</span><br><span class="line">  <span class="keyword">async</span> <span class="title function_">appendMemory</span>(<span class="params"><span class="attr">sessionId</span>: <span class="built_in">string</span>, <span class="attr">message</span>: <span class="title class_">Message</span></span>) &#123;</span><br><span class="line">    <span class="keyword">const</span> dateFile = <span class="variable language_">this</span>.<span class="title function_">getDateFilePath</span>();</span><br><span class="line">    <span class="keyword">const</span> content = <span class="variable language_">this</span>.<span class="title function_">formatMessage</span>(message);</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 追加到日期文件</span></span><br><span class="line">    <span class="keyword">await</span> fs.<span class="title function_">appendFile</span>(dateFile, content);</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 更新主题文件（如果已分类）</span></span><br><span class="line">    <span class="keyword">if</span> (message.<span class="property">topic</span>) &#123;</span><br><span class="line">      <span class="keyword">const</span> topicFile = <span class="variable language_">this</span>.<span class="title function_">getTopicFile</span>(message.<span class="property">topic</span>);</span><br><span class="line">      <span class="keyword">await</span> fs.<span class="title function_">appendFile</span>(topicFile, content);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 更新向量索引</span></span><br><span class="line">    <span class="keyword">await</span> <span class="variable language_">this</span>.<span class="title function_">updateVectorIndex</span>(message);</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>这种设计的优势:</p>
+<ul>
+<li><strong>写入极快</strong>: 文件追加是 O(1) 操作</li>
+<li><strong>崩溃安全</strong>: 即使程序异常退出，已写入的内容不会损坏</li>
+<li><strong>版本友好</strong>: 天然适合 Git 版本控制</li>
+</ul>
+<h2 id="四、检索层：多维度索引系统"><a href="#四、检索层：多维度索引系统" class="headerlink" title="四、检索层：多维度索引系统"></a>四、检索层：多维度索引系统</h2><h3 id="4-1-语义向量索引"><a href="#4-1-语义向量索引" class="headerlink" title="4.1 语义向量索引"></a>4.1 语义向量索引</h3><p>Moltbot 使用<strong>嵌入模型</strong>将文本转换为高维向量，实现语义级检索:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">文本 → [嵌入模型] → 向量(1536维) → [向量数据库] → 相似度搜索</span><br></pre></td></tr></table></figure>
+
+<p>工作流程:</p>
+<ol>
+<li><p><strong>索引阶段</strong>:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 当新记忆写入时</span></span><br><span class="line">text = <span class="string">&quot;用户正在学习 Rust 的所有权系统&quot;</span></span><br><span class="line">embedding = embed_model.encode(text)</span><br><span class="line">vector_db.store(<span class="built_in">id</span>=<span class="string">&quot;mem_001&quot;</span>, vector=embedding, metadata=&#123;...&#125;)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p><strong>查询阶段</strong>:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 当用户提问时</span></span><br><span class="line">query = <span class="string">&quot;我之前学的那个内存管理概念是什么&quot;</span></span><br><span class="line">query_vec = embed_model.encode(query)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 检索最相关的记忆</span></span><br><span class="line">results = vector_db.search(</span><br><span class="line">    query_vector=query_vec,</span><br><span class="line">    top_k=<span class="number">5</span>,</span><br><span class="line">    <span class="built_in">filter</span>=&#123;<span class="string">&quot;date&quot;</span>: <span class="string">&quot;&gt; 2026-01-01&quot;</span>&#125;</span><br><span class="line">)</span><br></pre></td></tr></table></figure></li>
+</ol>
+<h3 id="4-2-混合检索策略"><a href="#4-2-混合检索策略" class="headerlink" title="4.2 混合检索策略"></a>4.2 混合检索策略</h3><p>Moltbot 采用<strong>向量+关键词</strong>的混合检索，兼顾语义理解和精确匹配:</p>
+<table>
+<thead>
+<tr>
+<th align="left">检索类型</th>
+<th align="left">适用场景</th>
+<th align="left">技术实现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>向量检索</strong></td>
+<td align="left">模糊描述、概念关联</td>
+<td align="left">HNSW 近似最近邻</td>
+</tr>
+<tr>
+<td align="left"><strong>关键词检索</strong></td>
+<td align="left">特定名称、日期、标签</td>
+<td align="left">BM25 + 倒排索引</td>
+</tr>
+<tr>
+<td align="left"><strong>时间检索</strong></td>
+<td align="left">近期记忆、时间段筛选</td>
+<td align="left">B-Tree 时间索引</td>
+</tr>
+</tbody></table>
+<figure class="highlight typescript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">HybridRetriever</span> &#123;</span><br><span class="line">  <span class="keyword">async</span> <span class="title function_">retrieve</span>(<span class="attr">query</span>: <span class="built_in">string</span>, <span class="attr">options</span>: <span class="title class_">RetrieveOptions</span>): <span class="title class_">Promise</span>&lt;<span class="title class_">Memory</span>[]&gt; &#123;</span><br><span class="line">    <span class="comment">// 并行执行多种检索</span></span><br><span class="line">    <span class="keyword">const</span> [semanticResults, keywordResults, recentResults] = <span class="keyword">await</span> <span class="title class_">Promise</span>.<span class="title function_">all</span>([</span><br><span class="line">      <span class="variable language_">this</span>.<span class="title function_">vectorSearch</span>(query, options.<span class="property">topK</span>),</span><br><span class="line">      <span class="variable language_">this</span>.<span class="title function_">keywordSearch</span>(query, options.<span class="property">keywords</span>),</span><br><span class="line">      <span class="variable language_">this</span>.<span class="title function_">getRecentMemories</span>(options.<span class="property">timeWindow</span>)</span><br><span class="line">    ]);</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 融合排序 (Reciprocal Rank Fusion)</span></span><br><span class="line">    <span class="keyword">return</span> <span class="variable language_">this</span>.<span class="title function_">fusionRank</span>([semanticResults, keywordResults, recentResults]);</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="4-3-实体关系图谱"><a href="#4-3-实体关系图谱" class="headerlink" title="4.3 实体关系图谱"></a>4.3 实体关系图谱</h3><p>Moltbot 会自动提取对话中的<strong>实体</strong>（人、地点、项目、概念），构建关系图谱:</p>
+<figure class="diagram"><img alt="流程图" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MTAuMzMgMjI5LjQiIHdpZHRoPSI4MTAuMzMiIGhlaWdodD0iMjI5LjQiIHN0eWxlPSItLWJnOiNmYWY1ZTk7LS1mZzojMjAyZTQ5Oy0tYWNjZW50OiNhZjU1MmU7YmFja2dyb3VuZDp2YXIoLS1iZykiPgo8c3R5bGU+CiAgCiAgdGV4dCB7IGZvbnQtZmFtaWx5OiAnT3V0Zml0Jywgc3lzdGVtLXVpLCBzYW5zLXNlcmlmOyB9CiAgc3ZnIHsKICAgIC8qIERlcml2ZWQgZnJvbSAtLWJnIGFuZCAtLWZnIChvdmVycmlkYWJsZSB2aWEgLS1saW5lLCAtLWFjY2VudCwgZXRjLikgKi8KICAgIC0tX3RleHQ6ICAgICAgICAgIHZhcigtLWZnKTsKICAgIC0tX3RleHQtc2VjOiAgICAgIHZhcigtLW11dGVkLCBjb2xvci1taXgoaW4gc3JnYiwgdmFyKC0tZmcpIDYwJSwgdmFyKC0tYmcpKSk7CiAgICAtLV90ZXh0LW11dGVkOiAgICB2YXIoLS1tdXRlZCwgY29sb3ItbWl4KGluIHNyZ2IsIHZhcigtLWZnKSA0MCUsIHZhcigtLWJnKSkpOwogICAgLS1fdGV4dC1mYWludDogICAgY29sb3ItbWl4KGluIHNyZ2IsIHZhcigtLWZnKSAyNSUsIHZhcigtLWJnKSk7CiAgICAtLV9saW5lOiAgICAgICAgICB2YXIoLS1saW5lLCBjb2xvci1taXgoaW4gc3JnYiwgdmFyKC0tZmcpIDUwJSwgdmFyKC0tYmcpKSk7CiAgICAtLV9hcnJvdzogICAgICAgICB2YXIoLS1hY2NlbnQsIGNvbG9yLW1peChpbiBzcmdiLCB2YXIoLS1mZykgODUlLCB2YXIoLS1iZykpKTsKICAgIC0tX25vZGUtZmlsbDogICAgIHZhcigtLXN1cmZhY2UsIGNvbG9yLW1peChpbiBzcmdiLCB2YXIoLS1mZykgMyUsIHZhcigtLWJnKSkpOwogICAgLS1fbm9kZS1zdHJva2U6ICAgdmFyKC0tYm9yZGVyLCBjb2xvci1taXgoaW4gc3JnYiwgdmFyKC0tZmcpIDIwJSwgdmFyKC0tYmcpKSk7CiAgICAtLV9ncm91cC1maWxsOiAgICB2YXIoLS1iZyk7CiAgICAtLV9ncm91cC1oZHI6ICAgICBjb2xvci1taXgoaW4gc3JnYiwgdmFyKC0tZmcpIDUlLCB2YXIoLS1iZykpOwogICAgLS1faW5uZXItc3Ryb2tlOiAgY29sb3ItbWl4KGluIHNyZ2IsIHZhcigtLWZnKSAxMiUsIHZhcigtLWJnKSk7CiAgICAtLV9rZXktYmFkZ2U6ICAgICBjb2xvci1taXgoaW4gc3JnYiwgdmFyKC0tZmcpIDEwJSwgdmFyKC0tYmcpKTsKICB9Cjwvc3R5bGU+CjxkZWZzPgogIDxtYXJrZXIgaWQ9ImFycm93aGVhZCIgbWFya2VyV2lkdGg9IjgiIG1hcmtlckhlaWdodD0iNSIgcmVmWD0iNyIgcmVmWT0iMi41IiBvcmllbnQ9ImF1dG8iPgogICAgPHBvbHlnb24gcG9pbnRzPSIwIDAsIDggMi41LCAwIDUiIGZpbGw9InZhcigtLV9hcnJvdykiIHN0cm9rZT0idmFyKC0tX2Fycm93KSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPgogIDwvbWFya2VyPgogIDxtYXJrZXIgaWQ9ImFycm93aGVhZC1zdGFydCIgbWFya2VyV2lkdGg9IjgiIG1hcmtlckhlaWdodD0iNSIgcmVmWD0iMSIgcmVmWT0iMi41IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICA8cG9seWdvbiBwb2ludHM9IjggMCwgMCAyLjUsIDggNSIgZmlsbD0idmFyKC0tX2Fycm93KSIgc3Ryb2tlPSJ2YXIoLS1fYXJyb3cpIiBzdHJva2Utd2lkdGg9IjAuNzUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+CiAgPC9tYXJrZXI+CjwvZGVmcz4KPHBvbHlsaW5lIGNsYXNzPSJlZGdlIiBkYXRhLWZyb209IkEiIGRhdGEtdG89IkIiIGRhdGEtc3R5bGU9InNvbGlkIiBkYXRhLWFycm93LXN0YXJ0PSJmYWxzZSIgZGF0YS1hcnJvdy1lbmQ9InRydWUiIGRhdGEtbGFiZWw9Iuato+WcqOWtpuS5oCIgcG9pbnRzPSI5My41OSwxMDIuMjc1IDEyOS41OSwxMDIuMjc1IDEyOS41OSw3Mi45IDIzNC43Niw3Mi45IiBmaWxsPSJub25lIiBzdHJva2U9InZhcigtLV9saW5lKSIgc3Ryb2tlLXdpZHRoPSIxIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIC8+Cjxwb2x5bGluZSBjbGFzcz0iZWRnZSIgZGF0YS1mcm9tPSJCIiBkYXRhLXRvPSJDIiBkYXRhLXN0eWxlPSJzb2xpZCIgZGF0YS1hcnJvdy1zdGFydD0iZmFsc2UiIGRhdGEtYXJyb3ctZW5kPSJ0cnVlIiBkYXRhLWxhYmVsPSLljIXlkKvmpoLlv7UiIHBvaW50cz0iMzMzLjAyNiw2Ni43NSAzODEuMDI2MDAwMDAwMDAwMDcsNjYuNzUgMzgxLjAyNjAwMDAwMDAwMDA3LDQwLjQ1IDQ4Ny42NzgwMDAwMDAwMDAwNSw0MC40NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ2YXIoLS1fbGluZSkiIHN0cm9rZS13aWR0aD0iMSIgbWFya2VyLWVuZD0idXJsKCNhcnJvd2hlYWQpIiAvPgo8cG9seWxpbmUgY2xhc3M9ImVkZ2UiIGRhdGEtZnJvbT0iQiIgZGF0YS10bz0iRCIgZGF0YS1zdHlsZT0ic29saWQiIGRhdGEtYXJyb3ctc3RhcnQ9ImZhbHNlIiBkYXRhLWFycm93LWVuZD0idHJ1ZSIgZGF0YS1sYWJlbD0i5YyF5ZCr5qaC5b+1IiBwb2ludHM9IjMzMy4wMjYsNzkuMDUwMDAwMDAwMDAwMDEgMzgxLjAyNiw3OS4wNTAwMDAwMDAwMDAwMSAzODEuMDI2LDEwNS4zNTAwMDAwMDAwMDAwMSA0ODcuNjc4MDAwMDAwMDAwMDUsMTA1LjM1MDAwMDAwMDAwMDAxIiBmaWxsPSJub25lIiBzdHJva2U9InZhcigtLV9saW5lKSIgc3Ryb2tlLXdpZHRoPSIxIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIC8+Cjxwb2x5bGluZSBjbGFzcz0iZWRnZSIgZGF0YS1mcm9tPSJBIiBkYXRhLXRvPSJFIiBkYXRhLXN0eWxlPSJzb2xpZCIgZGF0YS1hcnJvdy1zdGFydD0iZmFsc2UiIGRhdGEtYXJyb3ctZW5kPSJ0cnVlIiBkYXRhLWxhYmVsPSLotJ/otKPpobnnm64iIHBvaW50cz0iOTMuNTksMTE0LjU3NTAwMDAwMDAwMDAyIDEwNS41OSwxMTQuNTc1MDAwMDAwMDAwMDIgMTA1LjU5LDE3MC4yNSAyMzQuNzYsMTcwLjI1IiBmaWxsPSJub25lIiBzdHJva2U9InZhcigtLV9saW5lKSIgc3Ryb2tlLXdpZHRoPSIxIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIC8+Cjxwb2x5bGluZSBjbGFzcz0iZWRnZSIgZGF0YS1mcm9tPSJFIiBkYXRhLXRvPSJGIiBkYXRhLXN0eWxlPSJzb2xpZCIgZGF0YS1hcnJvdy1zdGFydD0iZmFsc2UiIGRhdGEtYXJyb3ctZW5kPSJ0cnVlIiBkYXRhLWxhYmVsPSLkvb/nlKjmioDmnK8iIHBvaW50cz0iMzM1Ljk5LDE3MC4yNSA0ODcuNjc4MDAwMDAwMDAwMDUsMTcwLjI1IiBmaWxsPSJub25lIiBzdHJva2U9InZhcigtLV9saW5lKSIgc3Ryb2tlLXdpZHRoPSIxIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93aGVhZCkiIC8+Cjxwb2x5bGluZSBjbGFzcz0iZWRnZSIgZGF0YS1mcm9tPSJGIiBkYXRhLXRvPSJHIiBkYXRhLXN0eWxlPSJzb2xpZCIgZGF0YS1hcnJvdy1zdGFydD0iZmFsc2UiIGRhdGEtYXJyb3ctZW5kPSJ0cnVlIiBkYXRhLWxhYmVsPSLmiYDlsZ7nlJ/mgIEiIHBvaW50cz0iNTY5LjY0MiwxNzAuMjUgNzEyLjI5NCwxNzAuMjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0idmFyKC0tX2xpbmUpIiBzdHJva2Utd2lkdGg9IjEiIG1hcmtlci1lbmQ9InVybCgjYXJyb3doZWFkKSIgLz4KPGcgY2xhc3M9ImVkZ2UtbGFiZWwiIGRhdGEtZnJvbT0iQSIgZGF0YS10bz0iQiIgZGF0YS1sYWJlbD0i5q2j5Zyo5a2m5LmgIj4KICA8cmVjdCB4PSIxMzcuNTkiIHk9IjU2LjkwMDAwMDAwMDAwMDAxIiB3aWR0aD0iNjUuMTciIGhlaWdodD0iMzAuMyIgcng9IjIiIHJ5PSIyIiBmaWxsPSJ2YXIoLS1iZykiIHN0cm9rZT0idmFyKC0tX2lubmVyLXN0cm9rZSkiIHN0cm9rZS13aWR0aD0iMSIgLz4KICA8dGV4dCB4PSIxNzAuMTc1IiB5PSI3Mi4wNTAwMDAwMDAwMDAwMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0idmFyKC0tX3RleHQtc2VjKSIgZHk9IjMuODQ5OTk5OTk5OTk5OTk5NiI+5q2j5Zyo5a2m5LmgPC90ZXh0Pgo8L2c+CjxnIGNsYXNzPSJlZGdlLWxhYmVsIiBkYXRhLWZyb209IkIiIGRhdGEtdG89IkMiIGRhdGEtbGFiZWw9IuWMheWQq+amguW/tSI+CiAgPHJlY3QgeD0iMzg5LjAyNjAwMDAwMDAwMDA3IiB5PSIyNC40NTAwMDAwMDAwMDAwMDMiIHdpZHRoPSI2NS4xNyIgaGVpZ2h0PSIzMC4zIiByeD0iMiIgcnk9IjIiIGZpbGw9InZhcigtLWJnKSIgc3Ryb2tlPSJ2YXIoLS1faW5uZXItc3Ryb2tlKSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogIDx0ZXh0IHg9IjQyMS42MTEwMDAwMDAwMDAwNSIgeT0iMzkuNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0idmFyKC0tX3RleHQtc2VjKSIgZHk9IjMuODQ5OTk5OTk5OTk5OTk5NiI+5YyF5ZCr5qaC5b+1PC90ZXh0Pgo8L2c+CjxnIGNsYXNzPSJlZGdlLWxhYmVsIiBkYXRhLWZyb209IkIiIGRhdGEtdG89IkQiIGRhdGEtbGFiZWw9IuWMheWQq+amguW/tSI+CiAgPHJlY3QgeD0iMzg5LjAyNiIgeT0iODkuMzUwMDAwMDAwMDAwMDEiIHdpZHRoPSI2NS4xNyIgaGVpZ2h0PSIzMC4zIiByeD0iMiIgcnk9IjIiIGZpbGw9InZhcigtLWJnKSIgc3Ryb2tlPSJ2YXIoLS1faW5uZXItc3Ryb2tlKSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogIDx0ZXh0IHg9IjQyMS42MTEiIHk9IjEwNC41MDAwMDAwMDAwMDAwMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0idmFyKC0tX3RleHQtc2VjKSIgZHk9IjMuODQ5OTk5OTk5OTk5OTk5NiI+5YyF5ZCr5qaC5b+1PC90ZXh0Pgo8L2c+CjxnIGNsYXNzPSJlZGdlLWxhYmVsIiBkYXRhLWZyb209IkEiIGRhdGEtdG89IkUiIGRhdGEtbGFiZWw9Iui0n+i0o+mhueebriI+CiAgPHJlY3QgeD0iMTEzLjU5IiB5PSIxNTQuMjUiIHdpZHRoPSI2NS4xNyIgaGVpZ2h0PSIzMC4zIiByeD0iMiIgcnk9IjIiIGZpbGw9InZhcigtLWJnKSIgc3Ryb2tlPSJ2YXIoLS1faW5uZXItc3Ryb2tlKSIgc3Ryb2tlLXdpZHRoPSIxIiAvPgogIDx0ZXh0IHg9IjE0Ni4xNzUiIHk9IjE2OS40IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSJ2YXIoLS1fdGV4dC1zZWMpIiBkeT0iMy44NDk5OTk5OTk5OTk5OTk2Ij7otJ/otKPpobnnm648L3RleHQ+CjwvZz4KPGcgY2xhc3M9ImVkZ2UtbGFiZWwiIGRhdGEtZnJvbT0iRSIgZGF0YS10bz0iRiIgZGF0YS1sYWJlbD0i5L2/55So5oqA5pyvIj4KICA8cmVjdCB4PSIzNjcuOTkiIHk9IjE1NC4yNSIgd2lkdGg9IjY1LjE3IiBoZWlnaHQ9IjMwLjMiIHJ4PSIyIiByeT0iMiIgZmlsbD0idmFyKC0tYmcpIiBzdHJva2U9InZhcigtLV9pbm5lci1zdHJva2UpIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPHRleHQgeD0iNDAwLjU3NSIgeT0iMTY5LjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9InZhcigtLV90ZXh0LXNlYykiIGR5PSIzLjg0OTk5OTk5OTk5OTk5OTYiPuS9v+eUqOaKgOacrzwvdGV4dD4KPC9nPgo8ZyBjbGFzcz0iZWRnZS1sYWJlbCIgZGF0YS1mcm9tPSJGIiBkYXRhLXRvPSJHIiBkYXRhLWxhYmVsPSLmiYDlsZ7nlJ/mgIEiPgogIDxyZWN0IHg9IjYwMy4xMjQiIHk9IjE1NC4yNSIgd2lkdGg9IjY1LjE3IiBoZWlnaHQ9IjMwLjMiIHJ4PSIyIiByeT0iMiIgZmlsbD0idmFyKC0tYmcpIiBzdHJva2U9InZhcigtLV9pbm5lci1zdHJva2UpIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPHRleHQgeD0iNjM1LjcwOTAwMDAwMDAwMDEiIHk9IjE2OS40IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSJ2YXIoLS1fdGV4dC1zZWMpIiBkeT0iMy44NDk5OTk5OTk5OTk5OTk2Ij7miYDlsZ7nlJ/mgIE8L3RleHQ+CjwvZz4KPGcgY2xhc3M9Im5vZGUiIGRhdGEtaWQ9IkEiIGRhdGEtbGFiZWw9IueUqOaItyIgZGF0YS1zaGFwZT0icmVjdGFuZ2xlIj4KICA8cmVjdCB4PSIyMiIgeT0iODkuOTc1MDAwMDAwMDAwMDEiIHdpZHRoPSI3MS41OSIgaGVpZ2h0PSIzNi45MDAwMDAwMDAwMDAwMDYiIHJ4PSIwIiByeT0iMCIgZmlsbD0idmFyKC0tX25vZGUtZmlsbCkiIHN0cm9rZT0idmFyKC0tX25vZGUtc3Ryb2tlKSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiAvPgogIDx0ZXh0IHg9IjU3Ljc5NSIgeT0iMTA4LjQyNTAwMDAwMDAwMDAxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSJ2YXIoLS1fdGV4dCkiIGR5PSI0LjU1Ij7nlKjmiLc8L3RleHQ+CjwvZz4KPGcgY2xhc3M9Im5vZGUiIGRhdGEtaWQ9IkIiIGRhdGEtbGFiZWw9IlJ1c3Tor63oqIAiIGRhdGEtc2hhcGU9InJlY3RhbmdsZSI+CiAgPHJlY3QgeD0iMjM0Ljc2IiB5PSI1NC40NSIgd2lkdGg9Ijk4LjI2NTk5OTk5OTk5OTk5IiBoZWlnaHQ9IjM2LjkwMDAwMDAwMDAwMDAwNiIgcng9IjAiIHJ5PSIwIiBmaWxsPSJ2YXIoLS1fbm9kZS1maWxsKSIgc3Ryb2tlPSJ2YXIoLS1fbm9kZS1zdHJva2UpIiBzdHJva2Utd2lkdGg9IjAuNzUiIC8+CiAgPHRleHQgeD0iMjgzLjg5MyIgeT0iNzIuOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0idmFyKC0tX3RleHQpIiBkeT0iNC41NSI+UnVzdOivreiogDwvdGV4dD4KPC9nPgo8ZyBjbGFzcz0ibm9kZSIgZGF0YS1pZD0iQyIgZGF0YS1sYWJlbD0i5omA5pyJ5p2D57O757ufIiBkYXRhLXNoYXBlPSJyZWN0YW5nbGUiPgogIDxyZWN0IHg9IjQ4Ny42NzgwMDAwMDAwMDAwNSIgeT0iMjIiIHdpZHRoPSIxMTYuMDUiIGhlaWdodD0iMzYuOTAwMDAwMDAwMDAwMDA2IiByeD0iMCIgcnk9IjAiIGZpbGw9InZhcigtLV9ub2RlLWZpbGwpIiBzdHJva2U9InZhcigtLV9ub2RlLXN0cm9rZSkiIHN0cm9rZS13aWR0aD0iMC43NSIgLz4KICA8dGV4dCB4PSI1NDUuNzAzMDAwMDAwMDAwMSIgeT0iNDAuNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9InZhcigtLV90ZXh0KSIgZHk9IjQuNTUiPuaJgOacieadg+ezu+e7nzwvdGV4dD4KPC9nPgo8ZyBjbGFzcz0ibm9kZSIgZGF0YS1pZD0iRCIgZGF0YS1sYWJlbD0i55Sf5ZG95ZGo5pyfIiBkYXRhLXNoYXBlPSJyZWN0YW5nbGUiPgogIDxyZWN0IHg9IjQ4Ny42NzgwMDAwMDAwMDAwNSIgeT0iODYuOSIgd2lkdGg9IjEwMS4yMjk5OTk5OTk5OTk5OSIgaGVpZ2h0PSIzNi45MDAwMDAwMDAwMDAwMDYiIHJ4PSIwIiByeT0iMCIgZmlsbD0idmFyKC0tX25vZGUtZmlsbCkiIHN0cm9rZT0idmFyKC0tX25vZGUtc3Ryb2tlKSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiAvPgogIDx0ZXh0IHg9IjUzOC4yOTMiIHk9IjEwNS4zNTAwMDAwMDAwMDAwMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0idmFyKC0tX3RleHQpIiBkeT0iNC41NSI+55Sf5ZG95ZGo5pyfPC90ZXh0Pgo8L2c+CjxnIGNsYXNzPSJub2RlIiBkYXRhLWlkPSJFIiBkYXRhLWxhYmVsPSLnvZHnq5nph43mnoQiIGRhdGEtc2hhcGU9InJlY3RhbmdsZSI+CiAgPHJlY3QgeD0iMjM0Ljc2IiB5PSIxNTEuOCIgd2lkdGg9IjEwMS4yMjk5OTk5OTk5OTk5OSIgaGVpZ2h0PSIzNi45MDAwMDAwMDAwMDAwMDYiIHJ4PSIwIiByeT0iMCIgZmlsbD0idmFyKC0tX25vZGUtZmlsbCkiIHN0cm9rZT0idmFyKC0tX25vZGUtc3Ryb2tlKSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiAvPgogIDx0ZXh0IHg9IjI4NS4zNzUiIHk9IjE3MC4yNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0idmFyKC0tX3RleHQpIiBkeT0iNC41NSI+572R56uZ6YeN5p6EPC90ZXh0Pgo8L2c+CjxnIGNsYXNzPSJub2RlIiBkYXRhLWlkPSJGIiBkYXRhLWxhYmVsPSJOZXh0LmpzIiBkYXRhLXNoYXBlPSJyZWN0YW5nbGUiPgogIDxyZWN0IHg9IjQ4Ny42NzgwMDAwMDAwMDAwNSIgeT0iMTUxLjgiIHdpZHRoPSI4MS45NjQiIGhlaWdodD0iMzYuOTAwMDAwMDAwMDAwMDA2IiByeD0iMCIgcnk9IjAiIGZpbGw9InZhcigtLV9ub2RlLWZpbGwpIiBzdHJva2U9InZhcigtLV9ub2RlLXN0cm9rZSkiIHN0cm9rZS13aWR0aD0iMC43NSIgLz4KICA8dGV4dCB4PSI1MjguNjYwMDAwMDAwMDAwMSIgeT0iMTcwLjI1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSJ2YXIoLS1fdGV4dCkiIGR5PSI0LjU1Ij5OZXh0LmpzPC90ZXh0Pgo8L2c+CjxnIGNsYXNzPSJub2RlIiBkYXRhLWlkPSJHIiBkYXRhLWxhYmVsPSJSZWFjdCIgZGF0YS1zaGFwZT0icmVjdGFuZ2xlIj4KICA8cmVjdCB4PSI3MTIuMjk0IiB5PSIxNTEuOCIgd2lkdGg9Ijc2LjAzNiIgaGVpZ2h0PSIzNi45MDAwMDAwMDAwMDAwMDYiIHJ4PSIwIiByeT0iMCIgZmlsbD0idmFyKC0tX25vZGUtZmlsbCkiIHN0cm9rZT0idmFyKC0tX25vZGUtc3Ryb2tlKSIgc3Ryb2tlLXdpZHRoPSIwLjc1IiAvPgogIDx0ZXh0IHg9Ijc1MC4zMTIiIHk9IjE3MC4yNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0idmFyKC0tX3RleHQpIiBkeT0iNC41NSI+UmVhY3Q8L3RleHQ+CjwvZz4KPC9zdmc+"></figure>
+
+<p>这使得 Moltbot 能够回答类似这样的问题:</p>
+<ul>
+<li>“我之前学的那个编程语言有什么特性？” → 定位到 Rust → 提取所有权、生命周期</li>
+<li>“那个网站项目用了什么框架？” → 定位到网站重构 → 提取 Next.js</li>
+</ul>
+<h2 id="五、上下文层：智能上下文组装"><a href="#五、上下文层：智能上下文组装" class="headerlink" title="五、上下文层：智能上下文组装"></a>五、上下文层：智能上下文组装</h2><h3 id="5-1-动态上下文窗口"><a href="#5-1-动态上下文窗口" class="headerlink" title="5.1 动态上下文窗口"></a>5.1 动态上下文窗口</h3><p>Moltbot 不是简单地将所有相关记忆塞给 LLM，而是进行<strong>智能筛选和组装</strong>:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">总Token预算: 8000</span><br><span class="line">├── 系统提示: 500</span><br><span class="line">├── 对话历史: 2000</span><br><span class="line">├── 检索到的记忆: 5000 (动态分配)</span><br><span class="line">│   ├── 高度相关记忆: 3000</span><br><span class="line">│   ├── 中等相关记忆: 1500</span><br><span class="line">│   └── 背景知识: 500</span><br><span class="line">└── 用户输入: 500</span><br></pre></td></tr></table></figure>
+
+<h3 id="5-2-记忆优先级算法"><a href="#5-2-记忆优先级算法" class="headerlink" title="5.2 记忆优先级算法"></a>5.2 记忆优先级算法</h3><p>Moltbot 使用多因子评分决定记忆的优先级:</p>
+<figure class="highlight typescript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">interface</span> <span class="title class_">MemoryScore</span> &#123;</span><br><span class="line">  <span class="attr">semanticSimilarity</span>: <span class="built_in">number</span>;    <span class="comment">// 语义相似度 (0-1)</span></span><br><span class="line">  <span class="attr">recency</span>: <span class="built_in">number</span>;               <span class="comment">// 时间衰减 (指数衰减)</span></span><br><span class="line">  <span class="attr">frequency</span>: <span class="built_in">number</span>;             <span class="comment">// 引用频次</span></span><br><span class="line">  <span class="attr">userImportance</span>: <span class="built_in">number</span>;        <span class="comment">// 用户标记的重要程度</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">calculatePriority</span>(<span class="params"><span class="attr">score</span>: <span class="title class_">MemoryScore</span></span>): <span class="built_in">number</span> &#123;</span><br><span class="line">  <span class="keyword">return</span> (</span><br><span class="line">    score.<span class="property">semanticSimilarity</span> * <span class="number">0.4</span> +</span><br><span class="line">    score.<span class="property">recency</span> * <span class="number">0.3</span> +</span><br><span class="line">    score.<span class="property">frequency</span> * <span class="number">0.2</span> +</span><br><span class="line">    score.<span class="property">userImportance</span> * <span class="number">0.1</span></span><br><span class="line">  );</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="5-3-上下文压缩技术"><a href="#5-3-上下文压缩技术" class="headerlink" title="5.3 上下文压缩技术"></a>5.3 上下文压缩技术</h3><p>当相关记忆过多时，Moltbot 会进行<strong>分层摘要</strong>:</p>
+<ol>
+<li><strong>原始记忆层</strong>: 最相关的 3-5 条对话完整保留</li>
+<li><strong>摘要记忆层</strong>: 中等相关的记忆压缩为 bullet points</li>
+<li><strong>引用记忆层</strong>: 间接相关的仅保留标题和链接</li>
+</ol>
+<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">&lt;!-- 原始记忆 --&gt;</span><br><span class="line">用户: 我想学习Rust</span><br><span class="line">Moltbot: Rust是一门系统级编程语言...</span><br><span class="line">[完整对话 500 tokens]</span><br><span class="line"></span><br><span class="line">&lt;!-- 摘要形式 --&gt;</span><br><span class="line"><span class="section">## 历史讨论摘要</span></span><br><span class="line"><span class="bullet">-</span> 用户于 2026-01-20 开始学习 Rust</span><br><span class="line"><span class="bullet">-</span> 重点关关注: 所有权系统、并发安全</span><br><span class="line"><span class="bullet">-</span> 已掌握基础语法，正在进行练习项目</span><br><span class="line">[压缩为 100 tokens]</span><br></pre></td></tr></table></figure>
+
+<h2 id="六、跨平台记忆同步"><a href="#六、跨平台记忆同步" class="headerlink" title="六、跨平台记忆同步"></a>六、跨平台记忆同步</h2><h3 id="6-1-统一记忆标识"><a href="#6-1-统一记忆标识" class="headerlink" title="6.1 统一记忆标识"></a>6.1 统一记忆标识</h3><p>无论用户从哪个渠道（Discord、Telegram、iMessage）与 Moltbot 对话，都使用<strong>统一的记忆标识</strong>:</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 记忆文件中的渠道标记</span></span><br><span class="line"><span class="meta">---</span></span><br><span class="line"><span class="attr">session_id:</span> <span class="string">sess_abc123</span></span><br><span class="line"><span class="attr">channel_sources:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">type:</span> <span class="string">discord</span></span><br><span class="line">    <span class="attr">channel_id:</span> <span class="string">&quot;123456789&quot;</span></span><br><span class="line">    <span class="attr">user_id:</span> <span class="string">&quot;987654321&quot;</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">type:</span> <span class="string">telegram</span></span><br><span class="line">    <span class="attr">chat_id:</span> <span class="string">&quot;111222333&quot;</span></span><br><span class="line"><span class="meta">---</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="6-2-渠道上下文继承"><a href="#6-2-渠道上下文继承" class="headerlink" title="6.2 渠道上下文继承"></a>6.2 渠道上下文继承</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">用户在 Discord 提问</span><br><span class="line">    ↓</span><br><span class="line">Moltbot 检索全渠道记忆</span><br><span class="line">    ↓</span><br><span class="line">用户在 Telegram 继续对话</span><br><span class="line">    ↓</span><br><span class="line">Moltbot 识别同一用户，保持上下文连贯</span><br></pre></td></tr></table></figure>
+
+<h2 id="七、记忆的可解释性与控制"><a href="#七、记忆的可解释性与控制" class="headerlink" title="七、记忆的可解释性与控制"></a>七、记忆的可解释性与控制</h2><h3 id="7-1-人类可读的存储"><a href="#7-1-人类可读的存储" class="headerlink" title="7.1 人类可读的存储"></a>7.1 人类可读的存储</h3><p>与神经网络权重不同，Moltbot 的记忆是<strong>完全透明</strong>的:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 用户可以随时查看自己的记忆</span></span><br><span class="line"><span class="built_in">cat</span> ~/moltbot/memories/2026/01/2026-01-30.md</span><br><span class="line"></span><br><span class="line"><span class="comment"># 可以手动编辑或删除</span></span><br><span class="line">vim ~/moltbot/memories/topics/learning-rust.md</span><br><span class="line"></span><br><span class="line"><span class="comment"># 可以用 Git 版本控制</span></span><br><span class="line"><span class="built_in">cd</span> ~/moltbot &amp;&amp; git <span class="built_in">log</span> --oneline memories/</span><br></pre></td></tr></table></figure>
+
+<h3 id="7-2-记忆管理工具"><a href="#7-2-记忆管理工具" class="headerlink" title="7.2 记忆管理工具"></a>7.2 记忆管理工具</h3><p>Moltbot 提供一系列记忆管理命令:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 搜索记忆</span></span><br><span class="line">moltbot memory search <span class="string">&quot;Rust所有权&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看特定主题</span></span><br><span class="line">moltbot memory show-topic <span class="string">&quot;learning-rust&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 删除特定记忆</span></span><br><span class="line">moltbot memory delete mem_20260130143022</span><br><span class="line"></span><br><span class="line"><span class="comment"># 导出记忆</span></span><br><span class="line">moltbot memory <span class="built_in">export</span> --format pdf --output memories.pdf</span><br><span class="line"></span><br><span class="line"><span class="comment"># 记忆统计</span></span><br><span class="line">moltbot memory stats</span><br><span class="line"><span class="comment"># 输出: 总计 1,247 条记忆，占用 15.3 MB</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="7-3-隐私边界控制"><a href="#7-3-隐私边界控制" class="headerlink" title="7.3 隐私边界控制"></a>7.3 隐私边界控制</h3><p>用户可以为记忆设置<strong>访问级别</strong>:</p>
+<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">---</span><br><span class="line">privacy: private      # private, session, public</span><br><span class="line">auto<span class="emphasis">_expire: 30d      # 自动删除时间</span></span><br><span class="line"><span class="emphasis">sensitive: true       # 标记敏感信息</span></span><br><span class="line"><span class="emphasis">---</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="八、与其他记忆方案对比"><a href="#八、与其他记忆方案对比" class="headerlink" title="八、与其他记忆方案对比"></a>八、与其他记忆方案对比</h2><table>
+<thead>
+<tr>
+<th align="left">特性</th>
+<th align="left">Moltbot</th>
+<th align="left">ChatGPT记忆</th>
+<th align="left">Claude Projects</th>
+<th align="left">MemGPT</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>存储位置</strong></td>
+<td align="left">本地文件</td>
+<td align="left">云端服务器</td>
+<td align="left">云端服务器</td>
+<td align="left">本地&#x2F;云端</td>
+</tr>
+<tr>
+<td align="left"><strong>存储格式</strong></td>
+<td align="left">Markdown</td>
+<td align="left">黑盒向量</td>
+<td align="left">黑盒向量</td>
+<td align="left">分层存储</td>
+</tr>
+<tr>
+<td align="left"><strong>人类可读</strong></td>
+<td align="left">✅ 完全可读</td>
+<td align="left">❌ 不可读</td>
+<td align="left">❌ 不可读</td>
+<td align="left">⚠️ 部分可读</td>
+</tr>
+<tr>
+<td align="left"><strong>数据可控</strong></td>
+<td align="left">✅ 完全自主</td>
+<td align="left">❌ 依赖OpenAI</td>
+<td align="left">❌ 依赖Anthropic</td>
+<td align="left">✅ 可控</td>
+</tr>
+<tr>
+<td align="left"><strong>语义检索</strong></td>
+<td align="left">✅ 支持</td>
+<td align="left">✅ 支持</td>
+<td align="left">✅ 支持</td>
+<td align="left">✅ 支持</td>
+</tr>
+<tr>
+<td align="left"><strong>跨平台</strong></td>
+<td align="left">✅ 8+平台</td>
+<td align="left">❌ 仅官方App</td>
+<td align="left">❌ 仅官方App</td>
+<td align="left">❌ 需自建</td>
+</tr>
+<tr>
+<td align="left"><strong>可编程</strong></td>
+<td align="left">✅ Skills扩展</td>
+<td align="left">❌ 有限</td>
+<td align="left">⚠️ 部分支持</td>
+<td align="left">✅ 支持</td>
+</tr>
+</tbody></table>
+<h2 id="九、实际应用场景"><a href="#九、实际应用场景" class="headerlink" title="九、实际应用场景"></a>九、实际应用场景</h2><h3 id="9-1-长期项目管理"><a href="#9-1-长期项目管理" class="headerlink" title="9.1 长期项目管理"></a>9.1 长期项目管理</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">用户: &quot;那个网站项目进度如何？&quot;</span><br><span class="line"></span><br><span class="line">Moltbot检索:</span><br><span class="line">- 2026-01-10: 确定技术栈 Next.js</span><br><span class="line">- 2026-01-15: 完成首页设计稿</span><br><span class="line">- 2026-01-20: 遇到图片加载性能问题</span><br><span class="line">- 2026-01-25: 决定使用 Cloudflare Images</span><br><span class="line"></span><br><span class="line">回复: &quot;根据记录，网站重构项目已完成首页设计，</span><br><span class="line">      技术栈为 Next.js + Tailwind。</span><br><span class="line">      上周解决了图片性能问题，采用了 Cloudflare Images。</span><br><span class="line">      当前待办: 完成响应式适配（原定 1/28，已延期）&quot;</span><br></pre></td></tr></table></figure>
+
+<h3 id="9-2-持续学习追踪"><a href="#9-2-持续学习追踪" class="headerlink" title="9.2 持续学习追踪"></a>9.2 持续学习追踪</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">用户: &quot;我Rust学到哪了？&quot;</span><br><span class="line"></span><br><span class="line">Moltbot检索学习轨迹:</span><br><span class="line">- 2026-01-05: 开始阅读《Rust程序设计》</span><br><span class="line">- 2026-01-12: 完成所有权章节，做练习 10 道</span><br><span class="line">- 2026-01-18: 开始生命周期章节，表示&quot;有点难&quot;</span><br><span class="line">- 2026-01-25: 完成生命周期，开始泛型</span><br><span class="line"></span><br><span class="line">回复: &quot;你已完成所有权和生命周期两个核心章节，</span><br><span class="line">      目前在泛型部分。建议回顾之前标记的</span><br><span class="line">      &#x27;难以理解的生命周期例子&#x27;。&quot;</span><br></pre></td></tr></table></figure>
+
+<h3 id="9-3-人际关系维护"><a href="#9-3-人际关系维护" class="headerlink" title="9.3 人际关系维护"></a>9.3 人际关系维护</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">用户: &quot;Alice喜欢什么礼物来着？&quot;</span><br><span class="line"></span><br><span class="line">Moltbot检索:</span><br><span class="line">- 2025-12-20: Alice提到喜欢手工陶瓷</span><br><span class="line">- 2025-11-15: Alice生日，送了书，反馈&quot;更喜欢实用的&quot;</span><br><span class="line">- 2025-08-10: Alice分享过一个日本陶艺家的ins</span><br><span class="line"></span><br><span class="line">回复: &quot;Alice曾表达对日本手工陶瓷的喜爱，</span><br><span class="line">      并关注了一位日本陶艺家。她更偏好实用的礼物。</span><br><span class="line">      建议: 日本陶艺家的茶杯或花瓶。&quot;</span><br></pre></td></tr></table></figure>
+
+<h2 id="十、未来展望"><a href="#十、未来展望" class="headerlink" title="十、未来展望"></a>十、未来展望</h2><h3 id="10-1-记忆增强方向"><a href="#10-1-记忆增强方向" class="headerlink" title="10.1 记忆增强方向"></a>10.1 记忆增强方向</h3><ol>
+<li><strong>多模态记忆</strong>: 支持图片、音频、视频的索引和检索</li>
+<li><strong>主动记忆整理</strong>: AI 定期整理、归纳、去重记忆内容</li>
+<li><strong>预测性加载</strong>: 基于时间、地点、场景预加载相关记忆</li>
+<li><strong>记忆共享</strong>: 选择性与他人共享特定主题的记忆</li>
+</ol>
+<h3 id="10-2-技术演进"><a href="#10-2-技术演进" class="headerlink" title="10.2 技术演进"></a>10.2 技术演进</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">当前: 文件系统 + 向量索引</span><br><span class="line">  ↓</span><br><span class="line">近期: 嵌入式数据库 (SQLite + sqlite-vec)</span><br><span class="line">  ↓</span><br><span class="line">中期: 本地大模型实现记忆压缩和摘要</span><br><span class="line">  ↓</span><br><span class="line">远期: 端到端隐私保护 (联邦学习 + 本地加密)</span><br></pre></td></tr></table></figure>
+
+<h2 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h2><p>Moltbot 的记忆机制代表了个人 AI 的一个重要方向：<strong>将数据所有权归还用户</strong>。通过本地优先的 Markdown 存储、透明的语义检索和智能的上下文管理，Moltbot 证明了 AI 助手可以在不牺牲隐私的前提下，实现真正的长期记忆。</p>
+<p>这种架构不仅技术优雅，更重要的是符合人类习惯——我们的大脑记忆也不是完美的数据库，而是通过关联、遗忘和重组来工作的。Moltbot 的记忆系统，正在让 AI 向着更自然、更贴心的方向演进。</p>
+<hr>
+<p><strong>参考资料</strong>:</p>
+<ol>
+<li><a target="_blank" rel="noopener" href="https://docs.molt.bot/">Moltbot官方文档 - 记忆系统</a></li>
+<li>向量数据库对比: HNSW vs IVFPQ</li>
+<li>Reciprocal Rank Fusion算法论文</li>
+<li><a target="_blank" rel="noopener" href="https://obsidian.md/">Obsidian笔记方法论</a></li>
+</ol>
+
+      </div>
+    </div>
+  </div>
+  <nav class="turn" aria-label="More stories">
+    <a href="/en/2026/02/03/oh-my-opencode-complete-guide/"><span>Newer</span>How Oh My OpenCode coordinates a team of agents</a>
+    <a class="next" href="/en/2026/01/29/claude-code-complete-guide/"><span>Older</span>Claude Code habits for everyday development</a>
+  </nav>
+</article>
+<dialog id="viewer" aria-label="Image viewer"><button data-dismiss aria-label="Close image"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><img alt=""></dialog>
+</main>
+  <footer class="wrap">
+    <a class="signature" href="/"><img src="/studio/mark.svg" alt="">© 2026 Franklin</a>
+    <nav aria-label="Footer">
+      <a href="/en/timeline/">Timeline</a>
+      <a href="/en/links/">Friends</a>
+      <a target="_blank" rel="noopener" href="https://github.com/wufulin">GitHub</a>
+      <a href="/atom.xml"><svg class="icon" aria-hidden="true"><use href="#i-rss"/></svg> RSS (ZH)</a>
+    </nav>
+    <a class="up" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg> Back to top</a>
+  </footer>
+  <dialog id="finder" aria-label="Full-text search">
+    <div class="query">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="text" inputmode="search" enterkeyhint="search" aria-label="Search titles, text and tags" placeholder="Search titles, text and tags…" autofocus>
+      <button data-dismiss aria-label="Close search"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <p role="status"></p>
+    <div class="matches"></div>
+  </dialog>
+  <div role="status" class="toast"></div>
+</body>
+</html>
