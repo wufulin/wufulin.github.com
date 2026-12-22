@@ -1,3 +1,5 @@
+import { setLabel } from './language.cjs';
+
 // A quiet, locally synthesized electric-piano loop. No samples or autoplay.
 function score(audio) {
   const master = audio.createGain();
@@ -60,8 +62,8 @@ export function music(button) {
         timer = setInterval(play, 450);
       }
       button.setAttribute('aria-pressed', String(!!timer));
-      button.title = timer ? '暂停音乐' : '播放音乐';
-      button.setAttribute('aria-label', button.title);
+      if (timer) setLabel(button, '暂停音乐', 'Pause music');
+      else setLabel(button, '播放音乐', 'Play music');
     } finally {
       button.disabled = false;
     }

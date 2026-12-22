@@ -4,12 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#201b2b">
+  <noscript><style>main { display: none }</style></noscript>
   <title>Franklin 的工作室 · Wu Fulin</title>
-  <meta name="description" content="我是 Franklin，来自广州的 AI 开发者。来我的 3D 工作室，试试 Flyn、esp32-iphone 和 Karto，读读我的开发笔记。">
-  <link rel="canonical" href="https://wufulin.github.io/">
+  <meta name="description" content="我是 Franklin，来自广州的 AI 开发者。来我的 3D 工作室，试试 Flyn、esp32-iphone 和 Karto，读读我的开发笔记。" data-other-content="I’m Franklin, an AI developer in Guangzhou. Explore my 3D studio, try Flyn, esp32-iphone and Karto, and read my notes on building them.">
+  <link rel="canonical" href="https://wufulin.github.io/" data-other-href="https://wufulin.github.io/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://wufulin.github.io/">
+  <link rel="alternate" hreflang="en" href="https://wufulin.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://wufulin.github.io/en/">
   <meta property="og:image" content="https://wufulin.github.io/studio/cover.webp">
   <link rel="icon" href="/studio/mark.svg">
-  <link rel="alternate" type="application/atom+xml" title="Franklin爱家" href="/atom.xml">
+  <link rel="alternate" type="application/atom+xml" title="Franklin爱家" data-other-title="Franklin · Chinese feed" href="/atom.xml">
   <link rel="preload" href="/studio/outfit.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/studio/studio.css">
   <script src="/studio/main.js" defer></script>
@@ -38,36 +42,37 @@
   </svg>
   <img id="dusk" hidden alt="" src="/studio/dusk.webp">
   <img id="night" hidden alt="" fetchpriority="low" src="/studio/night.webp">
-  <main aria-label="Franklin 的互动工作室">
-    <h1 class="sr-only">Franklin 的工作室 · Wu Fulin</h1>
-    <canvas aria-label="3D 工作室。用方向键环顾，加减号缩放，Esc 复位。也可通过作品菜单浏览。" tabindex="0"></canvas>
+  <main aria-label="Franklin 的互动工作室" data-other-aria-label="Franklin’s interactive studio">
+    <h1 class="sr-only" data-other="Franklin’s Studio · Wu Fulin">Franklin 的工作室 · Wu Fulin</h1>
+    <canvas aria-label="3D 工作室。用方向键环顾，加减号缩放，Esc 复位。也可通过作品菜单浏览。" data-other-aria-label="3D studio. Look around with the arrow keys, zoom with + or − and reset with Esc. You can also browse the Work menu." tabindex="0"></canvas>
     <header>
-      <a href="#" class="brand" aria-label="Franklin，回到工作室"><img src="/studio/mark.svg" alt="">Franklin<span>.</span></a>
-      <nav class="glass" aria-label="主导航">
-        <a href="#" aria-current="page"><svg><use href="#home"/></svg>工作室</a>
-        <a href="#works"><svg><use href="#grid"/></svg>作品</a>
-        <a id="blog" href="/blog/"><svg><use href="#book"/></svg>博客</a>
-        <a href="#about"><svg><use href="#user"/></svg>关于</a>
+      <a href="#" class="brand" aria-label="Franklin，回到工作室" data-other-aria-label="Franklin, back to the studio"><img src="/studio/mark.svg" alt="">Franklin<span>.</span></a>
+      <nav class="glass" aria-label="主导航" data-other-aria-label="Main navigation">
+        <a href="#" aria-current="page"><svg><use href="#home"/></svg><span data-other="Studio">工作室</span></a>
+        <a href="#works"><svg><use href="#grid"/></svg><span data-other="Work">作品</span></a>
+        <a id="blog" href="/blog/" data-other-href="/en/blog/"><svg><use href="#book"/></svg><span data-other="Blog">博客</span></a>
+        <a href="#about"><svg><use href="#user"/></svg><span data-other="About">关于</span></a>
       </nav>
       <div class="tools">
-        <button type="button" class="glass round" id="sound" aria-label="播放音乐" title="播放音乐" aria-pressed="false" hidden>
+        <a class="language glass round" href="/en/" lang="en" hreflang="en" aria-label="English" title="English">EN</a>
+        <button type="button" class="glass round" id="sound" aria-label="播放音乐" title="播放音乐" data-other-aria-label="Play music" data-other-title="Play music" aria-pressed="false" hidden>
           <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         </button>
-        <button type="button" class="glass round" id="time" aria-label="切换到夜晚" title="切换到夜晚"><svg><use href="#moon"/></svg></button>
-        <a href="https://github.com/wufulin" class="glass round" target="_blank" rel="noopener" aria-label="GitHub 主页" title="GitHub"><svg><use href="#git"/></svg></a>
+        <button type="button" class="glass round" id="time" aria-label="切换到夜晚" title="切换到夜晚" data-other-aria-label="Switch to night" data-other-title="Switch to night"><svg><use href="#moon"/></svg></button>
+        <a href="https://github.com/wufulin" class="glass round" target="_blank" rel="noopener" aria-label="GitHub 主页" data-other-aria-label="GitHub profile" title="GitHub"><svg><use href="#git"/></svg></a>
       </div>
     </header>
-    <div class="pins" aria-label="精选作品" role="group">
+    <div class="pins" aria-label="精选作品" data-other-aria-label="Featured projects" role="group">
       <a href="#flyn" data-pin="flyn" data-anchor="0 2.65 0.12"><span>Flyn<svg><use href="#arrow"/></svg></span></a>
       <a href="#esp32-iphone" data-pin="esp32-iphone" data-anchor="0 1.4 0"><span>esp32-iphone<svg><use href="#arrow"/></svg></span></a>
       <a href="#karto" data-pin="karto" data-anchor="0 1.46 0.3"><span>Karto<svg><use href="#arrow"/></svg></span></a>
     </div>
     <footer>
-      <div class="location"><svg><use href="#pin"/></svg>广州 <span></span><time></time></div>
-      <div class="hint scene-only"><svg><use href="#mouse"/></svg><span>拖动环顾 · 滚轮缩放 · 点击探索</span><span>滑动环顾 · 双指缩放</span></div>
+      <div class="location"><svg><use href="#pin"/></svg><span data-other="Guangzhou">广州</span><span></span><time></time></div>
+      <div class="hint scene-only"><svg><use href="#mouse"/></svg><span data-other="Drag to look around · Scroll to zoom · Click to explore">拖动环顾 · 滚轮缩放 · 点击探索</span><span data-other="Drag · Pinch to zoom">滑动环顾 · 双指缩放</span></div>
       <div class="tools">
-        <button type="button" class="glass round scene-only" id="reset-view" aria-label="恢复全景" title="恢复全景 (Esc)"><svg><use href="#reset"/></svg></button>
-        <button type="button" class="glass round" id="fullscreen" aria-label="进入全屏" title="进入全屏" hidden><svg><use href="#expand"/></svg></button>
+        <button type="button" class="glass round scene-only" id="reset-view" aria-label="恢复全景" data-other-aria-label="Reset view" title="恢复全景 (Esc)" data-other-title="Reset view (Esc)"><svg><use href="#reset"/></svg></button>
+        <button type="button" class="glass round" id="fullscreen" aria-label="进入全屏" title="进入全屏" data-other-aria-label="Enter full screen" data-other-title="Enter full screen" hidden><svg><use href="#expand"/></svg></button>
       </div>
     </footer>
     <div class="reaction" role="status"></div>
@@ -77,81 +82,83 @@
     <div class="sheet">
       <div class="sheet-head">
         <span class="eyebrow"></span>
-        <button type="button" class="round" id="close-sheet" aria-label="回到工作室" autofocus><svg><use href="#close"/></svg></button>
+        <a class="language round" href="/en/" lang="en" hreflang="en" aria-label="English" title="English">EN</a>
+        <button type="button" class="round" id="close-sheet" aria-label="回到工作室" data-other-aria-label="Back to the studio" autofocus><svg><use href="#close"/></svg></button>
       </div>
       <div class="sheet-content">
         <h1 id="panel-title"></h1>
         <section data-page="works" hidden>
-          <a class="work" href="#flyn"><i class="symbol"><svg><use href="#plane"/></svg></i><span><b>Flyn</b>一台 Mac，多个手机窗口</span><svg><use href="#arrow"/></svg></a>
-          <a class="work" href="#esp32-iphone"><i class="symbol"><svg><use href="#chip"/></svg></i><span><b>esp32-iphone</b>用一块小板操作 iPhone</span><svg><use href="#arrow"/></svg></a>
-          <a class="work" href="#karto"><i class="symbol"><svg><use href="#game"/></svg></i><span><b>Karto</b>四个平台，本地打包与存档</span><svg><use href="#arrow"/></svg></a>
+          <a class="work" href="#flyn"><i class="symbol"><svg><use href="#plane"/></svg></i><span><b>Flyn</b><span data-other="Compare phones on one Mac">一台 Mac，多个手机窗口</span></span><svg><use href="#arrow"/></svg></a>
+          <a class="work" href="#esp32-iphone"><i class="symbol"><svg><use href="#chip"/></svg></i><span><b>esp32-iphone</b><span data-other="Control an iPhone with an ESP32">用一块小板操作 iPhone</span></span><svg><use href="#arrow"/></svg></a>
+          <a class="work" href="#karto"><i class="symbol"><svg><use href="#game"/></svg></i><span><b>Karto</b><span data-other="Apps and saves on four platforms">四个平台，本地打包与存档</span></span><svg><use href="#arrow"/></svg></a>
         </section>
         <section data-page="flyn" hidden>
-          <h2>翎幕 · Mac 上的多手机工作台</h2>
-          <p>调试同一个界面时，我想把 iPhone 和 Android 的画面并排放在桌上。发现差异，就放大那两台仔细对照。</p>
+          <h2 data-other="Multiple phones, one Mac">翎幕 · Mac 上的多手机工作台</h2>
+          <p data-other="I built Flyn to compare iPhone and Android screens side by side. When I spot a difference, I zoom in on that pair.">调试同一个界面时，我想把 iPhone 和 Android 的画面并排放在桌上。发现差异，就放大那两台仔细对照。</p>
           <div class="flyn-demo">
-            <img alt="平铺的四台手机，右侧是 Flyn 控制台" data-src="/studio/flyn-tile.webp">
-            <img hidden alt="聚焦前两台手机，旁边保留四台小窗" data-src="/studio/flyn-focus.webp">
-            <img hidden alt="总览中的十二个设备位置" data-src="/studio/flyn-overview.webp">
+            <img alt="平铺的四台手机，右侧是 Flyn 控制台" data-other-alt="Four phones side by side with the Flyn console on the right" data-src="/studio/flyn-tile.webp">
+            <img hidden alt="聚焦前两台手机，旁边保留四台小窗" data-other-alt="Two phones enlarged beside four thumbnails" data-src="/studio/flyn-focus.webp">
+            <img hidden alt="总览中的十二个设备位置" data-other-alt="Overview of all twelve device slots" data-src="/studio/flyn-overview.webp">
           </div>
-          <div id="layouts" role="group" aria-label="切换原型预览">
-            <button aria-pressed="true"><svg><use href="#tiles"/></svg>平铺<span>四台并排对照</span></button>
-            <button aria-pressed="false"><svg><use href="#focus"/></svg>聚焦<span>放大两台主设备</span></button>
-            <button aria-pressed="false"><svg><use href="#grid"/></svg>总览<span>一次查看十二个位置</span></button>
+          <div id="layouts" role="group" aria-label="切换原型预览" data-other-aria-label="Flyn prototype layouts">
+            <button aria-pressed="true"><svg><use href="#tiles"/></svg><span data-other="Tile">平铺</span><span data-other="Compare four phones">四台并排对照</span></button>
+            <button aria-pressed="false"><svg><use href="#focus"/></svg><span data-other="Focus">聚焦</span><span data-other="Zoom in on two">放大两台主设备</span></button>
+            <button aria-pressed="false"><svg><use href="#grid"/></svg><span data-other="Overview">总览</span><span data-other="See all 12 slots">一次查看十二个位置</span></button>
           </div>
-          <small>点击切换 Flyn 原型截图</small>
-          <a class="primary" href="https://github.com/wufulin/Flyn" target="_blank" rel="noopener"><svg><use href="#git"/></svg>查看 Flyn <svg><use href="#arrow"/></svg></a>
+          <small data-other="Choose a layout to preview the Flyn prototype.">点击切换 Flyn 原型截图</small>
+          <a class="primary" href="https://github.com/wufulin/Flyn" target="_blank" rel="noopener"><svg><use href="#git"/></svg><span data-other="View Flyn on GitHub">查看 Flyn</span> <svg><use href="#arrow"/></svg></a>
         </section>
         <section data-page="esp32-iphone" hidden>
-          <h2>Mac 看画面，小板管点击</h2>
-          <p>Mac 接收 iPhone 的投屏，ESP32-S3 像蓝牙鼠标一样把点击送回手机。这样，手机上就不用额外安装控制应用。</p>
+          <h2 data-other="A tiny board that taps for you">Mac 看画面，小板管点击</h2>
+          <p data-other="I mirror my iPhone on my Mac. An ESP32-S3 sends clicks back over Bluetooth, just like a mouse. No extra app on the phone.">Mac 接收 iPhone 的投屏，ESP32-S3 像蓝牙鼠标一样把点击送回手机。这样，手机上就不用额外安装控制应用。</p>
           <div class="demo esp-demo">
-            <div class="pad" role="group" aria-label="模拟点按区域"></div>
+            <div class="pad" role="group" aria-label="模拟点按区域" data-other-aria-label="Simulated touchpad"></div>
             <div class="signal" aria-hidden="true"><i></i><i></i><i></i></div>
             <div class="receiver"><i hidden></i></div>
           </div>
-          <small id="touch-status" aria-live="polite">点一下左侧九宫格，看看手机上的落点</small>
-          <p class="note">浏览器内模拟，不连接真实设备。源码暂未公开。</p>
+          <small id="touch-status" aria-live="polite" data-other="Tap a square to see where it lands on the phone.">点一下左侧九宫格，看看手机上的落点</small>
+          <p class="note" data-other="Browser simulation only. No phone is connected. The code is private.">浏览器内模拟，不连接真实设备。源码暂未公开。</p>
         </section>
         <section data-page="karto" hidden>
-          <h2>自己的程序和存档，带到不同设备</h2>
-          <p>Karto 把自有主机上合法提取的程序整理到本地，按目标平台打包，集中管理存档。开源、非商业，不提供游戏或密钥。</p>
+          <h2 data-other="Take your apps and saves with you">自己的程序和存档，带到不同设备</h2>
+          <p data-other="Karto packages software you’ve legally extracted from your own console and keeps your saves in one place. It’s open source for noncommercial use. No games or keys included.">Karto 把自有主机上合法提取的程序整理到本地，按目标平台打包，集中管理存档。开源、非商业，不提供游戏或密钥。</p>
           <div class="demo karto-demo"><div class="cartridge"><svg><use href="#game"/></svg></div><output id="format">macOS<br><b>.app</b></output></div>
-          <div class="options" id="systems" role="group" aria-label="目标平台">
+          <div class="options" id="systems" role="group" aria-label="目标平台" data-other-aria-label="Target platform">
             <button aria-pressed="true">macOS</button><button aria-pressed="false">iOS</button>
             <button aria-pressed="false">Android</button><button aria-pressed="false">Windows</button>
           </div>
-          <small>选择平台预览打包格式</small>
-          <a class="primary" href="https://github.com/wufulin/Karto" target="_blank" rel="noopener"><svg><use href="#git"/></svg>查看 Karto <svg><use href="#arrow"/></svg></a>
+          <small data-other="Choose a platform to preview the package format.">选择平台预览打包格式</small>
+          <a class="primary" href="https://github.com/wufulin/Karto" target="_blank" rel="noopener"><svg><use href="#git"/></svg><span data-other="View Karto on GitHub">查看 Karto</span> <svg><use href="#arrow"/></svg></a>
         </section>
         <section data-page="about" hidden>
           <p class="byline">
-            <a href="https://x.com/SoIBuiltIt" target="_blank" rel="noopener me" aria-label="在 X 上查看 @SoIBuiltIt">@SoIBuiltIt</a>
-            · <a href="https://github.com/wufulin" target="_blank" rel="noopener me" aria-label="在 GitHub 上查看 Wu Fulin">GitHub</a>
-            · <a href="mailto:wufulinit@gmail.com">给我写信</a>
+            <a href="https://x.com/SoIBuiltIt" target="_blank" rel="noopener me" aria-label="在 X 上查看 @SoIBuiltIt" data-other-aria-label="@SoIBuiltIt on X">@SoIBuiltIt</a>
+            · <a href="https://github.com/wufulin" target="_blank" rel="noopener me" aria-label="在 GitHub 上查看 Wu Fulin" data-other-aria-label="Wu Fulin on GitHub">GitHub</a>
+            · <a href="mailto:wufulinit@gmail.com" data-other="Email me">给我写信</a>
           </p>
-          <div class="bio" lang="en">
-            <p>AI Superbuilder. Lifelong geek. <span>Endlessly curious.</span><br>
-              I build full-stack apps, <span>AI agents and infrastructure.</span><br>
-              Co-founder of <a href="https://acky.dev/" target="_blank" rel="noopener">arcky</a>, a 3rd-gen ADE.</p>
-            <a class="motto" href="#works" title="查看全部作品"><span>I turn <em>“what if?”</em> into things you can try.</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <div class="bio">
+            <p><span data-other="AI Superbuilder. Lifelong geek. ">AI 超级开发者，终身极客，</span><span data-other="Endlessly curious.">永远好奇。</span><br>
+              <span data-other="I build full-stack apps, ">做全栈应用、</span><span data-other="AI agents and infrastructure.">AI 智能体和基础设施。</span><br>
+              <span data-other="Co-founder of ">第三代 ADE </span><a href="https://acky.dev/" target="_blank" rel="noopener">arcky</a><span data-other=", a 3rd-gen ADE."> 的联合创始人。</span></p>
+            <a class="motto" href="#works" title="查看全部作品" data-other-title="See all projects"><span><span data-other="I turn ">我把</span><em data-other="“what if?”">「如果能这样呢？」</em><span data-other=" into things you can try.">做成了这些作品。</span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </section>
       </div>
       <div class="pager" hidden>
-        <a href="#works"><svg><use href="#grid"/></svg>全部作品</a>
-        <div class="tools"><a class="round" aria-label="上一个作品" id="prev"><svg><use href="#arrow"/></svg></a>
-        <a class="round" aria-label="下一个作品" id="next"><svg><use href="#arrow"/></svg></a></div>
+        <a href="#works"><svg><use href="#grid"/></svg><span data-other="All projects">全部作品</span></a>
+        <div class="tools"><a class="round" aria-label="上一个作品" data-other-aria-label="Previous project" id="prev"><svg><use href="#arrow"/></svg></a>
+        <a class="round" aria-label="下一个作品" data-other-aria-label="Next project" id="next"><svg><use href="#arrow"/></svg></a></div>
       </div>
     </div>
   </dialog>
   <noscript>
     <article>
-      <h1>Franklin 的工作室</h1>
-      <p><a href="https://github.com/wufulin/Flyn">Flyn</a> · 在 Mac 上并排查看多台手机。</p>
-      <p>esp32-iphone · 用 ESP32 探索 iPhone 自动化。</p>
-      <p><a href="https://github.com/wufulin/Karto">Karto</a> · 四端本地打包与存档。</p>
-      <a href="/blog/">进入博客</a> · <a href="/about/">关于我</a>
+      <h1 data-other="Franklin’s Studio">Franklin 的工作室</h1>
+      <p><a href="https://github.com/wufulin/Flyn">Flyn</a> · <span data-other="Compare phones side by side on a Mac.">在 Mac 上并排查看多台手机。</span></p>
+      <p data-other="esp32-iphone · Explore iPhone automation with an ESP32.">esp32-iphone · 用 ESP32 探索 iPhone 自动化。</p>
+      <p><a href="https://github.com/wufulin/Karto">Karto</a> · <span data-other="Package apps and manage saves across four platforms.">四端本地打包与存档。</span></p>
+      <a href="/blog/" data-other-href="/en/blog/" data-other="Blog">进入博客</a> · <a href="/about/" data-other-href="/en/about/" data-other="About me">关于我</a>
+      · <a class="language" href="/en/" lang="en" hreflang="en" aria-label="English" title="English">EN</a>
     </article>
   </noscript>
 </body>

@@ -30,7 +30,7 @@ npm ci
 npm run server
 ```
 
-访问 http://localhost:4000
+访问 http://localhost:4000 可切换工作室语言，中文浏览器首次进入时显示简体中文，其他浏览器显示英语。用 [/en/](https://wufulin.github.io/en/) 分享英文版，用 [/?lang=zh](https://wufulin.github.io/?lang=zh) 分享中文版。两种链接都可以加上 `#flyn`、`#esp32-iphone`、`#karto` 或 `#about`。
 
 ### 构建静态网站
 

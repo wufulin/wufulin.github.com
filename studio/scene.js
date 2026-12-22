@@ -225,16 +225,9 @@ export async function studio(canvas, context, controls) {
     dragged = contacts.size > 1;
     if (contacts.size === 2) pinch = distance();
   });
-  const captions = {
-    cat: '摸摸小猫',
-    about: '认识 Franklin',
-    light: '切换灯光',
-    notes: '阅读博客',
-    sound: '播放或暂停音乐',
-  };
   function highlight(id) {
     canvas.style.cursor = id ? 'pointer' : 'grab';
-    controls.hint(captions[id]);
+    controls.hint(id);
     for (const { el } of pins) el.classList.toggle('hovered', el.dataset.pin === id);
   }
   on(canvas, 'pointermove', (event) => {

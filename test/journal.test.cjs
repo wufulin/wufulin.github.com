@@ -55,6 +55,13 @@ test('index pages have reciprocal language links and both TypeScript spellings f
     for (const dir of ['categories/', 'tags/', 'archives/', 'about/', 'links/', 'timeline/']) {
       const doc = page(prefix + dir);
       assert.equal(doc.querySelector('.language').href, origin + (prefix ? '' : 'en/') + dir);
+      const studio = origin + (prefix ? 'en/' : '?lang=zh');
+      for (const selector of ['.brand', '.mast nav a', '.signature']) {
+        assert.equal(doc.querySelector(selector).href, studio);
+      }
+      assert.equal(doc.querySelector('.mast nav a:nth-child(2)').href, studio + '#works');
+      if (dir === 'about/') assert.equal(doc.querySelector('main a[href$="#works"]').href, studio + '#works');
+      if (dir === 'timeline/') assert.ok([...doc.querySelectorAll('main a')].some(a => a.href === studio));
       for (const a of doc.querySelectorAll('main a[href^="/"]')) {
         const file = decodeURIComponent(new URL(a.href).pathname);
         assert.ok(statSync(join('public', file, file.endsWith('/') ? 'index.html' : '')).size, file);
@@ -127,6 +134,9 @@ test('layout, saved stories and language switching preserve a selection, includi
   window.location.hash = '#saved';
   await changed;
   assert.equal(get('.language').href, origin + 'en/blog/#saved');
+  get('.language').addEventListener('click', event => event.preventDefault());
+  get('.language').click();
+  assert.equal(window.localStorage.getItem('franklin:language'), 'en');
   assert.equal(window.document.querySelectorAll('.card:not([hidden])').length, 1);
   get('.card:not([hidden]) .star').click();
   assert.equal(get('.empty').hidden, false);
