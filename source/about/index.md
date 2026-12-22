@@ -6,7 +6,7 @@ type: about
 
 ## 你好，我是 Franklin
 
-我叫 Wu Fulin，住在广州，是 AI 开发者，也是 [arcky](https://acky.dev/) 的联合创始人。
+我叫 Wu Fulin，是住在广州的全栈工程师，也是 [arcky](https://acky.dev/) 的联合创始人。我有 14 年以上研发经验，现在专注于 AI Agent 和 AI 基础设施。
 
 我喜欢问「如果能这样呢？」，然后做出来给你试。
 
