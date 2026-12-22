@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#201b2b">
+  <title>Franklin 的工作室 · Wu Fulin</title>
+  <meta name="description" content="我是 Franklin，来自广州的 AI 开发者。来我的 3D 工作室，试试 Flyn、esp32-iphone 和 Karto，读读我的开发笔记。">
+  <link rel="canonical" href="https://wufulin.github.io/">
+  <meta property="og:image" content="https://wufulin.github.io/studio/cover.webp">
+  <link rel="icon" href="/studio/mark.svg">
+  <link rel="alternate" type="application/atom+xml" title="Franklin爱家" href="/atom.xml">
+  <link rel="preload" href="/studio/outfit.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/studio/studio.css">
+  <script src="/studio/main.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="tiles" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/></symbol>
+    <symbol id="focus" viewBox="0 0 24 24"><rect x="3" y="4" width="10" height="16" rx="2"/><path d="M17 5h4v5h-4zm0 9h4v5h-4z"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 4v15c3 0 7 0 10 2 3-2 7-2 10-2V4c-3 0-7 0-10 2Zm0 0v15"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3.8 21a8.2 6.3 0 1 1 16.4 0"/></symbol>
+    <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.8-.25.8-.56v-2.17c-3.24.7-3.92-1.38-3.92-1.38-.52-1.35-1.29-1.7-1.29-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.11-.75.41-1.27.74-1.56-2.59-.3-5.31-1.29-5.31-5.75 0-1.28.45-2.31 1.2-3.13-.12-.3-.52-1.48.12-3.08 0 0 .98-.32 3.2 1.19a11.3 11.3 0 0 1 5.83 0c2.23-1.51 3.2-1.19 3.2-1.19.64 1.6.24 2.78.12 3.08a4.5 4.5 0 0 1 1.2 3.13c0 4.47-2.72 5.45-5.32 5.74.42.37.8 1.08.8 2.17v3.18c0 .32.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3a9.1 9.1 0 1 0 10.8 11Z"/><path d="M18 3v5m-2.5-2.5h5"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5.8-7.5 12-7.5 12S4.5 15.8 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="mouse" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="6.5"/><path d="M12 6v4"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3.5 11a8.6 8.6 0 1 1 2 7M3.5 5.5V11H9"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M8 4v5H3m18 0h-5V4m0 16v-5h5M3 15h5v5"/></symbol>
+    <symbol id="plane" viewBox="0 0 24 24"><path d="m2 10 20-8-8 20-3-9-9-3Zm9 3L22 2"/></symbol>
+    <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9Z"/></symbol>
+    <symbol id="game" viewBox="0 0 24 24"><path d="M9 6h6c3 0 5 1 6 6l1 5c.4 3-2.2 4-4 2l-3-3H9l-3 3c-1.8 2-4.5 1-4-2l1-5c1-5 3-6 6-6Z"/><path d="M8 9v4m-2-2h4m5 1h.1m2.9-2h.1"/></symbol>
+  </svg>
+  <img id="dusk" hidden alt="" src="/studio/dusk.webp">
+  <img id="night" hidden alt="" fetchpriority="low" src="/studio/night.webp">
+  <main aria-label="Franklin 的互动工作室">
+    <h1 class="sr-only">Franklin 的工作室 · Wu Fulin</h1>
+    <canvas aria-label="3D 工作室。用方向键环顾，加减号缩放，Esc 复位。也可通过作品菜单浏览。" tabindex="0"></canvas>
+    <header>
+      <a href="#" class="brand" aria-label="Franklin，回到工作室"><img src="/studio/mark.svg" alt="">Franklin<span>.</span></a>
+      <nav class="glass" aria-label="主导航">
+        <a href="#" aria-current="page"><svg><use href="#home"/></svg>工作室</a>
+        <a href="#works"><svg><use href="#grid"/></svg>作品</a>
+        <a id="blog" href="/blog/"><svg><use href="#book"/></svg>博客</a>
+        <a href="#about"><svg><use href="#user"/></svg>关于</a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="glass round" id="sound" aria-label="播放音乐" title="播放音乐" aria-pressed="false" hidden>
+          <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <button type="button" class="glass round" id="time" aria-label="切换到夜晚" title="切换到夜晚"><svg><use href="#moon"/></svg></button>
+        <a href="https://github.com/wufulin" class="glass round" target="_blank" rel="noopener" aria-label="GitHub 主页" title="GitHub"><svg><use href="#git"/></svg></a>
+      </div>
+    </header>
+    <div class="pins" aria-label="精选作品" role="group">
+      <a href="#flyn" data-pin="flyn" data-anchor="0 2.65 0.12"><span>Flyn<svg><use href="#arrow"/></svg></span></a>
+      <a href="#esp32-iphone" data-pin="esp32-iphone" data-anchor="0 1.4 0"><span>esp32-iphone<svg><use href="#arrow"/></svg></span></a>
+      <a href="#karto" data-pin="karto" data-anchor="0 1.46 0.3"><span>Karto<svg><use href="#arrow"/></svg></span></a>
+    </div>
+    <footer>
+      <div class="location"><svg><use href="#pin"/></svg>广州 <span></span><time></time></div>
+      <div class="hint scene-only"><svg><use href="#mouse"/></svg><span>拖动环顾 · 滚轮缩放 · 点击探索</span><span>滑动环顾 · 双指缩放</span></div>
+      <div class="tools">
+        <button type="button" class="glass round scene-only" id="reset-view" aria-label="恢复全景" title="恢复全景 (Esc)"><svg><use href="#reset"/></svg></button>
+        <button type="button" class="glass round" id="fullscreen" aria-label="进入全屏" title="进入全屏" hidden><svg><use href="#expand"/></svg></button>
+      </div>
+    </footer>
+    <div class="reaction" role="status"></div>
+  </main>
+
+  <dialog aria-labelledby="panel-title">
+    <div class="sheet">
+      <div class="sheet-head">
+        <span class="eyebrow"></span>
+        <button type="button" class="round" id="close-sheet" aria-label="回到工作室" autofocus><svg><use href="#close"/></svg></button>
+      </div>
+      <div class="sheet-content">
+        <h1 id="panel-title"></h1>
+        <section data-page="works" hidden>
+          <a class="work" href="#flyn"><i class="symbol"><svg><use href="#plane"/></svg></i><span><b>Flyn</b>一台 Mac，多个手机窗口</span><svg><use href="#arrow"/></svg></a>
+          <a class="work" href="#esp32-iphone"><i class="symbol"><svg><use href="#chip"/></svg></i><span><b>esp32-iphone</b>用一块小板操作 iPhone</span><svg><use href="#arrow"/></svg></a>
+          <a class="work" href="#karto"><i class="symbol"><svg><use href="#game"/></svg></i><span><b>Karto</b>四个平台，本地打包与存档</span><svg><use href="#arrow"/></svg></a>
+        </section>
+        <section data-page="flyn" hidden>
+          <h2>翎幕 · Mac 上的多手机工作台</h2>
+          <p>调试同一个界面时，我想把 iPhone 和 Android 的画面并排放在桌上。发现差异，就放大那两台仔细对照。</p>
+          <div class="flyn-demo">
+            <img alt="平铺的四台手机，右侧是 Flyn 控制台" data-src="/studio/flyn-tile.webp">
+            <img hidden alt="聚焦前两台手机，旁边保留四台小窗" data-src="/studio/flyn-focus.webp">
+            <img hidden alt="总览中的十二个设备位置" data-src="/studio/flyn-overview.webp">
+          </div>
+          <div id="layouts" role="group" aria-label="切换原型预览">
+            <button aria-pressed="true"><svg><use href="#tiles"/></svg>平铺<span>四台并排对照</span></button>
+            <button aria-pressed="false"><svg><use href="#focus"/></svg>聚焦<span>放大两台主设备</span></button>
+            <button aria-pressed="false"><svg><use href="#grid"/></svg>总览<span>一次查看十二个位置</span></button>
+          </div>
+          <small>点击切换 Flyn 原型截图</small>
+          <a class="primary" href="https://github.com/wufulin/Flyn" target="_blank" rel="noopener"><svg><use href="#git"/></svg>查看 Flyn <svg><use href="#arrow"/></svg></a>
+        </section>
+        <section data-page="esp32-iphone" hidden>
+          <h2>Mac 看画面，小板管点击</h2>
+          <p>Mac 接收 iPhone 的投屏，ESP32-S3 像蓝牙鼠标一样把点击送回手机。这样，手机上就不用额外安装控制应用。</p>
+          <div class="demo esp-demo">
+            <div class="pad" role="group" aria-label="模拟点按区域"></div>
+            <div class="signal" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="receiver"><i hidden></i></div>
+          </div>
+          <small id="touch-status" aria-live="polite">点一下左侧九宫格，看看手机上的落点</small>
+          <p class="note">浏览器内模拟，不连接真实设备。源码暂未公开。</p>
+        </section>
+        <section data-page="karto" hidden>
+          <h2>自己的程序和存档，带到不同设备</h2>
+          <p>Karto 把自有主机上合法提取的程序整理到本地，按目标平台打包，集中管理存档。开源、非商业，不提供游戏或密钥。</p>
+          <div class="demo karto-demo"><div class="cartridge"><svg><use href="#game"/></svg></div><output id="format">macOS<br><b>.app</b></output></div>
+          <div class="options" id="systems" role="group" aria-label="目标平台">
+            <button aria-pressed="true">macOS</button><button aria-pressed="false">iOS</button>
+            <button aria-pressed="false">Android</button><button aria-pressed="false">Windows</button>
+          </div>
+          <small>选择平台预览打包格式</small>
+          <a class="primary" href="https://github.com/wufulin/Karto" target="_blank" rel="noopener"><svg><use href="#git"/></svg>查看 Karto <svg><use href="#arrow"/></svg></a>
+        </section>
+        <section data-page="about" hidden>
+          <h2>Wu Fulin · AI 开发者，极客</h2>
+          <p>我住在广州，喜欢把「如果能这样呢？」做成可以上手试的东西。从全栈开发、物联网到 AI Agent 和基础设施，我一直在琢磨怎么让软硬件更好地配合。</p>
+          <details open><summary>最近在做什么？</summary><p>我的桌上经常摆着好几台手机。<a href="#flyn">Flyn</a> 负责把画面排好，<a href="#esp32-iphone">esp32-iphone</a> 探索怎样让一块小板代我动手。</p></details>
+          <details><summary>还有别的兴趣吗？</summary><p>我也喜欢折腾游戏设备。想让自己的程序和存档跟着设备走，就有了 <a href="#karto">Karto</a>。其他折腾过程写在<a href="/blog/">博客</a>里。</p></details>
+          <a class="primary" href="mailto:wufulinit@gmail.com">给我写信 <svg><use href="#arrow"/></svg></a>
+        </section>
+      </div>
+      <div class="pager" hidden>
+        <a href="#works"><svg><use href="#grid"/></svg>全部作品</a>
+        <div class="tools"><a class="round" aria-label="上一个作品" id="prev"><svg><use href="#arrow"/></svg></a>
+        <a class="round" aria-label="下一个作品" id="next"><svg><use href="#arrow"/></svg></a></div>
+      </div>
+    </div>
+  </dialog>
+  <noscript>
+    <article>
+      <h1>Franklin 的工作室</h1>
+      <p><a href="https://github.com/wufulin/Flyn">Flyn</a> · 在 Mac 上并排查看多台手机。</p>
+      <p>esp32-iphone · 用 ESP32 探索 iPhone 自动化。</p>
+      <p><a href="https://github.com/wufulin/Karto">Karto</a> · 四端本地打包与存档。</p>
+      <a href="/blog/">进入博客</a> · <a href="/about/">关于我</a>
+    </article>
+  </noscript>
+</body>
+</html>

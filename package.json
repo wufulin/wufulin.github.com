@@ -10,7 +10,7 @@
     "build": "hexo clean && hexo generate",
     "deploy": "hexo clean && hexo generate && hexo deploy",
     "server": "hexo clean && hexo generate && hexo server",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test test/*.test.cjs"
   },
   "keywords": [],
   "author": "",
@@ -20,9 +20,10 @@
     "version": "8.1.1"
   },
   "dependencies": {
+    "@fontsource-variable/outfit": "5.3.1",
+    "esbuild": "0.28.2",
     "hexo": "^8.0.0",
     "hexo-deployer-git": "^4.0.0",
-    "strip-ansi": "^6.0.1",
     "hexo-generator-archive": "^2.0.0",
     "hexo-generator-category": "^2.0.0",
     "hexo-generator-feed": "^3.0.0",
@@ -36,6 +37,11 @@
     "hexo-renderer-pug": "^3.0.0",
     "hexo-renderer-stylus": "^3.0.1",
     "hexo-server": "^3.0.0",
-    "hexo-wordcount": "^6.0.1"
+    "hexo-wordcount": "^6.0.1",
+    "strip-ansi": "^6.0.1",
+    "three": "0.181.2"
+  },
+  "devDependencies": {
+    "jsdom": "25.0.1"
   }
 }
