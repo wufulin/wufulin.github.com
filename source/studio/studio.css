@@ -19,7 +19,7 @@
 [hidden], .symbols { display: none !important }
 a,button { -webkit-tap-highlight-color: transparent; font: inherit; color: inherit; text-decoration: none; cursor: pointer }
 button { background: none; border: 0; padding: 0 }
-a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #ffb55f; outline-offset: 3px }
+a:focus-visible, button:focus-visible { outline: 3px solid #ffb55f; outline-offset: 3px }
 svg { width: 1.24em; height: 1.24em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
 main { position: fixed; inset: 0; isolation: isolate; background: #272135 url('/studio/cover.webp') center / cover no-repeat; user-select: none }
 canvas { display: block; width: 100%; height: 100%; touch-action: none; opacity: 0; cursor: grab; transition: opacity .5s }
@@ -134,9 +134,15 @@ small { display: block; text-align: center; margin: 10px 0; color: #756861; font
 .symbol { width: 47px; height: 47px; border-radius: 15px; justify-content: center; font-size: 21px; background: #d8e4ff; color: #3d46ae }
 .work:nth-child(2) .symbol { background: #cceade; color: #116657 }
 .work:nth-child(3) .symbol { background: #ffd8ba; color: #a6452f }
-details { font-size: 14px; padding: 11px 0; border-top: 1px solid #e6dbce }
-details p { margin-bottom: 2px }
-summary { cursor: pointer; font-weight: 600 }
+.byline { display: flex; align-items: center; gap: 10px; margin: -5px 0 18px }
+.byline a { font-weight: 540; text-decoration: none }
+.byline a:hover { text-decoration: underline }
+.bio p { font-size: clamp(15px, 4.6vw, 16px); line-height: 1.6; color: var(--ink); margin-bottom: 14px }
+.bio p span { white-space: nowrap }
+.motto { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 19px; font-weight: 570; line-height: 1.35; letter-spacing: -.02em; text-wrap: balance }
+.motto em { font-style: normal; white-space: nowrap; background: linear-gradient(transparent 65%, #ffce96 65% 92%, transparent 92%) }
+.motto svg { width: 20px; transition: transform .2s }
+.motto:is(:hover,:focus-visible) svg { transform: translateX(4px) }
 .note { background: #f5ecdf; font-size: 13px; line-height: 1.65; border-radius: 12px; padding: 10px 14px }
 .demo { overflow: hidden; gap: 12px; height: 179px; justify-content: center; border-radius: 18px; margin-top: 18px }
 .options { padding: 4px; border-radius: 13px; background: #ede6dd; margin-top: 13px }
