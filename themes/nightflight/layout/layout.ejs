@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="<%= page.lang %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#152544">
+  <title><%= journalTitle(page) %> · Franklin<%= page.__index ? '' : t(' 的夜航手记', '’s Night Flight') %></title>
+  <meta name="description" content="<%= en ? page.title || 'Night Flight, a journal about engineering, AI and life in Guangzhou by Franklin.' : page.description || page.title || 'Franklin 的夜航手记。在广州写代码，造东西，记录 AI、开发和日常生活。' %>">
+  <link rel="canonical" href="<%= full_url_for(path.replace(/index\.html$/, '')) %>">
+  <link rel="alternate" hreflang="zh-CN" href="<%= full_url_for(original) %>">
+  <link rel="alternate" hreflang="en" href="<%= full_url_for('en/' + original) %>">
+  <meta property="og:image" content="<%= full_url_for('journal/flight.webp') %>">
+  <link rel="icon" href="/studio/mark.svg">
+  <link rel="alternate" type="application/atom+xml" title="<%= t('Franklin爱家', 'Franklin · Chinese feed') %>" href="/atom.xml">
+  <link rel="preload" href="/studio/outfit.woff2" as="font" type="font/woff2" crossorigin>
+  <% if (page.__index) { %>
+    <link rel="preload" href="/journal/<%= en ? 'caveat.woff2' : 'masthead.ttf' %>" as="font" type="font/<%= t('ttf','woff2') %>" crossorigin>
+    <link rel="preload" href="/journal/flight.webp" as="image">
+  <% } %>
+  <script>
+    try {
+      if (localStorage.getItem('journal:theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/journal/journal.css">
+  <% if (!page.__index) { %><link rel="stylesheet" href="/journal/reader.css"><% } %>
+  <script src="/journal/journal.js" defer></script>
+  <% if (is_post()) { %><script src="/journal/reader.js" defer></script><% } %>
+</head>
+<body id="top">
+  <%- partial('parts/icons') %>
+  <a class="skip" href="#main"><%= t('跳到正文','Skip to content') %></a>
+  <header class="sky <%= page.__index ? 'panorama' : 'strip' %>">
+    <div class="mast">
+      <a href="/" class="brand" aria-label="<%= t('Franklin 的工作室','Franklin’s studio') %>"><img src="/studio/mark.svg" alt=""><span>Franklin<b>.</b></span></a>
+      <nav class="glass" aria-label="<%= t('主导航','Main navigation') %>">
+        <% for (const [href, symbol, name] of [
+          ['/', 'home', t('工作室','Studio')], ['/#works','grid',t('作品','Work')],
+          [local('blog/'),'book',t('博客','Blog')], [local('about/'),'user',t('关于','About')]
+        ]) { %>
+          <a href="<%= href %>" aria-label="<%= name %>" <%- symbol === (page.type === 'about' ? 'user' : 'book') ? 'aria-current="page"' : '' %>><%- icon(symbol) %><span><%= name %></span></a>
+        <% } %>
+      </nav>
+      <div class="tools">
+        <button hidden class="glass" id="search" title="<%= t('搜索文章','Search') %> (⌘/Ctrl K)" aria-label="<%= t('搜索文章','Search articles') %>"><%- icon('search') %><kbd>⌘ K</kbd></button>
+        <button hidden class="glass" id="theme" aria-label="<%= t('切换夜间阅读','Toggle night reading') %>"><%- icon('moon') %><%- icon('sun') %></button>
+        <a class="glass language" href="<%= url_for((en ? '' : 'en/') + original) %>" lang="<%= t('en','zh-CN') %>" aria-label="<%= t('English','简体中文') %>" title="<%= t('English','简体中文') %>"><%= t('EN','中') %></a>
+      </div>
+    </div>
+    <% if (page.__index) { %><%- partial('parts/hero') %><% } %>
+  </header>
+  <main id="main" class="wrap"><%- body %></main>
+  <footer class="wrap">
+    <a class="signature" href="/"><img src="/studio/mark.svg" alt="">© <%= date(new Date(), 'YYYY') %> Franklin</a>
+    <nav aria-label="<%= t('页脚','Footer') %>">
+      <a href="<%= local('timeline/') %>"><%= t('时间线','Timeline') %></a>
+      <a href="<%= local('links/') %>"><%= t('友链','Friends') %></a>
+      <a href="https://github.com/wufulin">GitHub</a>
+      <a href="/atom.xml"><%- icon('rss') %> RSS<%= t('', ' (ZH)') %></a>
+    </nav>
+    <a class="up" href="#top"><%- icon('plane') %> <%= t('回到顶部','Back to top') %></a>
+  </footer>
+  <dialog id="finder" aria-label="<%= t('全文搜索','Full-text search') %>">
+    <div class="query">
+      <%- icon('search') %>
+      <input type="text" inputmode="search" enterkeyhint="search" aria-label="<%= t('搜索标题、正文和标签','Search titles, text and tags') %>" placeholder="<%= t('搜索标题、正文和标签','Search titles, text and tags') %>…" autofocus>
+      <button data-dismiss aria-label="<%= t('关闭搜索','Close search') %>"><%- icon('close') %></button>
+    </div>
+    <p role="status"></p>
+    <div class="matches"></div>
+  </dialog>
+  <div role="status" class="toast"></div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<div class="cards">
+  <% const articles = page.tag ? journalTags(page.tag).posts : page.posts.toArray();
+     articles.forEach((post, i) => { %>
+    <article class="card">
+      <a href="<%= local(post.path) %>" class="cover" tabindex="-1" aria-hidden="true"><%- partial('cover', { slug: post.slug, eager: i < 3 }) %></a>
+      <%- partial('star', { post }) %>
+      <div class="caption">
+        <%- partial('meta', { post }) %>
+        <h2><a href="<%= local(post.path) %>"><%= storyTitle(post) %></a></h2>
+      </div>
+    </article>
+  <% }) %>
+</div>
+<% if (page.total > 1) { %>
+  <nav class="pagination" aria-label="<%= t('翻页','Pages') %>"><%- paginator({prev_text:t('上一页','Previous'), next_text:t('下一页','Next')}) %></nav>
+<% } %>

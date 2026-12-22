@@ -4,30 +4,15 @@ date: 2025-01-22 12:00:00
 type: links
 ---
 
-## 友情链接
+如果你也在写技术和生活，欢迎[给我写信](mailto:wufulinit@gmail.com)，聊聊你的博客。
 
-欢迎交换友链！
+## 交换友链
 
-## 申请条件
-
-1. 网站内容健康积极
-2. 能够正常访问
-3. 原创内容为主
-4. 博客/技术类网站优先
+欢迎可以正常访问、内容健康、以原创为主的个人网站。来信时请附上网站名称、链接、头像和一句简介。
 
 ## 本站信息
 
-```yaml
-name: Franklin爱家
-link: https://wufulin.github.io
-avatar: /img/avatar.png
-descr: 记录技术学习与生活点滴
-```
-
-## 友情链接列表
-
-<div class="flink-list">
-
-目前还没有友链，欢迎申请！
-
-</div>
+- 名称：Franklin 的夜航手记
+- 链接：[wufulin.github.io/blog/](https://wufulin.github.io/blog/)
+- 头像：[工作室小机器人](/studio/mark.svg)
+- 简介：写代码，造东西，偶尔抬头看星星。

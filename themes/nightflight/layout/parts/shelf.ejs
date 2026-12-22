@@ -1,0 +1,21 @@
+<% const current = page.category ? 'categories' : page.tag ? 'tags' : page.archive ? 'archives' : page.type || 'blog'; %>
+<div class="shelf">
+  <nav aria-label="<%= t('文章索引','Browse articles') %>">
+    <% for (const [key,symbol,name] of [
+      ['blog','book',t('全部文章','All')], ['categories','folder',t('分类','Topics')],
+      ['tags','tag',t('标签','Tags')], ['archives','archive',t('归档','Archive')]
+    ]) { %>
+      <a href="<%= local(key + '/') %>" <%- current === key ? 'aria-current="page"' : '' %>><%- icon(symbol) %><%= name %><% if (key === 'blog') { %><small><%= site.posts.length %></small><% } %></a>
+    <% } %>
+    <a hidden id="saved" href="<%= local('blog/') %>#saved"><%- icon('star') %><%= t('收藏','Saved') %></a>
+  </nav>
+  <% if (page.__index) { %>
+    <div class="sort">
+      <button hidden id="shuffle" title="<%= t('随便读读','Surprise me') %>" aria-label="<%= t('随便读读','Surprise me') %>"><%- icon('shuffle') %><span><%= t('随便读读','Surprise me') %></span></button>
+      <div class="views" role="group" aria-label="<%= t('选择文章布局','Choose layout') %>" hidden>
+        <button data-view="grid" aria-label="<%= t('封面视图','Grid view') %>" title="<%= t('封面视图','Grid view') %>" aria-pressed="true"><%- icon('grid') %></button>
+        <button data-view="list" aria-label="<%= t('列表视图','List view') %>" title="<%= t('列表视图','List view') %>" aria-pressed="false"><%- icon('list') %></button>
+      </div>
+    </div>
+  <% } %>
+</div>

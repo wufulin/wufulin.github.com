@@ -1,0 +1,55 @@
+<%
+  const heading = page.content.match(/^<h1 id="([^"]+)">.*?<\/h1>/);
+  const firstTitle = heading && strip_html(heading[0]);
+  const originalTitle = page.originalTitle || page.title;
+  const repeat = firstTitle && firstTitle.startsWith(originalTitle);
+  const text = repeat ? page.content.slice(heading[0].length) : page.content;
+%>
+<article class="story">
+  <div class="progress" aria-hidden="true"></div>
+  <a class="back" href="<%= local('blog/') %>"><%- icon('arrow') %> <%= t('夜航手记','Night Flight') %></a>
+  <header class="lead">
+    <div>
+      <%- partial('parts/meta', {post: page}) %>
+      <h1 <% if (repeat) { %>id="<%= heading[1] %>"<% } %>><%= page.title %></h1>
+      <div class="chips"><% page.tags.each(tag => { %><a href="<%= local(tag.path) %>"># <%= label(tag.name) %></a><% }) %></div>
+    </div>
+    <%- partial('parts/cover', { slug: page.slug, eager: true }) %>
+  </header>
+  <% const contents = toc(text, { min_depth: 2, max_depth: 3, list_number: false }); %>
+  <div class="reading">
+    <aside aria-label="<%= t('阅读工具','Reading controls') %>">
+      <div class="reading-tools">
+        <div class="sizes" hidden>
+          <button id="smaller" aria-label="<%= t('缩小字号','Decrease text size') %>" title="<%= t('缩小字号','Decrease text size') %>">A−</button>
+          <button id="larger" aria-label="<%= t('放大字号','Increase text size') %>" title="<%= t('放大字号','Increase text size') %>">A+</button>
+        </div>
+        <%- partial('parts/star', { post: page }) %>
+        <button hidden id="link" aria-label="<%= t('复制文章链接','Copy article link') %>" title="<%= t('复制文章链接','Copy article link') %>"><%- icon('copy') %></button>
+        <a href="#top" aria-label="<%= t('回到顶部','Back to top') %>" title="<%= t('回到顶部','Back to top') %>"><%- icon('plane') %></a>
+      </div>
+      <% if (contents) { %>
+        <details class="outline"><summary><%= t('文章目录','Contents') %></summary><nav lang="zh-CN" aria-label="文章目录"><%- contents %></nav></details>
+      <% } %>
+    </aside>
+    <div class="manuscript">
+      <% if (en && page.guide) { %>
+        <section class="guide">
+          <h2><%- icon('plane') %> Reading guide</h2>
+          <%- page.guide %>
+          <a href="#original">Read the original in Chinese <%- icon('arrow') %></a>
+        </section>
+      <% } %>
+      <div class="prose" lang="zh-CN" id="original">
+        <% if (en) { %><h2><%= originalTitle %></h2><% } %>
+        <% if (repeat && firstTitle !== originalTitle) { %><p class="credit">原题《<%= firstTitle %>》</p><% } %>
+        <%- text %>
+      </div>
+    </div>
+  </div>
+  <nav class="turn" aria-label="<%= t('相邻文章','More stories') %>">
+    <% if (page.prev) { %><a href="<%= local(page.prev.path) %>"><span><%= t('上一篇','Newer') %></span><%= storyTitle(page.prev) %></a><% } %>
+    <% if (page.next) { %><a class="next" href="<%= local(page.next.path) %>"><span><%= t('下一篇','Older') %></span><%= storyTitle(page.next) %></a><% } %>
+  </nav>
+</article>
+<dialog id="viewer" aria-label="<%= t('查看大图','Image viewer') %>"><button data-dismiss aria-label="<%= t('关闭大图','Close image') %>"><%- icon('close') %></button><img alt=""></dialog>

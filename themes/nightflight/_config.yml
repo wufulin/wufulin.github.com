@@ -1,0 +1,44 @@
+# 插画按从左到右、从上到下的顺序编号，每张图含四幅。
+covers:
+  xhs-internal-api-chrome-cdp: 1
+  '30': 2
+  ai-agent: 3
+  github-skills: 4
+  nanoclaw: 5
+  litellm-go-code-analysis: 6
+  oh-my-opencode-complete-guide: 7
+  moltbot-memory-mechanism: 8
+  claude-code-complete-guide: 9
+  moltbot-tutorial: 10
+  about: 11
+  links: 10
+  timeline: 12
+
+english:
+  博客: Journal
+  技术实践: Field notes
+  技术教程: Guides
+  技术分享: Engineering
+  人物故事: People
+  技术深度: Deep dives
+  小红书: Xiaohongshu
+  爬虫: Web scraping
+  海来阿木：离异又丧女，30岁终于登上春晚: Hailai Amu
+  记忆系统深度解析: Memory systems
+  代码分析: Code analysis
+  开源项目: Open source
+  AI 编程: AI coding
+  开发工具: Developer tools
+  多代理协作: Multi-agent systems
+  记忆机制: Memory
+  架构设计: Architecture
+  长期记忆: Long-term memory
+  效率提升: Productivity
+  AI助手: AI assistants
+  自动化: Automation
+  关于我: About me
+  时间线: Timeline
+  友情链接: Friends
+  分类: Categories
+  标签: Tags
+  typescript: TypeScript
