@@ -1,6 +1,6 @@
 # Franklin爱家个人博客
 
-基于 Hexo + Butterfly 主题的 GitHub Pages 个人博客。
+首页是 Franklin 的 3D 工作室，展示 Flyn、esp32-iphone 和 Karto。原有 Hexo + Butterfly 文章列表位于 `/blog/`，文章永久链接保持不变。详见[架构与验证](docs/architecture.md)。
 
 ## 技术栈
 
@@ -24,7 +24,8 @@
 ### 安装依赖
 
 ```bash
-npm install
+git submodule update --init --recursive
+npm ci
 ```
 
 ### 启动本地服务器
@@ -39,6 +40,7 @@ npm run server
 
 ```bash
 npm run build
+npm test
 ```
 
 ## 部署
@@ -51,7 +53,7 @@ npm run deploy
 
 ### GitHub Actions 自动部署
 
-推送到 main 分支后，GitHub Actions 会自动构建并部署到 GitHub Pages。
+以 main 为目标的 PR 会自动构建并运行测试。推送到 main 分支后，GitHub Actions 会自动构建并部署到 GitHub Pages。
 
 ## 后续配置
 
@@ -63,7 +65,11 @@ npm run deploy
 ## 项目结构
 
 ```
-├── source/                    # 博客源文件
+├── studio/                    # 3D 场景、交互和演示
+├── scripts/studio.js          # Hexo 构建入口
+├── source/                    # 页面和博客源文件
+│   ├── index.html             # 工作室首页
+│   ├── studio/                # 样式与静态素材
 │   ├── _posts/               # Markdown 文章
 │   ├── about/                # 关于我页面
 │   ├── links/                # 友情链接页面
