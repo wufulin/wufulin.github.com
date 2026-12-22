@@ -2,7 +2,7 @@
 
 ## December 2026
 
-I brought the view from my window in Guangzhou into my [studio](/). Three projects sit on the desk. A paper plane outside the window takes you to [Night Flight](/en/blog/).
+I brought the view from my window in Guangzhou into my [studio](/en/). Three projects sit on the desk. A paper plane outside the window takes you to [Night Flight](/en/blog/).
 
 ## January 2026
 

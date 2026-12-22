@@ -6,4 +6,4 @@ I’m Wu Fulin, a full-stack engineer in Guangzhou and co-founder of [arcky](htt
 
 I turn “what if?” into things you can try.
 
-[Projects](/#works) · [@SoIBuiltIt](https://x.com/SoIBuiltIt) · [GitHub](https://github.com/wufulin) · [Email me](mailto:wufulinit@gmail.com)
+[Projects](/en/#works) · [@SoIBuiltIt](https://x.com/SoIBuiltIt) · [GitHub](https://github.com/wufulin) · [Email me](mailto:wufulinit@gmail.com)

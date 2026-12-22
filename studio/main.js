@@ -1,6 +1,7 @@
 import { studio } from './scene.js';
 import { demos } from './demos.js';
 import { music } from './music.js';
+import { translate, setText, setLabel } from './language.cjs';
 
 const $ = (selector) => document.querySelector(selector);
 const canvas = $('canvas');
@@ -8,9 +9,8 @@ const dialog = $('dialog');
 const entries = [...document.querySelectorAll('.pins a')];
 const projects = entries.map((link) => link.dataset.pin);
 const titles = new Map(entries.map((link) => [link.dataset.pin, link.textContent.trim()]));
-titles.set('works', '我的作品');
-titles.set('about', 'Hi, I’m Franklin.');
-const originalTitle = document.title;
+const switches = document.querySelectorAll('.language');
+const preference = 'franklin:language';
 let scene,
   night = false,
   selected = '',
@@ -22,17 +22,82 @@ function display(key, value) {
   if (key === selected) scene?.focus(key, value);
 }
 
-function setIcon(button, label, symbol) {
-  button.title = label;
-  button.setAttribute('aria-label', label);
+function setIcon(button, zh, en, symbol) {
+  setLabel(button, zh, en);
   button.querySelector('use').setAttribute('href', '#' + symbol);
 }
+
+function preferredLanguage() {
+  const url = new URL(location.href);
+  if (url.searchParams.get('lang') === 'zh') return 'zh-CN';
+  if (url.pathname === '/en/' || url.pathname === '/en/index.html' || url.searchParams.get('lang') === 'en') return 'en';
+  try {
+    const saved = localStorage.getItem(preference);
+    if (saved === 'en' || saved === 'zh-CN') return saved;
+  } catch {
+    // Browsers may disable storage. An explicit language link still works.
+  }
+  return /^zh\b/i.test(navigator.language) ? 'zh-CN' : 'en';
+}
+
+function languageURL(language) {
+  const url = new URL(location.href);
+  url.pathname = language === 'en' ? '/en/' : '/';
+  if (language === 'en') url.searchParams.delete('lang');
+  else url.searchParams.set('lang', 'zh');
+  return url;
+}
+
+function updatePanel() {
+  const english = document.documentElement.lang === 'en';
+  const alternate = languageURL(english ? 'zh-CN' : 'en');
+  for (const link of switches) link.href = alternate;
+  if (!selected) {
+    document.title = $('main h1').textContent;
+    return;
+  }
+  document.title = titles.get(selected) + ' · Franklin';
+  $('#panel-title').textContent = titles.get(selected);
+  const index = projects.indexOf(selected);
+  const eyebrow = $('.eyebrow');
+  if (index >= 0) {
+    eyebrow.textContent = (english ? 'PROJECT' : '作品') + '   /   0' + (index + 1) + '   —   03';
+  } else if (selected === 'about') {
+    eyebrow.textContent = english ? 'ABOUT ME' : '关于我';
+  } else {
+    eyebrow.textContent = english ? 'SELECTED WORK' : '精选作品';
+  }
+}
+
+function switchTo(language) {
+  const english = language === 'en';
+  titles.set('works', english ? 'My work' : '我的作品');
+  titles.set('about', english ? 'Hi, I’m Franklin.' : '我是 Franklin');
+  if (language === document.documentElement.lang) return;
+  translate(document, language);
+  history.replaceState(history.state, '', languageURL(language));
+}
+
+for (const link of switches) {
+  link.onclick = (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    switchTo(link.hreflang);
+    updatePanel();
+    try {
+      localStorage.setItem(preference, document.documentElement.lang);
+    } catch {
+      // The current page and its URL already reflect the selection.
+    }
+  };
+}
+
 function route() {
   const key = location.hash.slice(1);
   selected = titles.has(key) ? key : '';
   const index = projects.indexOf(selected);
+  updatePanel();
   if (!selected) {
-    document.title = originalTitle;
     if (dialog.open) {
       dialog.close();
       returnFocus?.focus({ preventScroll: true });
@@ -40,7 +105,6 @@ function route() {
     scene?.focus(null);
     return;
   }
-  document.title = titles.get(key) + ' · Franklin';
   if (key === 'flyn') {
     for (const image of document.querySelectorAll('.flyn-demo img[data-src]')) {
       image.onload = () => {
@@ -52,9 +116,6 @@ function route() {
   }
   scene?.focus(index >= 0 ? key : null, previews[key]);
   dialog.dataset.view = index >= 0 ? 'detail' : 'menu';
-  $('#panel-title').textContent = titles.get(key);
-  $('.eyebrow').textContent =
-    index >= 0 ? 'PROJECT   /   0' + (index + 1) + '   —   03' : key === 'about' ? 'ABOUT ME' : 'SELECTED WORK';
   for (const section of dialog.querySelectorAll('section')) section.hidden = section.dataset.page !== key;
   $('.pager').hidden = index < 0;
   $('#next').href = '#' + projects[(index + 1) % projects.length];
@@ -77,7 +138,8 @@ function home() {
 function select(id, x, y) {
   if (id === 'light') {
     night = !night;
-    setIcon($('#time'), night ? '切换到黄昏' : '切换到夜晚', night ? 'sun' : 'moon');
+    if (night) setIcon($('#time'), '切换到黄昏', 'Switch to dusk', 'sun');
+    else setIcon($('#time'), '切换到夜晚', 'Switch to night', 'moon');
     $('main').classList.toggle('night', night);
     scene?.refresh();
   } else if (id === 'sound') {
@@ -113,7 +175,16 @@ dialog.addEventListener('cancel', (event) => {
 dialog.onclick = (event) => {
   if (event.target === dialog) home();
 };
-window.addEventListener('hashchange', route);
+// History entries with different paths can skip hashchange. Focus the scene only once.
+window.addEventListener('popstate', () => {
+  const language = preferredLanguage();
+  if (language !== document.documentElement.lang) switchTo(language);
+  if (location.hash.slice(1) !== selected) route();
+  else updatePanel();
+});
+window.addEventListener('hashchange', () => {
+  if (location.hash.slice(1) !== selected) route();
+});
 window.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !dialog.open && !document.fullscreenElement) scene?.reset();
 });
@@ -129,11 +200,8 @@ if (document.fullscreenEnabled) {
     }
   };
   document.addEventListener('fullscreenchange', () => {
-    setIcon(
-      full,
-      document.fullscreenElement ? '退出全屏' : '进入全屏',
-      document.fullscreenElement ? 'shrink' : 'expand'
-    );
+    if (document.fullscreenElement) setIcon(full, '退出全屏', 'Exit full screen', 'shrink');
+    else setIcon(full, '进入全屏', 'Enter full screen', 'expand');
   });
 }
 
@@ -149,6 +217,7 @@ function tick() {
 tick();
 setInterval(tick, 10000);
 
+switchTo(preferredLanguage());
 demos(display);
 music($('#sound'));
 route();
@@ -161,9 +230,22 @@ function fallback() {
 }
 
 const hint = $('.hint span');
-const instructions = hint.textContent;
-function showHint(label = instructions) {
-  if (hint.textContent !== label) hint.textContent = label;
+const captions = {
+  cat: ['摸摸小猫', 'Pet the cat'],
+  about: ['认识 Franklin', 'Meet Franklin'],
+  light: ['切换灯光', 'Change the lighting'],
+  notes: ['阅读博客', 'Read the blog'],
+  sound: ['播放或暂停音乐', 'Play or pause music'],
+};
+const instructions = document.documentElement.lang === 'en'
+  ? [hint.dataset.other, hint.textContent]
+  : [hint.textContent, hint.dataset.other];
+let lastHint = instructions;
+function showHint(id) {
+  const caption = captions[id] || instructions;
+  if (lastHint === caption) return;
+  setText(hint, ...caption);
+  lastHint = caption;
 }
 const context = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' });
 if (!context) fallback();

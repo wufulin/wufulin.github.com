@@ -28,14 +28,15 @@
   <% if (is_post()) { %><script src="/journal/reader.js" defer></script><% } %>
 </head>
 <body id="top">
+  <% const studio = t('/?lang=zh', '/en/'); %>
   <%- partial('parts/icons') %>
   <a class="skip" href="#main"><%= t('跳到正文','Skip to content') %></a>
   <header class="sky <%= page.__index ? 'panorama' : 'strip' %>">
     <div class="mast">
-      <a href="/" class="brand" aria-label="<%= t('Franklin 的工作室','Franklin’s studio') %>"><img src="/studio/mark.svg" alt=""><span>Franklin<b>.</b></span></a>
+      <a href="<%= studio %>" class="brand" aria-label="<%= t('Franklin 的工作室','Franklin’s studio') %>"><img src="/studio/mark.svg" alt=""><span>Franklin<b>.</b></span></a>
       <nav class="glass" aria-label="<%= t('主导航','Main navigation') %>">
         <% for (const [href, symbol, name] of [
-          ['/', 'home', t('工作室','Studio')], ['/#works','grid',t('作品','Work')],
+          [studio, 'home', t('工作室','Studio')], [studio + '#works','grid',t('作品','Work')],
           [local('blog/'),'book',t('博客','Blog')], [local('about/'),'user',t('关于','About')]
         ]) { %>
           <a href="<%= href %>" aria-label="<%= name %>" <%- symbol === (page.type === 'about' ? 'user' : 'book') ? 'aria-current="page"' : '' %>><%- icon(symbol) %><span><%= name %></span></a>
@@ -51,7 +52,7 @@
   </header>
   <main id="main" class="wrap"><%- body %></main>
   <footer class="wrap">
-    <a class="signature" href="/"><img src="/studio/mark.svg" alt="">© <%= date(new Date(), 'YYYY') %> Franklin</a>
+    <a class="signature" href="<%= studio %>"><img src="/studio/mark.svg" alt="">© <%= date(new Date(), 'YYYY') %> Franklin</a>
     <nav aria-label="<%= t('页脚','Footer') %>">
       <a href="<%= local('timeline/') %>"><%= t('时间线','Timeline') %></a>
       <a href="<%= local('links/') %>"><%= t('友链','Friends') %></a>

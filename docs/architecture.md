@@ -9,6 +9,9 @@
 ## 工作室
 
 - `studio/main.js` 用 URL 片段定位作品、索引和个人介绍。标签、场景物件、作品列表与浏览器前进后退使用同一路由。详情采用原生对话框，支持 Esc 和焦点返回。
+- 工作室共用 `source/index.html` 一份模板。中文是模板正文，`data-other` 和对应属性保存英文。根页保留中文静态内容，Hexo 用 jsdom 和 `studio/language.cjs` 从同一模板生成英文静态页 `/en/`。两页有独立的标题、摘要、canonical、互链和无脚本入口。工作室与博客通过同一语言的链接互访。
+- 分享英文作品用 `/en/#flyn`，中文用 `/?lang=zh#flyn`。显式语言入口优先，其次读取访客在工作室或博客手动选择的 `localStorage` 键 `franklin:language`。首次访问根页时中文浏览器用简体中文，其余用英语。禁用存储时仍可切换，禁用脚本时直接读取该路径的静态语言。
+- 语言切换只替换文本和属性并更新当前历史记录，保留其他查询参数、作品片段、场景和演示。跨路径前进、后退可能只触发 `popstate`，因此与 `hashchange` 同步恢复语言和作品。回退双语功能可反向提交本次改动，原有链接和文章无需迁移，旧偏好键将被忽略。
 - `studio/scene.js` 用 Three.js 把桌面模型、镜头和可点击物体放进同一个场景。点击时用光线拾取对象。桌面标签跟随物体的投影，手机竖屏将标签固定在下方。拖动或方向键改变视角，滚轮、双指或加减键缩放，退出详情后可复位。
 - `room.js`、`devices.js`、`companions.js` 使用 `shapes.js` 和 `art.js` 构造房间、设备与桌面伙伴。固定部件合并绘制，缓存阴影图，限制渲染像素数，`finish.js` 按场景深度绘制接触阴影。后台页暂停绘制，系统要求减少动态效果时停用常驻动画、视差和镜头过渡。
 - `demos.js` 的操作同时更新详情和三维屏幕。Flyn 用公开的[平铺](https://github.com/wufulin/Flyn/blob/main/docs/prototype/Previews/01-Tile.png)、[聚焦](https://github.com/wufulin/Flyn/blob/main/docs/prototype/Previews/03-Focus.png)和[总览](https://github.com/wufulin/Flyn/blob/main/docs/prototype/Previews/04-Overview-12.png)原型图，首次打开时加载。esp32-iphone 的九宫格只模拟输入位置。Karto 只预览打包目标。两者不访问手机、文件或私有接口。
@@ -19,7 +22,7 @@
 ### 内容与路由
 
 - 中文 Markdown 是正文的唯一来源。`themes/nightflight/scripts/english.js` 在生成前读取 `translations/en/*.md`。首行一级标题作为英文标题，正文在文章页用作导读，在关于、友链、时间线页用作英文内容。尚无导读的新文章仍可从英文索引访问。旧文的中文署名、来源和图片随正文保留。
-- 主题在 Hexo 的索引、归档、分类、标签、文章和页面生成器返回的路由上增加 `/en/` 前缀副本。每个页面提供对应语言的普通链接及 `hreflang` 元数据。工作室根页、作品入口与中文 Atom 订阅继续共享。英文页面不会写回 Hexo 文章集合，计数与订阅各只出现一次。
+- 主题在 Hexo 的索引、归档、分类、标签、文章和页面生成器返回的路由上增加 `/en/` 前缀副本。每个页面提供对应语言的普通链接及 `hreflang` 元数据。博客按当前语言链接工作室和作品，两种语言共享中文 Atom 订阅。英文页面不会写回 Hexo 文章集合，计数与订阅各只出现一次。
 - 博客索引和标签页一次输出全部匹配文章，便于本地筛选和星图翻阅。归档和分类保留分页。大小写不同但路径等价的标签（如 `TypeScript` 和 `typescript`）保留旧入口，展示合并后的文章列表。
 - `scripts/journal.js` 在语法高亮前统一处理 Mermaid 围栏和旧标签。`lib/diagram.cjs` 为带引号的分组补上唯一编号，使用 beautiful-mermaid 在构建时生成独立 SVG 图片，移除外部字体引用。原文中只有省略号的占位链接只显示原文字样。
 

@@ -41,10 +41,8 @@
     "hexo-server": "^3.0.0",
     "hexo-util": "4.0.0",
     "hexo-wordcount": "^6.0.1",
+    "jsdom": "25.0.1",
     "strip-ansi": "^6.0.1",
     "three": "0.181.2"
-  },
-  "devDependencies": {
-    "jsdom": "25.0.1"
   }
 }
